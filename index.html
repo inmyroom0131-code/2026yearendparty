@@ -108,7 +108,6 @@
     .ticket-perforation-dark::before { left: -24px; }
     .ticket-perforation-dark::after { right: -24px; }
 
-    /* 가로 스크롤 숨김 */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
@@ -130,7 +129,7 @@
           class="w-full h-full object-cover"
           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
         />
-        <!-- ./logo.png 폴백 SVG -->
+        <!-- ./logo.png 로드 실패 시 폴백 벡터 SVG -->
         <div style="display:none;" class="w-full h-full items-center justify-center bg-white p-1">
           <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
             <circle cx="50" cy="50" r="44" fill="#5da3a6" stroke="#1e5c68" stroke-width="4" />
@@ -162,7 +161,7 @@
           class="w-full h-full object-cover"
           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
         />
-        <!-- ./tcat.png 폴백 SVG -->
+        <!-- ./tcat.png 로드 실패 시 폴백 벡터 SVG -->
         <div style="display:none;" class="w-full h-full items-center justify-center bg-white p-0.5">
           <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
             <circle cx="50" cy="54" r="28" fill="#fb923c" />
@@ -328,7 +327,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 3: 여행 빙고게임 ==================== -->
+    <!-- ==================== TAB 3: 여행 빙고게임 (전세계 50개 나라) ==================== -->
     <section id="tab-bingo" class="hidden space-y-4">
       <!-- 운영자 전용 빙고 진행 패널 -->
       <div id="adminBingoController" class="hidden bg-slate-900 text-white rounded-2xl p-4 shadow-lg border-2 border-amber-400 space-y-3">
@@ -344,12 +343,12 @@
 
         <div class="bg-slate-800/90 rounded-xl p-3 border border-slate-700 flex items-center justify-between gap-2">
           <div>
-            <div class="text-[11px] text-slate-400">현재 호명 여행지</div>
-            <div id="adminCurrentCallCity" class="text-xl font-black text-amber-300 mt-0.5">아직 호명 전</div>
+            <div class="text-[11px] text-slate-400">현재 호명 나라</div>
+            <div id="adminCurrentCallCountry" class="text-xl font-black text-amber-300 mt-0.5">아직 호명 전</div>
           </div>
           <div class="text-right">
             <div class="text-[11px] text-slate-400">호명 진행</div>
-            <div class="text-sm font-black text-white"><span id="adminCalledCount">0</span> / 50 도시</div>
+            <div class="text-sm font-black text-white"><span id="adminCalledCount">0</span> / 50 나라</div>
           </div>
         </div>
 
@@ -372,8 +371,8 @@
       <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200 space-y-3">
         <div class="flex items-center justify-between">
           <div>
-            <h2 class="text-base font-black text-slate-900">🌍 전세계 50개 도시 여행 빙고</h2>
-            <p class="text-xs text-slate-500">운영자가 호명한 도시를 터치해 3줄 빙고를 완성하세요!</p>
+            <h2 class="text-base font-black text-slate-900">🌍 전세계 50개 나라 여행 빙고</h2>
+            <p class="text-xs text-slate-500">운영자가 호명한 나라를 터치해 3줄 빙고를 완성하세요!</p>
           </div>
           <div class="text-right">
             <span class="text-[11px] text-slate-400 block">내 빙고</span>
@@ -386,27 +385,27 @@
           <span id="bingoBannerText">⏳ 운영자가 빙고 게임을 시작하기 전까지 빙고판을 자유롭게 바꿀 수 있습니다.</span>
         </div>
 
-        <!-- 현재 호명된 여행지 안내 바 (참여자 & 운영자 공통) -->
+        <!-- 현재 호명된 나라 안내 바 (참여자 & 운영자 공통) -->
         <div class="bg-red-50 border border-red-200 rounded-xl p-3 space-y-2.5">
           <div class="flex items-center justify-between">
             <div>
-              <span class="text-[11px] font-bold text-red-600 block">📣 방금 호명된 여행지</span>
-              <span id="participantCurrentCity" class="text-lg font-black text-slate-900">대기 중</span>
+              <span class="text-[11px] font-bold text-red-600 block">📣 방금 호명된 나라</span>
+              <span id="participantCurrentCountry" class="text-lg font-black text-slate-900">대기 중</span>
             </div>
             <div class="text-right">
               <span class="text-[11px] text-slate-500 block">누적 호명</span>
-              <span class="text-xs font-black text-red-700"><span id="participantCalledCount">0</span>개 도시</span>
+              <span class="text-xs font-black text-red-700"><span id="participantCalledCount">0</span>개 나라</span>
             </div>
           </div>
 
-          <!-- 지금까지 호명된 여행지 누적 박스 -->
+          <!-- 지금까지 호명된 나라 누적 박스 -->
           <div class="pt-2 border-t border-red-200/80">
             <div class="flex items-center justify-between mb-1.5">
-              <span class="text-[11px] font-black text-slate-700">📌 호명 완료된 여행지 목록</span>
+              <span class="text-[11px] font-black text-slate-700">📌 호명 완료된 나라 목록</span>
               <span class="text-[10px] text-slate-500 font-bold">순서대로 표시</span>
             </div>
-            <div id="calledCitiesHistoryBox" class="bg-white/90 border border-red-200 rounded-xl p-2.5 min-h-[44px] max-h-28 overflow-y-auto flex flex-wrap gap-1.5">
-              <span class="text-[11px] text-slate-400 font-medium">아직 호명된 여행지가 없습니다.</span>
+            <div id="calledCountriesHistoryBox" class="bg-white/90 border border-red-200 rounded-xl p-2.5 min-h-[44px] max-h-28 overflow-y-auto flex flex-wrap gap-1.5">
+              <span class="text-[11px] text-slate-400 font-medium">아직 호명된 나라가 없습니다.</span>
             </div>
           </div>
         </div>
@@ -423,8 +422,8 @@
 
         <!-- 직접 입력 도우미 -->
         <div id="bingoEditHelper" class="hidden bg-sky-50 border border-sky-200 rounded-xl p-3 space-y-2">
-          <p class="text-xs font-bold text-sky-900">바꾸고 싶은 칸을 먼저 터치한 뒤 아래 50개 도시 중 하나를 선택하세요.</p>
-          <div id="editCityChips" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto"></div>
+          <p class="text-xs font-bold text-sky-900">바꾸고 싶은 칸을 먼저 터치한 뒤 아래 50개 나라 중 하나를 선택하세요.</p>
+          <div id="editCountryChips" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto"></div>
         </div>
 
         <!-- 5x5 빙고 보드 -->
@@ -457,7 +456,7 @@
         <div>
           <span class="text-[10px] font-black bg-sky-100 text-sky-700 px-2 py-0.5 rounded-full">EARTH TRAVELER AIRLINES · JGB 2027</span>
           <h2 class="text-base font-black text-slate-900 mt-1">✈️ 2027 내가 가고 싶은 여행지는?</h2>
-          <p class="text-xs text-slate-500">서울(ICN)에서 출발해 2027년에 꼭 떠나고 싶은 도시와 한마디를 적어주세요!</p>
+          <p class="text-xs text-slate-500">서울(ICN)에서 출발해 2027년에 꼭 떠나고 싶은 여행지와 한마디를 적어주세요!</p>
         </div>
 
         <!-- 실시간 공식 보딩패스 프리뷰 / 발권 카드 -->
@@ -676,14 +675,14 @@
         <button type="button" onclick="closeBingoCalloutModal()" class="text-slate-400 hover:text-white text-base font-black px-2">닫기 ✕</button>
       </div>
 
-      <!-- 현재 추첨된 여행지 전광판 -->
+      <!-- 현재 추첨된 나라 전광판 -->
       <div class="bg-gradient-to-br from-red-900 via-red-800 to-slate-900 border border-amber-300/60 rounded-2xl p-6 text-center shadow-inner">
-        <div class="text-xs font-bold text-amber-200 mb-1">이번에 뽑힌 여행지 (<span id="modalCalledProgress">0</span> / 50)</div>
-        <div id="modalBigCityName" class="text-4xl sm:text-5xl font-black text-white tracking-tight py-2 drop-shadow">
+        <div class="text-xs font-bold text-amber-200 mb-1">이번에 뽑힌 나라 (<span id="modalCalledProgress">0</span> / 50)</div>
+        <div id="modalBigCountryName" class="text-4xl sm:text-5xl font-black text-white tracking-tight py-2 drop-shadow">
           준비 완료!
         </div>
-        <div id="modalLastCitiesHint" class="text-[11px] text-amber-200/80 mt-2 truncate">
-          아래 버튼을 눌러 다음 여행지를 추첨하세요
+        <div id="modalLastCountriesHint" class="text-[11px] text-amber-200/80 mt-2 truncate">
+          아래 버튼을 눌러 다음 나라를 추첨하세요
         </div>
       </div>
 
@@ -702,16 +701,16 @@
       <!-- 전광판 하단 연속 랜덤 추첨 버튼 -->
       <div class="space-y-2">
         <button
-          id="btnModalDrawNextCity"
+          id="btnModalDrawNextCountry"
           type="button"
-          onclick="drawRandomBingoCity()"
+          onclick="drawRandomBingoCountry()"
           class="w-full bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 font-black text-base py-4 rounded-2xl shadow-lg transition"
         >
-          🎲 다음 여행지 (랜덤 뽑기)
+          🎲 다음 나라 (랜덤 뽑기)
         </button>
         <div class="flex justify-between items-center text-[11px] text-slate-400 px-1">
-          <button type="button" onclick="undoLastCalledCity()" class="hover:text-white underline">↩ 직전 호명 취소</button>
-          <span id="modalRemainingCount">남은 도시: 50곳</span>
+          <button type="button" onclick="undoLastCalledCountry()" class="hover:text-white underline">↩ 직전 호명 취소</button>
+          <span id="modalRemainingCount">남은 나라: 50개국</span>
         </div>
       </div>
     </div>
@@ -769,7 +768,6 @@
       ctx.fillStyle = centerGlow;
       ctx.fillRect(0, 0, w, h);
 
-      // 결정론적 의사 난수 (리사이즈 시 깜빡임 방지)
       let seed = 20261219;
       function rand() {
         seed = (seed * 1664525 + 1013904223) % 4294967296;
@@ -885,28 +883,29 @@
     };
 
     let firebaseConfig = CUSTOM_FIREBASE_CONFIG;
+    let appId = 'jigubyeol-2026-party';
+    let initialAuthToken = null;
+
     try {
-      if (typeof window !== 'undefined' && window.__firebase_config) {
-        firebaseConfig = JSON.parse(window.__firebase_config);
+      if (typeof window.__firebase_config !== 'undefined' && window.__firebase_config) {
+        firebaseConfig = typeof window.__firebase_config === 'string'
+          ? JSON.parse(window.__firebase_config)
+          : window.__firebase_config;
       }
-    } catch (e) {
-      firebaseConfig = CUSTOM_FIREBASE_CONFIG;
-    }
-
-    const appId = (typeof window !== 'undefined' && window.__app_id)
-      ? window.__app_id
-      : 'jigubyeol-2026-party';
-
-    const initialAuthToken = (typeof window !== 'undefined' && window.__initial_auth_token)
-      ? window.__initial_auth_token
-      : null;
+      if (typeof window.__app_id !== 'undefined' && window.__app_id) {
+        appId = window.__app_id;
+      }
+      if (typeof window.__initial_auth_token !== 'undefined' && window.__initial_auth_token) {
+        initialAuthToken = window.__initial_auth_token;
+      }
+    } catch (e) {}
 
     let db = null;
     let auth = null;
     let currentUser = null;
     let stateDocRef = null;
 
-    // ==================== 2. 상수 데이터 (행사 순서 & 전세계 50개 도시) ====================
+    // ==================== 2. 상수 데이터 (행사 순서 & 전세계 50개 나라) ====================
     const ADMIN_PIN = '6730';
 
     const SCHEDULE_DATA = [
@@ -915,31 +914,31 @@
       { id: 3, time: '18:45', title: '2026년 여행 결산 & 우수회원 시상', subtitle: '한 해 동안 누빈 54회 여정 리캡 및 시상식' },
       { id: 4, time: '19:15', title: '저녁 식사 및 건배 제의', subtitle: '자유로운 네트워킹과 만찬 타임' },
       { id: 5, time: '20:00', title: '레크리에이션 ① 여행 퀴즈 & 미니게임', subtitle: '테이블별 단합 여행 상식 퀴즈' },
-      { id: 6, time: '20:30', title: '레크리에이션 ② 전세계 50개 도시 빙고', subtitle: '선착순 5명! 실시간 모바일 빙고 대결' },
+      { id: 6, time: '20:30', title: '레크리에이션 ② 전세계 50개 나라 빙고', subtitle: '선착순 5명! 실시간 모바일 빙고 대결' },
       { id: 7, time: '21:00', title: '2027 내가 가고 싶은 여행지 토크', subtitle: '새해 버킷리스트 보딩패스 발권 및 공유' },
       { id: 8, time: '21:20', title: '베스트드레서 결과 발표 & 럭키드로우', subtitle: '남녀 베스트드레서 시상 및 경품 추첨' },
       { id: 9, time: '21:45', title: '단체 기념촬영 & 폐회사', subtitle: '2026 송년회 단체 사진 촬영' },
       { id: 10, time: '22:00', title: '행사 종료 및 귀가 안내', subtitle: '2027년에도 함께 떠나는 지구별여행자' }
     ];
 
-    const WORLD_CITIES = [
-      '서울', '도쿄', '오사카', '교토', '삿포로',
-      '타이베이', '홍콩', '방콕', '치앙마이', '다낭',
-      '하노이', '싱가포르', '발리', '세부', '상하이',
-      '베이징', '칭다오', '시안', '울란바토르', '시드니',
-      '멜버른', '오클랜드', '파리', '런던', '로마',
-      '피렌체', '베네치아', '바르셀로나', '마드리드', '리스본',
-      '프라하', '빈', '부다페스트', '취리히', '인터라켄',
-      '뮌헨', '베를린', '암스테르담', '코펜하겐', '레이캬비크',
-      '이스탄불', '카이로', '두바이', '뉴욕', '로스앤젤레스',
-      '샌프란시스코', '밴쿠버', '칸쿤', '리마', '부에노스아이레스'
+    const WORLD_COUNTRIES = [
+      '대한민국', '일본', '중국', '대만', '홍콩',
+      '베트남', '태국', '싱가포르', '말레이시아', '인도네시아',
+      '필리핀', '몽골', '인도', '네팔', '우즈베키스탄',
+      '카자흐스탄', '아랍에미리트', '튀르키예', '이집트', '모로코',
+      '남아프리카공화국', '케냐', '탄자니아', '프랑스', '영국',
+      '이탈리아', '스페인', '포르투갈', '스위스', '독일',
+      '오스트리아', '체코', '헝가리', '네덜란드', '벨기에',
+      '덴마크', '노르웨이', '스웨덴', '핀란드', '아이슬란드',
+      '그리스', '크로아티아', '호주', '뉴질랜드', '미국',
+      '캐나다', '멕시코', '페루', '브라질', '아르헨티나'
     ];
 
     // ==================== 3. 앱 상태 관리 ====================
     const STORAGE_KEY_USER = 'jgb_2026_member_name';
     const STORAGE_KEY_DEVICE = 'jgb_2026_device_id';
-    const STORAGE_KEY_BINGO_BOARD = 'jgb_2026_bingo_board';
-    const STORAGE_KEY_BINGO_MARKS = 'jgb_2026_bingo_marks';
+    const STORAGE_KEY_BINGO_BOARD = 'jgb_2026_bingo_board_countries_v1';
+    const STORAGE_KEY_BINGO_MARKS = 'jgb_2026_bingo_marks_countries_v1';
 
     function getDeviceId() {
       let id = localStorage.getItem(STORAGE_KEY_DEVICE);
@@ -959,8 +958,8 @@
       bingo: {
         started: false,
         ended: false,
-        currentCity: '',
-        calledCities: [],
+        currentCountry: '',
+        calledCountries: [],
         winners: []
       },
       wishPasses: []
@@ -983,7 +982,11 @@
       try {
         const savedBoard = JSON.parse(localStorage.getItem(STORAGE_KEY_BINGO_BOARD) || 'null');
         const savedMarks = JSON.parse(localStorage.getItem(STORAGE_KEY_BINGO_MARKS) || 'null');
-        if (Array.isArray(savedBoard) && savedBoard.length === 25) {
+        if (
+          Array.isArray(savedBoard) &&
+          savedBoard.length === 25 &&
+          savedBoard.every((item) => item === 'FREE' || WORLD_COUNTRIES.includes(item))
+        ) {
           uiState.bingoBoard = savedBoard;
           uiState.bingoMarks = Array.isArray(savedMarks) ? savedMarks : [12];
           return;
@@ -993,7 +996,7 @@
     }
 
     function generateFreshBingoBoard() {
-      const shuffled = [...WORLD_CITIES].sort(() => Math.random() - 0.5).slice(0, 24);
+      const shuffled = [...WORLD_COUNTRIES].sort(() => Math.random() - 0.5).slice(0, 24);
       shuffled.splice(12, 0, 'FREE');
       uiState.bingoBoard = shuffled;
       uiState.bingoMarks = [12];
@@ -1036,16 +1039,23 @@
               appState.liveStep = data.liveStep || 1;
               appState.voteClosed = Boolean(data.voteClosed);
               appState.candidates = Array.isArray(data.candidates) ? data.candidates : [];
+
+              const rawBingo = data.bingo || {};
+              const rawCurrent = rawBingo.currentCountry || rawBingo.currentCity || '';
+              const rawCalled = Array.isArray(rawBingo.calledCountries)
+                ? rawBingo.calledCountries
+                : (Array.isArray(rawBingo.calledCities) ? rawBingo.calledCities : []);
+
               appState.bingo = {
-                started: Boolean(data.bingo?.started),
-                ended: Boolean(data.bingo?.ended),
-                currentCity: data.bingo?.currentCity || '',
-                calledCities: Array.isArray(data.bingo?.calledCities) ? data.bingo.calledCities : [],
-                winners: Array.isArray(data.bingo?.winners) ? data.bingo.winners : []
+                started: Boolean(rawBingo.started),
+                ended: Boolean(rawBingo.ended),
+                currentCountry: rawCurrent,
+                calledCountries: rawCalled,
+                winners: Array.isArray(rawBingo.winners) ? rawBingo.winners : []
               };
               appState.wishPasses = Array.isArray(data.wishPasses) ? data.wishPasses : [];
 
-              if (!appState.bingo.started && appState.bingo.calledCities.length === 0 && uiState.bingoMarks.length > 1) {
+              if (!appState.bingo.started && appState.bingo.calledCountries.length === 0 && uiState.bingoMarks.length > 1) {
                 uiState.bingoMarks = [12];
                 saveLocalBingo();
               }
@@ -1372,7 +1382,39 @@
       document.getElementById('imagePreviewModal').classList.add('hidden');
     };
 
-    // ==================== 10. 여행 빙고게임 (50개 도시 & 선착순 5명) ====================
+    // ==================== 10. 여행 빙고게임 (전세계 50개 나라 & 2줄 줄바꿈 & 선착순 5명) ====================
+    function formatBingoCountryLabel(country) {
+      const customBreaks = {
+        '남아프리카공화국': ['남아프리카', '공화국'],
+        '우즈베키스탄': ['우즈베', '키스탄'],
+        '카자흐스탄': ['카자흐', '스탄'],
+        '아랍에미리트': ['아랍에', '미리트'],
+        '아르헨티나': ['아르헨', '티나'],
+        '아이슬란드': ['아이슬', '란드'],
+        '인도네시아': ['인도네', '시아'],
+        '말레이시아': ['말레이', '시아'],
+        '오스트리아': ['오스트', '리아'],
+        '크로아티아': ['크로아', '티아'],
+        '대한민국': ['대한', '민국'],
+        '네덜란드': ['네덜', '란드'],
+        '뉴질랜드': ['뉴질', '랜드'],
+        '포르투갈': ['포르', '투갈'],
+        '튀르키예': ['튀르', '키예'],
+        '싱가포르': ['싱가', '포르'],
+        '탄자니아': ['탄자', '니아'],
+        '이탈리아': ['이탈', '리아']
+      };
+
+      if (customBreaks[country]) {
+        return `${escapeHTML(customBreaks[country][0])}<br/>${escapeHTML(customBreaks[country][1])}`;
+      }
+      if (country.length >= 5) {
+        const mid = Math.ceil(country.length / 2);
+        return `${escapeHTML(country.slice(0, mid))}<br/>${escapeHTML(country.slice(mid))}`;
+      }
+      return escapeHTML(country);
+    }
+
     function countBingoLines(marks) {
       const set = new Set(marks);
       const lines = [
@@ -1388,14 +1430,14 @@
     }
 
     function renderBingoTab() {
-      const { started, ended, currentCity, calledCities, winners } = appState.bingo;
+      const { started, ended, currentCountry, calledCountries, winners } = appState.bingo;
 
       const adminCtrl = document.getElementById('adminBingoController');
       adminCtrl.classList.toggle('hidden', !uiState.isAdmin);
 
       if (uiState.isAdmin) {
-        document.getElementById('adminCurrentCallCity').textContent = currentCity || '아직 호명 전';
-        document.getElementById('adminCalledCount').textContent = calledCities.length;
+        document.getElementById('adminCurrentCallCountry').textContent = currentCountry || '아직 호명 전';
+        document.getElementById('adminCalledCount').textContent = calledCountries.length;
         const pill = document.getElementById('adminBingoStatusPill');
         const startBtn = document.getElementById('btnStartBingoAdmin');
         if (ended) {
@@ -1442,23 +1484,23 @@
           : 'bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-800 text-xs font-black py-2.5 px-3 rounded-xl border border-slate-300 transition';
       }
 
-      document.getElementById('participantCurrentCity').textContent = currentCity || (started ? '첫 도시 추첨 대기' : '게임 시작 대기 중');
-      document.getElementById('participantCalledCount').textContent = calledCities.length;
+      document.getElementById('participantCurrentCountry').textContent = currentCountry || (started ? '첫 나라 추첨 대기' : '게임 시작 대기 중');
+      document.getElementById('participantCalledCount').textContent = calledCountries.length;
 
-      const historyBox = document.getElementById('calledCitiesHistoryBox');
+      const historyBox = document.getElementById('calledCountriesHistoryBox');
       if (historyBox) {
-        if (calledCities.length === 0) {
-          historyBox.innerHTML = `<span class="text-[11px] text-slate-400 font-medium">아직 호명된 여행지가 없습니다.</span>`;
+        if (calledCountries.length === 0) {
+          historyBox.innerHTML = `<span class="text-[11px] text-slate-400 font-medium">아직 호명된 나라가 없습니다.</span>`;
         } else {
-          historyBox.innerHTML = calledCities.map((city, idx) => {
-            const isLatest = idx === calledCities.length - 1;
+          historyBox.innerHTML = calledCountries.map((country, idx) => {
+            const isLatest = idx === calledCountries.length - 1;
             return `
               <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-black border ${
                 isLatest
                   ? 'bg-blue-600 text-white border-blue-700 shadow-xs'
                   : 'bg-slate-100 text-slate-800 border-slate-200'
               }">
-                <span class="text-[10px] opacity-75">${idx + 1}.</span>${escapeHTML(city)}
+                <span class="text-[10px] opacity-75">${idx + 1}.</span>${escapeHTML(country)}
               </span>
             `;
           }).join('');
@@ -1469,13 +1511,13 @@
       document.getElementById('myBingoLinesBadge').textContent = `${myLines}줄 완성`;
 
       const grid = document.getElementById('bingoGrid');
-      const calledSet = new Set(calledCities);
+      const calledSet = new Set(calledCountries);
       const markSet = new Set(uiState.bingoMarks);
 
-      grid.innerHTML = uiState.bingoBoard.map((city, idx) => {
+      grid.innerHTML = uiState.bingoBoard.map((country, idx) => {
         const isFree = idx === 12;
         const isMarked = markSet.has(idx);
-        const isCalled = isFree || calledSet.has(city);
+        const isCalled = isFree || calledSet.has(country);
         const isSelectedForEdit = uiState.bingoEditMode && uiState.selectedEditCell === idx;
 
         let cellClass = 'bg-slate-50 border-slate-200 text-slate-800';
@@ -1489,14 +1531,16 @@
           cellClass = 'bg-amber-50 border-amber-400 text-red-800 ring-1 ring-amber-300';
         }
 
+        const formattedLabel = isFree ? 'FREE' : formatBingoCountryLabel(country);
+
         return `
           <button
             type="button"
             onclick="onBingoCellClick(${idx})"
-            class="aspect-square rounded-xl border p-1 flex flex-col items-center justify-center text-center transition active:scale-95 ${cellClass}"
+            class="aspect-square rounded-xl border p-1 flex flex-col items-center justify-center text-center transition active:scale-95 overflow-hidden ${cellClass}"
           >
-            <span class="text-[11px] sm:text-xs font-black leading-tight break-keep">${escapeHTML(city)}</span>
-            ${isMarked && !isFree ? '<span class="text-[9px] mt-0.5 opacity-90">STAMP</span>' : ''}
+            <span class="text-[10.5px] sm:text-xs font-black leading-[1.15] tracking-tighter">${formattedLabel}</span>
+            ${isMarked && !isFree ? '<span class="text-[8px] mt-0.5 opacity-90 leading-none">STAMP</span>' : ''}
           </button>
         `;
       }).join('');
@@ -1528,7 +1572,7 @@
       }
       generateFreshBingoBoard();
       renderBingoTab();
-      showToast('새로운 50개 도시 빙고판이 생성되었습니다!');
+      showToast('새로운 50개 나라 빙고판이 생성되었습니다!');
     };
 
     window.toggleBingoEditMode = function () {
@@ -1541,41 +1585,41 @@
       const helper = document.getElementById('bingoEditHelper');
       helper.classList.toggle('hidden', !uiState.bingoEditMode);
       if (uiState.bingoEditMode) {
-        renderEditCityChips();
+        renderEditCountryChips();
       }
       renderBingoTab();
     };
 
-    function renderEditCityChips() {
-      const container = document.getElementById('editCityChips');
+    function renderEditCountryChips() {
+      const container = document.getElementById('editCountryChips');
       const usedSet = new Set(uiState.bingoBoard);
-      container.innerHTML = WORLD_CITIES.map((city) => {
-        const isUsed = usedSet.has(city);
+      container.innerHTML = WORLD_COUNTRIES.map((country) => {
+        const isUsed = usedSet.has(country);
         return `
           <button
             type="button"
-            onclick="assignCityToSelectedCell('${city}')"
+            onclick="assignCountryToSelectedCell('${country}')"
             class="text-[11px] font-bold px-2 py-1 rounded-lg border ${
               isUsed ? 'bg-slate-200 text-slate-400 border-slate-200' : 'bg-white text-slate-800 border-sky-300 hover:bg-sky-100'
             }"
-          >${city}</button>
+          >${country}</button>
         `;
       }).join('');
     }
 
-    window.assignCityToSelectedCell = function (city) {
+    window.assignCountryToSelectedCell = function (country) {
       if (uiState.selectedEditCell === null || uiState.selectedEditCell === 12) {
         showToast('먼저 빙고판에서 바꿀 칸(가운데 FREE 제외)을 터치해 주세요.');
         return;
       }
-      if (uiState.bingoBoard.includes(city)) {
-        showToast('이미 빙고판에 들어있는 도시입니다.');
+      if (uiState.bingoBoard.includes(country)) {
+        showToast('이미 빙고판에 들어있는 나라입니다.');
         return;
       }
-      uiState.bingoBoard[uiState.selectedEditCell] = city;
+      uiState.bingoBoard[uiState.selectedEditCell] = country;
       uiState.selectedEditCell = null;
       saveLocalBingo();
-      renderEditCityChips();
+      renderEditCountryChips();
       renderBingoTab();
     };
 
@@ -1600,9 +1644,9 @@
         return;
       }
 
-      const city = uiState.bingoBoard[idx];
-      if (!appState.bingo.calledCities.includes(city)) {
-        showToast(`'${city}'은(는) 아직 호명되지 않은 여행지입니다!`);
+      const country = uiState.bingoBoard[idx];
+      if (!appState.bingo.calledCountries.includes(country)) {
+        showToast(`'${country}'은(는) 아직 호명되지 않은 나라입니다!`);
         return;
       }
 
@@ -1658,13 +1702,13 @@
       const modal = document.getElementById('bingoCalloutModal');
       if (modal.classList.contains('hidden')) return;
 
-      const { currentCity, calledCities, winners, ended } = appState.bingo;
-      document.getElementById('modalCalledProgress').textContent = calledCities.length;
-      document.getElementById('modalBigCityName').textContent = currentCity || '버튼을 눌러 추첨!';
-      document.getElementById('modalRemainingCount').textContent = `남은 도시: ${50 - calledCities.length}곳`;
+      const { currentCountry, calledCountries, winners, ended } = appState.bingo;
+      document.getElementById('modalCalledProgress').textContent = calledCountries.length;
+      document.getElementById('modalBigCountryName').textContent = currentCountry || '버튼을 눌러 추첨!';
+      document.getElementById('modalRemainingCount').textContent = `남은 나라: ${50 - calledCountries.length}개국`;
 
-      const recent = calledCities.slice(-5).reverse().join(' → ');
-      document.getElementById('modalLastCitiesHint').textContent = recent ? `최근 호명: ${recent}` : '아래 버튼을 눌러 다음 여행지를 추첨하세요';
+      const recent = calledCountries.slice(-5).reverse().join(' → ');
+      document.getElementById('modalLastCountriesHint').textContent = recent ? `최근 호명: ${recent}` : '아래 버튼을 눌러 다음 나라를 추첨하세요';
 
       const congratsBanner = document.getElementById('modalCongratsBanner');
       congratsBanner.classList.toggle('hidden', winners.length === 0);
@@ -1685,19 +1729,19 @@
         `).join('');
       }
 
-      const drawBtn = document.getElementById('btnModalDrawNextCity');
+      const drawBtn = document.getElementById('btnModalDrawNextCountry');
       if (ended || winners.length >= 5) {
         drawBtn.textContent = '🏁 선착순 5명 당첨 완료 · 게임 종료';
         drawBtn.disabled = true;
         drawBtn.className = 'w-full bg-slate-700 text-slate-400 font-black text-sm py-4 rounded-2xl cursor-not-allowed';
       } else {
-        drawBtn.textContent = `🎲 다음 여행지 (랜덤 뽑기 · 남은 ${50 - calledCities.length}곳)`;
+        drawBtn.textContent = `🎲 다음 나라 (랜덤 뽑기 · 남은 ${50 - calledCountries.length}개국)`;
         drawBtn.disabled = false;
         drawBtn.className = 'w-full bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 font-black text-base py-4 rounded-2xl shadow-lg transition';
       }
     }
 
-    window.drawRandomBingoCity = async function () {
+    window.drawRandomBingoCountry = async function () {
       if (!uiState.isAdmin) return;
       if (appState.bingo.ended || appState.bingo.winners.length >= 5) {
         showToast('선착순 5명 당첨으로 이미 종료된 게임입니다.');
@@ -1706,22 +1750,22 @@
       if (!appState.bingo.started) {
         appState.bingo.started = true;
       }
-      const remaining = WORLD_CITIES.filter((c) => !appState.bingo.calledCities.includes(c));
+      const remaining = WORLD_COUNTRIES.filter((c) => !appState.bingo.calledCountries.includes(c));
       if (remaining.length === 0) {
-        showToast('50개 도시를 모두 추첨했습니다!');
+        showToast('50개 나라를 모두 추첨했습니다!');
         return;
       }
       const picked = remaining[Math.floor(Math.random() * remaining.length)];
-      appState.bingo.currentCity = picked;
-      appState.bingo.calledCities.push(picked);
+      appState.bingo.currentCountry = picked;
+      appState.bingo.calledCountries.push(picked);
       await persistAppState();
     };
 
-    window.undoLastCalledCity = async function () {
-      if (!uiState.isAdmin || appState.bingo.calledCities.length === 0) return;
-      appState.bingo.calledCities.pop();
-      appState.bingo.currentCity = appState.bingo.calledCities[appState.bingo.calledCities.length - 1] || '';
-      showToast('직전 호명 여행지를 취소했습니다.');
+    window.undoLastCalledCountry = async function () {
+      if (!uiState.isAdmin || appState.bingo.calledCountries.length === 0) return;
+      appState.bingo.calledCountries.pop();
+      appState.bingo.currentCountry = appState.bingo.calledCountries[appState.bingo.calledCountries.length - 1] || '';
+      showToast('직전 호명 나라를 취소했습니다.');
       await persistAppState();
     };
 
@@ -1730,8 +1774,8 @@
       appState.bingo = {
         started: false,
         ended: false,
-        currentCity: '',
-        calledCities: [],
+        currentCountry: '',
+        calledCountries: [],
         winners: []
       };
       uiState.bingoMarks = [12];
@@ -1744,8 +1788,7 @@
     function buildBoardingPassCardHTML(pass, index, isDarkModal = false) {
       const passengerName = pass.name || uiState.memberName || '상단에서 이름 입력 필요';
       const destination = pass.destination || '어디든!';
-      const reason = pass.reason || '';
-      const rowLabel = pass.seatRow || `${String(Math.floor(index / 6) + 1).padStart(2, '0')}열`;
+      const reason = pass.reason || '2027년 지구별여행자와 함께 떠나는 설레는 여정!';
       const seatLabel = pass.seatCol || `${String(Math.floor(index / 6) + 1).padStart(2, '0')}${['A', 'B', 'C', 'D', 'E', 'F'][index % 6]}`;
       const serial = `JGB-2027-${String(index + 1).padStart(3, '0')}`;
       const perfClass = isDarkModal ? 'ticket-perforation-dark' : 'ticket-perforation-light';
@@ -1758,12 +1801,12 @@
       return `
         <div class="bg-white rounded-3xl overflow-hidden shadow-lg border border-slate-200 text-slate-900">
           <!-- 상단 항공사 헤더 (EARTH TRAVELER AIRLINES) -->
-          <div class="bg-gradient-to-r from-sky-800 via-blue-800 to-indigo-900 text-white px-4 py-3 flex items-center justify-between gap-2">
+          <div class="bg-gradient-to-r from-sky-800 via-blue-800 to-indigo-900 text-white px-4 py-3.5 flex items-center justify-between">
             <div class="flex items-center gap-2.5 min-w-0">
-              <div class="w-9 h-9 rounded-full border-2 border-amber-300 bg-white overflow-hidden flex-shrink-0 flex items-center justify-center shadow">
+              <div class="w-9 h-9 rounded-full bg-white border border-amber-300 overflow-hidden flex items-center justify-center shadow flex-shrink-0">
                 <img
                   src="./logo.png"
-                  alt="지구별여행자 로고"
+                  alt="지구별 AIR"
                   class="w-full h-full object-cover"
                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                 />
@@ -1777,19 +1820,19 @@
               </div>
               <div class="min-w-0">
                 <div class="text-xs sm:text-sm font-black tracking-tight leading-none truncate">EARTH TRAVELER AIRLINES</div>
-                <div class="text-[10px] text-amber-300 font-bold tracking-widest mt-0.5">FIRST CLASS · BOARDING PASS</div>
+                <div class="text-[10px] text-sky-200 font-bold tracking-widest mt-0.5">BOARDING PASS · FIRST CLASS</div>
               </div>
             </div>
             <span class="text-[10px] bg-amber-400 text-slate-950 font-black px-2 py-0.5 rounded flex-shrink-0">JGB 2027</span>
           </div>
 
-          <!-- 노선 & 정보 본체 -->
+          <!-- 노선 및 정보 본문 -->
           <div class="p-4 sm:p-5 space-y-3.5">
             <div class="flex items-center justify-between gap-2">
               <div>
-                <div class="text-[10px] font-bold text-slate-400">FROM · 출발</div>
-                <div class="text-2xl font-black text-slate-900 mt-0.5">서울</div>
-                <div class="text-[11px] font-bold text-slate-500">ICN · SEOUL</div>
+                <div class="text-[10px] font-bold text-slate-400">FROM · 출발지</div>
+                <div class="text-2xl font-black text-slate-900 mt-0.5">ICN</div>
+                <div class="text-[11px] font-bold text-slate-500">서울 / SEOUL</div>
               </div>
               <div class="flex-1 flex flex-col items-center px-2">
                 <span class="text-blue-700 text-xl">✈️</span>
@@ -1797,58 +1840,43 @@
                 <span class="text-[10px] font-black text-blue-700">2027 WISH FLIGHT</span>
               </div>
               <div class="text-right">
-                <div class="text-[10px] font-bold text-slate-400">TO · 도착지</div>
-                <div class="text-2xl font-black text-blue-700 mt-0.5 break-keep">${escapeHTML(destination)}</div>
-                <div class="text-[11px] font-bold text-slate-500">DREAM TRIP</div>
+                <div class="text-[10px] font-bold text-slate-400">TO · 희망 여행지</div>
+                <div class="text-xl sm:text-2xl font-black text-blue-700 mt-0.5 break-keep">${escapeHTML(destination)}</div>
+                <div class="text-[11px] font-bold text-slate-500">DREAM DEST</div>
               </div>
             </div>
 
-            <!-- 탑승객 / 편명 / 열 / 좌석 -->
+            <!-- 탑승객 / 편명 / 좌석 / 출발일 -->
             <div class="grid grid-cols-4 gap-2 bg-slate-50 rounded-2xl p-3 border border-slate-200">
               <div class="col-span-2">
                 <div class="text-[10px] font-bold text-slate-400">PASSENGER · 탑승객</div>
                 <div class="text-sm font-black text-slate-900 truncate mt-0.5">${escapeHTML(passengerName)}</div>
               </div>
               <div>
-                <div class="text-[10px] font-bold text-slate-400">ROW · 열</div>
-                <div class="text-sm font-black text-blue-700 mt-0.5">${escapeHTML(rowLabel)}</div>
+                <div class="text-[10px] font-bold text-slate-400">FLIGHT</div>
+                <div class="text-xs font-black text-blue-700 mt-1">JGB-2027</div>
               </div>
               <div>
                 <div class="text-[10px] font-bold text-slate-400">SEAT · 좌석</div>
                 <div class="text-sm font-black text-slate-900 mt-0.5">${escapeHTML(seatLabel)}</div>
               </div>
-              <div>
-                <div class="text-[10px] font-bold text-slate-400">DATE</div>
-                <div class="text-xs font-black text-slate-800 mt-0.5">2027.ANY</div>
-              </div>
-              <div>
-                <div class="text-[10px] font-bold text-slate-400">GATE</div>
-                <div class="text-xs font-black text-slate-800 mt-0.5">G27</div>
-              </div>
-              <div class="col-span-2">
-                <div class="text-[10px] font-bold text-slate-400">ISSUED AT</div>
-                <div class="text-xs font-black text-slate-800 mt-0.5">2026 송년회 (${pass.createdAt || 'LIVE'})</div>
+              <div class="col-span-4 pt-1.5 border-t border-slate-200/80">
+                <div class="text-[10px] font-bold text-slate-400">WISH NOTE · 가고 싶은 이유 / 한마디</div>
+                <div class="text-xs font-bold text-slate-700 mt-0.5 break-keep">${escapeHTML(reason)}</div>
               </div>
             </div>
 
-            ${reason ? `
-              <div class="bg-sky-50 border border-sky-200 rounded-xl px-3 py-2 text-xs text-sky-950">
-                <span class="text-[10px] font-black text-sky-700 block mb-0.5">💬 2027 여행 한마디</span>
-                <p class="font-bold leading-snug">${escapeHTML(reason)}</p>
-              </div>
-            ` : ''}
-
-            <!-- 절취선 & 바코드 스텁 -->
+            <!-- 절취선 & 바코드 영역 -->
             <div class="${perfClass} pt-3.5">
               <div class="flex items-center justify-between text-[10px] font-bold text-slate-500 mb-2">
-                <span>지구별여행자 공식 탑승권</span>
+                <span>지구별여행자 공식 2027 보딩패스</span>
                 <span>${serial}</span>
               </div>
               <div class="bg-slate-50 border border-slate-200 rounded-xl p-2 flex flex-col items-center">
                 <div class="flex items-center justify-center gap-[2px] overflow-hidden w-full">
                   ${bars}
                 </div>
-                <div class="text-[10px] font-mono font-bold tracking-[0.25em] text-slate-600 mt-1">${serial}</div>
+                <div class="text-[10px] font-mono font-bold tracking-[0.22em] text-slate-600 mt-1">${serial}</div>
               </div>
             </div>
           </div>
@@ -1856,29 +1884,27 @@
       `;
     }
 
-    function renderLiveBoardingPassPreview() {
+    function updateLiveBoardingPassPreview() {
       const container = document.getElementById('liveBoardingPassPreview');
       if (!container) return;
 
-      const myPassIdx = appState.wishPasses.findIndex((p) => p.deviceId === deviceId);
-      const myPass = myPassIdx >= 0 ? appState.wishPasses[myPassIdx] : null;
-      const inputDest = document.getElementById('wishDestInput')?.value.trim() || '';
-      const inputReason = document.getElementById('wishReasonInput')?.value.trim() || '';
+      const myPass = appState.wishPasses.find((p) => p.deviceId === deviceId);
+      const myIndex = appState.wishPasses.findIndex((p) => p.deviceId === deviceId);
+      const destInputVal = document.getElementById('wishDestInput')?.value.trim();
+      const reasonInputVal = document.getElementById('wishReasonInput')?.value.trim();
 
-      const previewPass = {
-        name: uiState.memberName || (myPass?.name || ''),
-        destination: inputDest || (myPass?.destination || '어디든!'),
-        reason: inputReason || (myPass?.reason || ''),
-        seatRow: myPass?.seatRow || '01열',
-        seatCol: myPass?.seatCol || '01A',
-        createdAt: myPass?.createdAt || 'PREVIEW'
+      const previewObj = {
+        name: uiState.memberName || myPass?.name || '상단에서 이름 입력 필요',
+        destination: destInputVal || myPass?.destination || '어디든!',
+        reason: reasonInputVal || myPass?.reason || '2027년 지구별여행자와 함께 떠나는 설레는 여정!',
+        seatCol: myPass?.seatCol || `${String(Math.floor(appState.wishPasses.length / 6) + 1).padStart(2, '0')}${['A', 'B', 'C', 'D', 'E', 'F'][appState.wishPasses.length % 6]}`
       };
 
-      container.innerHTML = buildBoardingPassCardHTML(previewPass, myPassIdx >= 0 ? myPassIdx : appState.wishPasses.length, false);
+      container.innerHTML = buildBoardingPassCardHTML(previewObj, myIndex >= 0 ? myIndex : appState.wishPasses.length, false);
     }
 
-    document.getElementById('wishDestInput').addEventListener('input', renderLiveBoardingPassPreview);
-    document.getElementById('wishReasonInput').addEventListener('input', renderLiveBoardingPassPreview);
+    document.getElementById('wishDestInput').addEventListener('input', updateLiveBoardingPassPreview);
+    document.getElementById('wishReasonInput').addEventListener('input', updateLiveBoardingPassPreview);
 
     document.getElementById('wish2027Form').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -1886,7 +1912,6 @@
 
       const dest = document.getElementById('wishDestInput').value.trim();
       const reason = document.getElementById('wishReasonInput').value.trim();
-
       if (!dest) {
         showToast('2027년에 가고 싶은 도착지를 한글로 입력해 주세요!');
         document.getElementById('wishDestInput').focus();
@@ -1902,7 +1927,7 @@
         deviceId,
         name: uiState.memberName,
         destination: dest,
-        reason,
+        reason: reason || '2027년 지구별여행자와 함께 떠나는 설레는 여정!',
         seatRow: `${rowNum}열`,
         seatCol: `${rowNum}${colChar}`,
         createdAt: new Date().toTimeString().slice(0, 5)
@@ -1928,7 +1953,7 @@
       } else {
         statusBox.classList.add('hidden');
       }
-      renderLiveBoardingPassPreview();
+      updateLiveBoardingPassPreview();
     }
 
     function buildAdminWishStatsAndListHTML() {
@@ -1952,7 +1977,7 @@
             <div class="text-base font-black text-white mt-0.5">${passes.length}명</div>
           </div>
           <div class="bg-slate-800 rounded-xl p-2.5 border border-slate-700">
-            <div class="text-[10px] text-slate-400">희망 도시 수</div>
+            <div class="text-[10px] text-slate-400">희망 여행지 수</div>
             <div class="text-base font-black text-amber-300 mt-0.5">${sortedStats.length}곳</div>
           </div>
           <div class="bg-slate-800 rounded-xl p-2.5 border border-slate-700">
@@ -1994,7 +2019,7 @@
                   <span class="text-xs font-black text-white truncate underline decoration-amber-400/70">${escapeHTML(p.name)}</span>
                 </div>
                 <div class="flex items-center gap-2 flex-shrink-0">
-                  <span class="text-xs font-black text-amber-300">서울 ✈ ${escapeHTML(p.destination)}</span>
+                  <span class="text-xs font-black text-amber-300">ICN ✈ ${escapeHTML(p.destination)}</span>
                   <span class="text-[10px] bg-white/10 text-slate-200 px-1.5 py-0.5 rounded">탑승권 보기</span>
                 </div>
               </button>
@@ -2146,7 +2171,7 @@
             class="w-full flex items-center justify-between bg-slate-50 hover:bg-amber-50 border border-slate-200 rounded-xl px-3 py-2.5 text-left transition"
           >
             <span class="text-xs font-black text-slate-900 underline decoration-red-500">${idx + 1}. ${escapeHTML(p.name)}</span>
-            <span class="text-xs font-bold text-red-700">서울 ✈ ${escapeHTML(p.destination)} · 팝업 보기</span>
+            <span class="text-xs font-bold text-red-700">ICN ✈ ${escapeHTML(p.destination)} · 팝업 보기</span>
           </button>
         `).join('');
       }
@@ -2284,8 +2309,8 @@
           bingo: {
             started: false,
             ended: false,
-            currentCity: '',
-            calledCities: [],
+            currentCountry: '',
+            calledCountries: [],
             winners: []
           },
           wishPasses: []
@@ -2321,6 +2346,7 @@
       }
     }
 
+    // 앱 시작
     initLocalBingo();
     renderAll();
     initRealtimeSync();
