@@ -1,0 +1,2557 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2026 지구별여행자 송년회</title>
+  <!-- Google Fonts: Inter & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            ocean: {
+              dark: '#1E5F74',
+              DEFAULT: '#2E86AB',
+              light: '#E6F2F5',
+            },
+            sand: {
+              bg: '#FAF8F5',
+              card: '#FFFFFF',
+              border: '#E8E2D9',
+            },
+            gold: {
+              DEFAULT: '#D97706',
+              light: '#FEF3C7',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1F2937;
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    /* 보딩패스 절취선 스타일 */
+    .boarding-pass-divider {
+      position: relative;
+      border-top: 2px dashed #E8E2D9;
+    }
+    .boarding-pass-divider::before,
+    .boarding-pass-divider::after {
+      content: '';
+      position: absolute;
+      top: -10px;
+      width: 20px;
+      height: 20px;
+      background-color: #FAF8F5;
+      border-radius: 9999px;
+      border: 1px solid #E8E2D9;
+    }
+    .boarding-pass-divider::before {
+      left: -26px;
+    }
+    .boarding-pass-divider::after {
+      right: -26px;
+    }
+
+    /* 빙고 출입국 스탬프 애니메이션 */
+    @keyframes stampPop {
+      0% { transform: scale(1.7) rotate(-18deg); opacity: 0; }
+      60% { transform: scale(0.92) rotate(-8deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-10deg); opacity: 1; }
+    }
+    .passport-stamp {
+      animation: stampPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 컨페티 애니메이션 */
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+    .confetti-piece {
+      position: fixed;
+      top: -10px;
+      width: 10px;
+      height: 14px;
+      z-index: 9999;
+      pointer-events: none;
+      animation: confettiFall 2.6s linear forwards;
+    }
+
+    /* 스크롤바 숨김 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24">
+
+  <!-- 상단 고정 헤더 -->
+  <header class="sticky top-0 z-40 bg-gradient-to-r from-[#1E5F74] via-[#24728C] to-[#2E86AB] text-white shadow-md">
+    <div class="max-w-lg mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <!-- 좌측 로고 & 타이틀 -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <!-- 지구별여행자 공식 로고 엠블럼 -->
+        <div class="w-12 h-12 rounded-2xl bg-white p-0.5 flex-shrink-0 shadow-sm flex items-center justify-center overflow-hidden">
+          <img
+            src="https://lh3.googleusercontent.com/gg-dl/AHiVA1lvWs7QZLGzli5RGWrBObdlxab5gGjfbi_I2sGHrclAUmIx2hTtPGFpOzmZufEoxw3HgnYWhiO6gGATGMgsV3NtYE2V-DkN7djvCUqodUXcucqm_lhJsvSOEhX-C6S7UVPK094E3LT-vsdsAN1CXRlpjxOe8063xa7YIvpU5XLSbeuiaA=s0"
+            alt="SINCE 2024 지구별여행자 공식 로고"
+            class="w-full h-full object-contain"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <svg style="display:none" viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="100" height="100" fill="#FFFFFF"/>
+            <text x="50" y="14" text-anchor="middle" fill="#3B5998" font-size="9" font-weight="700" letter-spacing="2">SINCE 2024</text>
+            <circle cx="50" cy="48" r="28" fill="#63A3A3" stroke="#1F636B" stroke-width="3"/>
+            <path d="M35 28C39 26 44 29 45 34C46 38 41 41 38 44C35 47 38 54 35 60C32 64 27 62 26 56C25 49 29 36 35 28Z" fill="#FAF6EC" stroke="#1F636B" stroke-width="2"/>
+            <path d="M55 29C61 28 69 33 70 40C71 47 65 52 61 55C57 58 59 65 55 68C51 69 49 62 51 55C53 48 49 34 55 29Z" fill="#FAF6EC" stroke="#1F636B" stroke-width="2"/>
+            <text x="50" y="91" text-anchor="middle" fill="#3B5998" font-size="12" font-weight="700">지구별여행자</text>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="text-[10px] font-bold tracking-wider uppercase bg-white/20 px-1.5 py-0.5 rounded text-amber-200">SINCE 2024</span>
+            <!-- TCAT 여행 고양이 배지 -->
+            <span class="inline-flex items-center gap-1 text-[10px] font-bold bg-amber-500/90 text-white px-1.5 py-0.5 rounded-full shadow-xs">
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 3C9.5 3 7.3 4.1 6 5.8L4 3.5V9.5C4 14.7 7.6 19 12 19C16.4 19 20 14.7 20 9.5V3.5L18 5.8C16.7 4.1 14.5 3 12 3ZM9 11C8.2 11 7.5 10.3 7.5 9.5C7.5 8.7 8.2 8 9 8C9.8 8 10.5 8.7 10.5 9.5C10.5 10.3 9.8 11 9 11ZM15 11C14.2 11 13.5 10.3 13.5 9.5C13.5 8.7 14.2 8 15 8C15.8 8 16.5 8.7 16.5 9.5C16.5 10.3 15.8 11 15 11ZM12 15C10.8 15 9.8 14.3 9.5 13.3H14.5C14.2 14.3 13.2 15 12 15Z"/>
+              </svg>
+              TCAT
+            </span>
+          </div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight truncate leading-snug">
+            2026 지구별여행자 송년회
+          </h1>
+          <p class="text-[11px] text-sky-100 truncate">
+            SINCE 2024 · 2026. 12. 19(토)
+          </p>
+        </div>
+      </div>
+
+      <!-- 우측 운영자 버튼 -->
+      <button id="btnAdminOpen" type="button" class="flex-shrink-0 bg-white/15 hover:bg-white/25 active:scale-95 transition border border-white/30 rounded-xl px-3 py-2 text-xs font-bold flex items-center gap-1.5 shadow-xs">
+        <svg class="w-3.5 h-3.5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <span id="adminHeaderBtnLabel">운영자</span>
+      </button>
+    </div>
+
+    <!-- 실시간 연결 상태 배너 -->
+    <div class="bg-[#164A5B]/90 px-4 py-1 text-[11px] text-sky-100 flex items-center justify-between max-w-lg mx-auto">
+      <div class="flex items-center gap-1.5">
+        <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <span id="syncText">실시간 송년회 서버 연결 중...</span>
+      </div>
+      <span class="text-sky-200/90 font-medium">BOARDING PASS · DEC 19</span>
+    </div>
+  </header>
+
+  <!-- 메인 콘텐츠 컨테이너 -->
+  <main class="flex-1 w-full max-w-lg mx-auto px-4 pt-4 pb-6">
+
+    <!-- ========================================== -->
+    <!-- 상단 필수 체크인: 이름 또는 아이디 입력 배너 -->
+    <!-- ========================================== -->
+    <div id="userCheckinCard" class="mb-4 bg-white rounded-2xl border-2 border-[#2E86AB]/40 shadow-sm p-3.5 transition-all">
+      <!-- 미입력 상태 UI -->
+      <div id="userCheckinFormWrap">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <label for="globalUserNameInput" class="text-xs sm:text-sm font-extrabold text-[#1E5F74] flex items-center gap-1.5">
+            <span>🪪 당신의 이름이나 아이디를 적어주세요</span>
+          </label>
+          <span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full flex-shrink-0">필수 입력</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <input
+            id="globalUserNameInput"
+            type="text"
+            maxlength="20"
+            placeholder="이름 또는 아이디 입력 (예: 홍길동)"
+            class="flex-1 min-w-0 bg-[#FAF8F5] border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm font-extrabold text-gray-900 focus:outline-none focus:border-[#1E5F74] focus:bg-white focus:ring-2 focus:ring-[#1E5F74]/15"
+          />
+          <button
+            type="button"
+            id="btnSaveGlobalUserName"
+            class="flex-shrink-0 bg-gradient-to-r from-[#1E5F74] to-[#2E86AB] hover:opacity-95 active:scale-95 transition text-white text-xs sm:text-sm font-extrabold px-4 py-2.5 rounded-xl shadow-xs"
+          >
+            확인
+          </button>
+        </div>
+        <p class="text-[11px] text-gray-500 mt-1.5">
+          이름이나 아이디를 입력하시면 <strong class="text-gray-700">여행 빙고게임</strong>과 <strong class="text-gray-700">2027 보딩패스 만들기</strong>에 바로 참여할 수 있습니다.
+        </p>
+      </div>
+
+      <!-- 입력 완료(체크인 완료) 상태 UI -->
+      <div id="userCheckinDoneWrap" class="hidden flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-8 h-8 rounded-xl bg-[#E6F2F5] text-[#1E5F74] flex items-center justify-center text-sm font-black flex-shrink-0">✈</span>
+          <div class="min-w-0">
+            <div class="text-[10px] font-bold text-[#2E86AB] uppercase tracking-wider">PASSENGER CHECKED-IN</div>
+            <div class="text-sm font-extrabold text-gray-900 truncate">
+              <span id="displayCheckedInName" class="text-[#1E5F74]"></span> 님 환영합니다!
+            </div>
+          </div>
+        </div>
+        <button
+          type="button"
+          id="btnEditGlobalUserName"
+          class="flex-shrink-0 bg-gray-100 hover:bg-gray-200 active:scale-95 transition text-gray-700 text-xs font-bold px-3 py-1.5 rounded-xl"
+        >
+          변경
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 1: 행사 순서 안내 (보딩패스 스타일)      -->
+    <!-- ========================================== -->
+    <section id="tab-schedule" class="space-y-4">
+      <!-- 보딩패스 상단 요약 카드 -->
+      <div class="bg-white rounded-2xl border border-[#E8E2D9] shadow-sm p-4 relative overflow-hidden">
+        <div class="flex items-center justify-between gap-3 pb-3">
+          <div class="min-w-0">
+            <span class="text-[11px] font-bold text-[#2E86AB] tracking-widest uppercase">FLIGHT TO 2027</span>
+            <h2 class="text-lg font-extrabold text-gray-900 mt-0.5">송년회 공식 타임테이블</h2>
+            <span class="inline-block mt-1.5 bg-amber-100 text-amber-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+              총 53회 여정의 피날레
+            </span>
+          </div>
+          <div class="w-16 h-16 flex-shrink-0 rounded-xl bg-white border border-[#E8E2D9]/80 p-1 flex items-center justify-center">
+            <img
+              src="https://lh3.googleusercontent.com/gg-dl/AHiVA1lvWs7QZLGzli5RGWrBObdlxab5gGjfbi_I2sGHrclAUmIx2hTtPGFpOzmZufEoxw3HgnYWhiO6gGATGMgsV3NtYE2V-DkN7djvCUqodUXcucqm_lhJsvSOEhX-C6S7UVPK094E3LT-vsdsAN1CXRlpjxOe8063xa7YIvpU5XLSbeuiaA=s0"
+              alt="SINCE 2024 지구별여행자 로고"
+              class="w-full h-full object-contain"
+              onerror="this.parentElement.style.display='none';"
+            />
+          </div>
+        </div>
+        <div class="boarding-pass-divider my-2"></div>
+        <div class="pt-2 flex items-center justify-between text-xs text-gray-600">
+          <div class="flex items-center gap-1.5">
+            <span class="font-bold text-[#1E5F74]">출발</span>
+            <span>오후 6:00 입장</span>
+          </div>
+          <span class="text-[#D97706] font-bold">✈ ── 🌏 ── ✈</span>
+          <div class="flex items-center gap-1.5">
+            <span class="font-bold text-[#1E5F74]">도착</span>
+            <span>자정 12:00 종료</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 타임라인 리스트 (JS로 동적 렌더링) -->
+      <div id="scheduleAdminHint" class="hidden bg-amber-50 border border-amber-300 rounded-xl px-3 py-2 text-xs font-bold text-amber-900 text-center">
+        🔧 운영자 모드 활성: 아래 일정 카드를 터치하면 즉시 '현재 진행 중 (LIVE)'으로 전환됩니다.
+      </div>
+      <div id="scheduleList" class="space-y-3"></div>
+
+      <!-- 하단 바로가기 액션 버튼 -->
+      <div class="pt-2 space-y-2.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button type="button" onclick="switchTab('vote')" class="w-full bg-gradient-to-r from-[#D97706] to-[#B45309] hover:opacity-95 active:scale-[0.99] transition text-white font-bold py-3.5 px-4 rounded-2xl shadow-md flex items-center justify-center gap-2 text-sm">
+            <span>👑 베스트드레서 투표하러 가기</span>
+          </button>
+          <button type="button" onclick="switchTab('bingo')" class="w-full bg-gradient-to-r from-[#1E5F74] to-[#2E86AB] hover:opacity-95 active:scale-[0.99] transition text-white font-bold py-3.5 px-4 rounded-2xl shadow-md flex items-center justify-center gap-2 text-sm">
+            <span>🎯 여행 빙고게임 시작하기</span>
+          </button>
+        </div>
+        <button type="button" onclick="switchTab('wish')" class="w-full bg-white hover:bg-sky-50 active:scale-[0.99] transition text-[#1E5F74] border-2 border-[#1E5F74] font-extrabold py-3.5 px-4 rounded-2xl shadow-xs flex items-center justify-center gap-2 text-sm">
+          <span>✈️ 2027 내가 가고 싶은 여행지는? (보딩패스 발권)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: 남녀 베스트드레서 투표              -->
+    <!-- ========================================== -->
+    <section id="tab-vote" class="hidden space-y-5">
+      <!-- 투표 안내 및 내 투표 현황 카드 -->
+      <div class="bg-white rounded-2xl border border-[#E8E2D9] shadow-sm p-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold text-[#D97706] uppercase tracking-wider">BEST DRESSER AWARDS</span>
+            <h2 class="text-lg font-extrabold text-gray-900 mt-0.5">남녀 베스트드레서 실시간 투표</h2>
+            <p class="text-xs text-gray-600 mt-1">
+              로그인 없이 <strong class="text-[#1E5F74]">남자 후보 1명, 여자 후보 1명</strong>씩 각각 투표할 수 있습니다. (마감 전까지 변경 가능)
+            </p>
+          </div>
+          <span id="voteStatusBadge" class="flex-shrink-0 text-xs font-bold px-2.5 py-1 rounded-full bg-sky-100 text-[#1E5F74]">
+            투표 진행중
+          </span>
+        </div>
+
+        <!-- 내 투표 완료 현황 표시 -->
+        <div class="mt-3 pt-3 border-t border-gray-100 grid grid-cols-2 gap-2 text-xs">
+          <div id="myMaleVoteStatus" class="bg-gray-50 rounded-xl p-2.5 flex items-center justify-between border border-gray-200">
+            <span class="text-gray-500 font-medium">남자 부문</span>
+            <span class="font-bold text-gray-700">미투표</span>
+          </div>
+          <div id="myFemaleVoteStatus" class="bg-gray-50 rounded-xl p-2.5 flex items-center justify-between border border-gray-200">
+            <span class="text-gray-500 font-medium">여자 부문</span>
+            <span class="font-bold text-gray-700">미투표</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 남자 베스트드레서 후보 섹션 -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="text-base font-extrabold text-[#1E5F74] flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#2E86AB]"></span>
+            남자 베스트드레서 후보
+          </h3>
+          <span id="maleCountBadge" class="text-xs font-semibold text-gray-500">후보 0명</span>
+        </div>
+        <div id="maleCandidatesGrid" class="grid grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- 여자 베스트드레서 후보 섹션 -->
+      <div class="space-y-3 pt-2">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="text-base font-extrabold text-[#B45309] flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#D97706]"></span>
+            여자 베스트드레서 후보
+          </h3>
+          <span id="femaleCountBadge" class="text-xs font-semibold text-gray-500">후보 0명</span>
+        </div>
+        <div id="femaleCandidatesGrid" class="grid grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: 지구별여행자 여행 빙고게임           -->
+    <!-- ========================================== -->
+    <section id="tab-bingo" class="hidden space-y-4">
+      <!-- 빙고 헤더 & 상태 카드 -->
+      <div class="bg-white rounded-2xl border border-[#E8E2D9] shadow-sm p-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-[11px] font-bold text-[#2E86AB] uppercase tracking-wider">WORLD 50 CITIES BINGO</span>
+            <h2 class="text-lg font-extrabold text-gray-900 mt-0.5">전세계 50개 도시 5×5 빙고</h2>
+          </div>
+          <div class="bg-gradient-to-br from-[#1E5F74] to-[#2E86AB] text-white rounded-2xl px-3.5 py-2 text-center shadow-sm">
+            <div class="text-[10px] font-semibold text-sky-100">완성 빙고</div>
+            <div class="text-xl font-extrabold leading-tight"><span id="bingoLineCount">0</span> <span class="text-xs font-normal">줄</span></div>
+          </div>
+        </div>
+
+        <!-- 참가자 아이디 연동 안내 / 미입력 시 잠금 알림 -->
+        <div id="bingoLockNotice" class="mt-3 pt-3 border-t border-gray-100">
+          <div class="bg-amber-50 border border-amber-300 rounded-xl p-3 flex items-center justify-between gap-2">
+            <p class="text-xs font-bold text-amber-900 leading-snug">
+              🔒 상단에 <strong>이름이나 아이디</strong>를 먼저 적어주셔야 빙고게임에 참여할 수 있습니다.
+            </p>
+            <button type="button" onclick="focusGlobalUserInput()" class="flex-shrink-0 bg-[#D97706] text-white text-[11px] font-extrabold px-2.5 py-1.5 rounded-lg shadow-xs">
+              입력하기
+            </button>
+          </div>
+        </div>
+
+        <div id="bingoParticipantBar" class="hidden mt-3 pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
+          <span class="text-gray-500 font-bold">참가자 아이디 (달성 시 자동 등록)</span>
+          <span id="bingoActiveUserLabel" class="font-extrabold text-[#1E5F74] bg-[#E6F2F5] px-2.5 py-1 rounded-full"></span>
+        </div>
+
+        <!-- 빙고 달성 축하 배지 영역 -->
+        <div id="bingoBanner" class="hidden mt-3 bg-amber-50 border border-amber-300 rounded-xl p-2.5 text-center">
+          <p id="bingoBannerText" class="text-sm font-extrabold text-amber-800"></p>
+        </div>
+
+        <!-- 컨트롤 버튼 (랜덤 섞기 / 직접 입력 모드 전환) -->
+        <div class="mt-3 pt-3 border-t border-gray-100 flex flex-wrap items-center gap-2">
+          <button type="button" id="btnShuffleBingo" class="flex-1 bg-[#1E5F74] hover:bg-[#164A5B] active:scale-95 transition text-white text-xs font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-xs">
+            <span>🎲 자동 생성 (새 빙고판)</span>
+          </button>
+          <button type="button" id="btnToggleCustomBingo" class="flex-1 bg-amber-100 hover:bg-amber-200 active:scale-95 transition text-amber-900 text-xs font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5">
+            <span id="customModeLabel">✏️ 직접 입력 모드</span>
+          </button>
+        </div>
+        <div id="confirmCustomBingoWrap" class="hidden mt-2">
+          <button type="button" id="btnConfirmCustomBingo" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 transition text-white text-xs font-extrabold py-2.5 px-3 rounded-xl shadow-xs">
+            ✔ 빙고판 확정 (게임 시작하기)
+          </button>
+        </div>
+        <p id="bingoGuideText" class="text-[11px] text-gray-500 mt-2 text-center">
+          사회자가 부르는 도시를 터치하면 여권 스탬프가 찍힙니다! (가운데 칸은 무료 스탬프)
+        </p>
+      </div>
+
+      <!-- 5x5 빙고 보드 -->
+      <div class="relative bg-white rounded-2xl border-2 border-[#1E5F74]/20 shadow-md p-2.5 sm:p-3">
+        <div id="bingoGrid" class="grid grid-cols-5 gap-1.5 sm:gap-2 aspect-square w-full"></div>
+        <!-- 미입력 시 빙고판 참여 제한 오버레이 -->
+        <div id="bingoBoardLockOverlay" onclick="focusGlobalUserInput()" class="absolute inset-0 bg-white/75 backdrop-blur-[2px] rounded-2xl flex flex-col items-center justify-center p-4 text-center cursor-pointer z-10">
+          <span class="text-2xl mb-1">🪪</span>
+          <p class="text-sm font-extrabold text-gray-900">상단에 이름이나 아이디를 적어주세요</p>
+          <p class="text-xs text-gray-600 mt-1">입력 완료 후 빙고판 터치 및 게임 참여가 가능합니다.</p>
+          <span class="mt-2.5 inline-block bg-[#1E5F74] text-white text-xs font-extrabold px-4 py-2 rounded-xl shadow-sm">
+            지금 이름/아이디 입력하기 ↑
+          </span>
+        </div>
+      </div>
+
+      <!-- 실시간 빙고 달성자 명예의 전당 (선착순 자동 표시) -->
+      <div class="bg-white rounded-2xl border-2 border-amber-300/80 shadow-sm p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-gray-900 flex items-center gap-1.5">
+            <span>🏆 실시간 빙고 달성자 (선착순)</span>
+          </h3>
+          <span id="bingoWinnerCountBadge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">
+            달성 0명
+          </span>
+        </div>
+        <div id="bingoWinnersList" class="space-y-2">
+          <p class="text-xs text-gray-400 text-center py-3">
+            아직 빙고 달성자가 없습니다. 가장 먼저 빙고를 완성해 보세요!
+          </p>
+        </div>
+      </div>
+
+      <!-- 전세계 50개 도시 리스트 -->
+      <div class="bg-white rounded-2xl border border-[#E8E2D9] p-3.5">
+        <div class="flex items-center justify-between mb-2">
+          <h4 class="text-xs font-bold text-gray-700 flex items-center gap-1">
+            <span>🌍 빙고 게임 공식 전세계 50개 도시</span>
+          </h4>
+          <span class="text-[10px] font-bold text-[#2E86AB]">총 50개 도시</span>
+        </div>
+        <div id="keywordReferenceList" class="flex flex-wrap gap-1.5"></div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 4: 2027 내가 가고 싶은 여행지는?        -->
+    <!-- ========================================== -->
+    <section id="tab-wish" class="hidden space-y-4">
+      <!-- 상단 타이틀 & 안내 카드 -->
+      <div class="bg-white rounded-2xl border border-[#E8E2D9] shadow-sm p-4">
+        <span class="text-[11px] font-bold text-[#2E86AB] uppercase tracking-wider">2027 WISHLIST BOARDING PASS</span>
+        <h2 class="text-lg font-extrabold text-gray-900 mt-0.5">2027 내가 가고 싶은 여행지는?</h2>
+        <p class="text-xs text-gray-600 mt-1 leading-relaxed">
+          출발지 <strong class="text-[#1E5F74]">서울</strong>에서 떠나고 싶은 2027년 희망 여행지와 본인의 아이디를 한글로 입력해 보딩패스를 발권해 주세요!
+        </p>
+      </div>
+
+      <!-- 보딩패스 발권 입력 카드 -->
+      <div class="bg-white rounded-2xl border-2 border-[#1E5F74]/25 shadow-md overflow-hidden">
+        <!-- 티켓 상단 항공사 헤더 -->
+        <div class="bg-gradient-to-r from-[#1E5F74] to-[#2E86AB] text-white px-4 py-3 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-extrabold tracking-wider">JIGUBYEOL AIRLINES</span>
+            <span class="text-[10px] bg-white/20 px-2 py-0.5 rounded-full font-bold text-amber-200">FLIGHT JGB-2027</span>
+          </div>
+          <span class="text-[11px] font-bold tracking-widest uppercase text-sky-100">BOARDING PASS</span>
+        </div>
+
+        <!-- 실시간 노선 프리뷰 배너 -->
+        <div class="bg-[#FAF8F5] px-4 py-4 border-b border-[#E8E2D9]">
+          <div class="flex items-center justify-between gap-2 text-center">
+            <div class="flex-1">
+              <div class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">FROM · 출발지</div>
+              <div class="text-xl font-black text-[#1E5F74] mt-0.5">서울</div>
+              <div class="text-[10px] font-bold text-gray-400">SEOUL (ICN)</div>
+            </div>
+            <div class="flex flex-col items-center px-2">
+              <span class="text-lg text-[#D97706]">✈</span>
+              <span class="text-[10px] font-extrabold text-[#2E86AB] tracking-widest mt-0.5">2027</span>
+            </div>
+            <div class="flex-1">
+              <div class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">TO · 도착지</div>
+              <div id="liveDestPreview" class="text-xl font-black text-[#D97706] mt-0.5 truncate max-w-[130px] mx-auto">미정</div>
+              <div class="text-[10px] font-bold text-gray-400">DESTINATION</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 입력 폼 본문 -->
+        <div class="p-4 space-y-3.5">
+          <!-- 출발지 (서울 고정) -->
+          <div>
+            <label class="block text-xs font-extrabold text-gray-700 mb-1">출발지 (고정)</label>
+            <div class="w-full bg-gray-100 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm font-extrabold text-[#1E5F74] flex items-center justify-between">
+              <span>서울 (SEOUL)</span>
+              <span class="text-[11px] font-bold text-gray-400">출발 확정</span>
+            </div>
+          </div>
+
+          <!-- 도착지 (한글 빈칸 입력) -->
+          <div>
+            <label for="wishDestInput" class="block text-xs font-extrabold text-gray-700 mb-1">
+              도착지 (한글 입력) <span class="text-[#D97706]">*</span>
+            </label>
+            <input
+              id="wishDestInput"
+              type="text"
+              maxlength="30"
+              placeholder="가고 싶은 여행지를 한글로 입력 (예: 스위스, 아이슬란드)"
+              class="w-full bg-[#FAF8F5] border border-gray-300 rounded-xl px-3.5 py-3 text-sm font-extrabold text-gray-900 focus:outline-none focus:border-[#1E5F74] focus:bg-white focus:ring-2 focus:ring-[#1E5F74]/15"
+            />
+          </div>
+
+          <!-- 아이디 입력 (상단 체크인 정보 자동 연동) -->
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="wishUserIdInput" class="block text-xs font-extrabold text-gray-700">
+                탑승객 아이디 (상단 입력 정보 연동) <span class="text-[#D97706]">*</span>
+              </label>
+              <button type="button" onclick="focusGlobalUserInput()" class="text-[11px] font-bold text-[#2E86AB] underline">
+                상단에서 입력/수정
+              </button>
+            </div>
+            <input
+              id="wishUserIdInput"
+              type="text"
+              readonly
+              onclick="focusGlobalUserInput()"
+              placeholder="먼저 상단에 이름이나 아이디를 적어주세요"
+              class="w-full bg-[#FAF8F5] border border-gray-300 rounded-xl px-3.5 py-3 text-sm font-extrabold text-[#1E5F74] cursor-pointer focus:outline-none"
+            />
+          </div>
+
+          <div class="boarding-pass-divider my-2"></div>
+
+          <button
+            type="button"
+            id="btnSubmitWishPass"
+            class="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#1E5F74] to-[#2E86AB] hover:opacity-95 active:scale-[0.99] transition text-white text-sm font-extrabold shadow-md flex items-center justify-center gap-2"
+          >
+            <span>🎫 2027 희망 여행지 보딩패스 발권하기</span>
+          </button>
+          <p class="text-[11px] text-gray-400 text-center">
+            발권된 보딩패스는 운영자 전용 탑승권 보관함으로 안전하게 전송됩니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- 내 기기 발권 완료 확인 카드 (본인 접수 내역만 표시) -->
+      <div id="myIssuedWishCard" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold text-emerald-800">✔ 내 보딩패스 발권 접수 완료</span>
+          <span class="text-[10px] font-bold bg-emerald-600 text-white px-2 py-0.5 rounded-full">ISSUED</span>
+        </div>
+        <p id="myIssuedWishSummary" class="text-xs text-emerald-900 font-semibold"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 하단 고정 4탭 내비게이션 -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E8E2D9] shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
+    <div class="max-w-lg mx-auto grid grid-cols-4 h-16">
+      <button type="button" data-tab="schedule" onclick="switchTab('schedule')" class="nav-btn flex flex-col items-center justify-center gap-1 text-[#1E5F74] font-extrabold transition px-1">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span class="text-[10px] sm:text-[11px] truncate max-w-full">① 행사 순서</span>
+      </button>
+      <button type="button" data-tab="vote" onclick="switchTab('vote')" class="nav-btn flex flex-col items-center justify-center gap-1 text-gray-400 font-medium transition px-1">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+        </svg>
+        <span class="text-[10px] sm:text-[11px] truncate max-w-full">② 베스트드레서</span>
+      </button>
+      <button type="button" data-tab="bingo" onclick="switchTab('bingo')" class="nav-btn flex flex-col items-center justify-center gap-1 text-gray-400 font-medium transition px-1">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+        </svg>
+        <span class="text-[10px] sm:text-[11px] truncate max-w-full">③ 여행 빙고</span>
+      </button>
+      <button type="button" data-tab="wish" onclick="switchTab('wish')" class="nav-btn flex flex-col items-center justify-center gap-1 text-gray-400 font-medium transition px-1">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+        </svg>
+        <span class="text-[10px] sm:text-[11px] truncate max-w-full">④ 2027 여행지</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========================================== -->
+  <!-- 운영자 비밀번호 모달 (힌트 없음)            -->
+  <!-- ========================================== -->
+  <div id="adminPinModal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xs w-full p-5 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-gray-900">🔐 운영자 모드 인증</h3>
+        <button type="button" onclick="closeAdminPinModal()" class="text-gray-400 hover:text-gray-600 font-bold">✕</button>
+      </div>
+      <p class="text-xs text-gray-600">
+        현장 운영진 전용 메뉴입니다.
+      </p>
+      <input id="adminPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="관리자 비밀번호 4자리 입력" class="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-center text-lg tracking-widest font-extrabold focus:outline-none focus:border-[#1E5F74]" />
+      <button type="button" id="btnConfirmPin" class="w-full py-3 rounded-xl bg-[#1E5F74] hover:bg-[#164A5B] text-white text-sm font-bold shadow-sm">
+        운영자 패널 열기
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 운영자 관리 대시보드 모달                  -->
+  <!-- ========================================== -->
+  <div id="adminPanelModal" class="fixed inset-0 z-50 hidden bg-black/70 overflow-y-auto p-3 sm:p-5">
+    <div class="bg-[#FAF8F5] rounded-2xl max-w-lg mx-auto overflow-hidden shadow-2xl border border-[#E8E2D9] my-2">
+      <!-- 운영자 패널 헤더 -->
+      <div class="bg-[#1E5F74] text-white px-4 py-3.5 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">STAFF CONTROL PANEL</span>
+          <h3 class="text-base font-extrabold">송년회 실시간 운영자 대시보드</h3>
+        </div>
+        <button type="button" onclick="closeAdminPanel()" class="bg-white/20 hover:bg-white/30 rounded-xl px-3 py-1.5 text-xs font-bold">닫기 ✕</button>
+      </div>
+
+      <div class="p-4 space-y-5">
+        <!-- 1. 베스트드레서 후보 현장 촬영/등록 -->
+        <div class="bg-white rounded-2xl border border-[#E8E2D9] p-4 space-y-3 shadow-xs">
+          <h4 class="text-sm font-extrabold text-gray-900 flex items-center gap-1.5">
+            <span>📸 베스트드레서 후보 등록 (즉석 촬영/앨범)</span>
+          </h4>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="candGender" value="male" checked class="peer sr-only" />
+              <div class="text-center py-2.5 rounded-xl border border-gray-200 peer-checked:bg-[#1E5F74] peer-checked:text-white peer-checked:border-[#1E5F74] text-xs font-bold transition">
+                👨 남자 후보
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="candGender" value="female" class="peer sr-only" />
+              <div class="text-center py-2.5 rounded-xl border border-gray-200 peer-checked:bg-[#D97706] peer-checked:text-white peer-checked:border-[#D97706] text-xs font-bold transition">
+                👩 여자 후보
+              </div>
+            </label>
+          </div>
+
+          <input id="candNameInput" type="text" placeholder="후보 이름 또는 닉네임 (예: 최경주)" class="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-[#1E5F74]" />
+          <input id="candDescInput" type="text" placeholder="패션 한줄 소개 (예: 럭셔리 트래블 룩)" class="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-[#1E5F74]" />
+
+          <div>
+            <label class="block w-full cursor-pointer bg-sky-50 hover:bg-sky-100 border-2 border-dashed border-[#2E86AB] rounded-xl p-3 text-center transition">
+              <input id="candPhotoInput" type="file" accept="image/*" capture="environment" class="hidden" />
+              <span class="text-xs font-bold text-[#1E5F74]">📷 스마트폰 카메라 촬영 / 앨범 사진 선택</span>
+              <span id="photoFileName" class="block text-[11px] text-gray-500 mt-1">선택된 사진 없음</span>
+            </label>
+            <img id="photoPreview" src="" alt="미리보기" class="hidden mt-2.5 w-32 h-40 object-cover rounded-xl mx-auto border border-gray-200 shadow-xs" />
+          </div>
+
+          <button type="button" id="btnRegisterCandidate" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#1E5F74] to-[#2E86AB] hover:opacity-95 active:scale-[0.99] transition text-white text-sm font-extrabold shadow-sm">
+            ＋ 베스트드레서 후보 등록하기
+          </button>
+        </div>
+
+        <!-- 2. 투표 상태 & 결과 공개 설정 -->
+        <div class="bg-white rounded-2xl border border-[#E8E2D9] p-4 space-y-3 shadow-xs">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h4 class="text-sm font-extrabold text-gray-900">🗳️ 투표 진행 / 마감 전환</h4>
+              <p class="text-[11px] text-gray-500">마감 시 신규 투표 및 투표 변경이 잠금 처리됩니다.</p>
+            </div>
+            <button type="button" id="btnToggleVotingClosed" class="flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold transition bg-emerald-600 text-white">
+              현재: 투표 진행중
+            </button>
+          </div>
+
+          <div class="pt-2.5 border-t border-gray-100 flex items-center justify-between gap-2">
+            <div>
+              <h4 class="text-sm font-extrabold text-gray-900">🏆 실시간 득표수 공개 설정</h4>
+              <p class="text-[11px] text-gray-500">공개 전환 시 모든 화면에 득표수와 1위 왕관이 표시됩니다.</p>
+            </div>
+            <button type="button" id="btnToggleReveal" class="flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold transition bg-gray-200 text-gray-700">
+              현재: 집계중(비공개)
+            </button>
+          </div>
+
+          <!-- 운영자 전용 실시간 득표 현황 및 후보 삭제 리스트 -->
+          <div class="pt-2.5 border-t border-gray-100 space-y-2">
+            <div class="text-xs font-bold text-gray-700">등록된 후보 및 실시간 득표 관리</div>
+            <div id="adminCandidateList" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+        <!-- 3. 현재 진행 중인 행사 순서 하이라이트 설정 -->
+        <div class="bg-white rounded-2xl border border-[#E8E2D9] p-4 space-y-2.5 shadow-xs">
+          <h4 class="text-sm font-extrabold text-gray-900">🕒 현재 진행 순서 하이라이트 설정</h4>
+          <p class="text-[11px] text-gray-500">선택한 순서가 참석자 화면 상단에 '현재 진행중'으로 강조됩니다.</p>
+          <select id="adminActiveStepSelect" class="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-xs font-bold text-gray-800 bg-white focus:outline-none focus:border-[#1E5F74]">
+            <option value="-1">하이라이트 없음 (전체 일반 표시)</option>
+            <option value="0">1. 오후 6:00 | 입장 시작</option>
+            <option value="1">2. 오후 7:00 | 행사 시작 (메인 프로그램)</option>
+            <option value="2">3. 오후 8:00 ~ 10:00 | 자유시간 & 투표</option>
+            <option value="3">4. 오후 10:00 | 시상 및 피날레</option>
+            <option value="4">5. 오후 10:00 ~ 12:00 | 자유시간</option>
+            <option value="5">6. 오전 12:00 (24:00) | 행사종료</option>
+          </select>
+        </div>
+
+        <!-- 4. 2027 내가 가고 싶은 여행지 보딩패스 보관함 (운영자 전용 열람) -->
+        <div class="bg-white rounded-2xl border border-[#E8E2D9] p-4 space-y-3 shadow-xs">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h4 class="text-sm font-extrabold text-gray-900">🎫 2027 희망 여행지 보딩패스 확인</h4>
+              <p class="text-[11px] text-gray-500">아이디나 이름을 클릭하면 실제 보딩패스 탑승권이 팝업으로 크게 열립니다.</p>
+            </div>
+            <span id="adminWishCountBadge" class="flex-shrink-0 text-xs font-extrabold px-2.5 py-1 rounded-full bg-sky-100 text-[#1E5F74]">
+              총 0명
+            </span>
+          </div>
+          <div id="adminWishList" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- 5. 전세계 50개 도시 빙고 사회자 진행 & 달성자 관리 -->
+        <div class="bg-white rounded-2xl border border-[#E8E2D9] p-4 space-y-3 shadow-xs">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h4 class="text-sm font-extrabold text-gray-900">🌍 50개 도시 빙고 사회자 진행</h4>
+              <p class="text-[11px] text-gray-500">50개 도시 중 중복 없이 랜덤으로 하나씩 뽑아 호명할 수 있습니다.</p>
+            </div>
+            <span id="adminCalledCountBadge" class="flex-shrink-0 text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">
+              0 / 50
+            </span>
+          </div>
+
+          <div class="bg-[#FAF8F5] border border-[#E8E2D9] rounded-xl p-3 text-center">
+            <div class="text-[10px] font-bold text-gray-400 uppercase">현재 호명 도시</div>
+            <div id="adminCurrentCalledCity" class="text-xl font-black text-[#1E5F74] mt-0.5">대기 중</div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="btnDrawNextCity" class="py-2.5 px-3 rounded-xl bg-[#1E5F74] hover:bg-[#164A5B] text-white text-xs font-extrabold shadow-xs">
+              🎲 다음 도시 뽑기
+            </button>
+            <button type="button" id="btnResetBingoGame" class="py-2.5 px-3 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-extrabold">
+              🔄 호명·달성자 초기화
+            </button>
+          </div>
+
+          <div id="adminCalledHistoryList" class="flex flex-wrap gap-1 max-h-28 overflow-y-auto pt-1"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 보딩패스 크게 보기 모달 (운영자 발표용)      -->
+  <!-- ========================================== -->
+  <div id="boardingPassModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto" onclick="closeBoardingPassModal()">
+    <div class="max-w-md w-full my-auto" onclick="event.stopPropagation()">
+      <div id="boardingPassModalBody"></div>
+      <div id="boardingPassModalControls" class="mt-3 flex items-center gap-2">
+        <button type="button" id="btnPrevBoardingPass" onclick="navigateBoardingPass(-1)" class="flex-1 py-3 rounded-xl bg-white/20 hover:bg-white/30 text-white border border-white/30 text-xs font-extrabold transition">
+          ◀ 이전 탑승권
+        </button>
+        <button type="button" onclick="closeBoardingPassModal()" class="flex-1 py-3 rounded-xl bg-white hover:bg-gray-100 text-gray-900 text-xs font-extrabold shadow-lg transition">
+          닫기 ✕
+        </button>
+        <button type="button" id="btnNextBoardingPass" onclick="navigateBoardingPass(1)" class="flex-1 py-3 rounded-xl bg-white/20 hover:bg-white/30 text-white border border-white/30 text-xs font-extrabold transition">
+          다음 탑승권 ▶
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 후보 사진 확대 보기 모달                    -->
+  <!-- ========================================== -->
+  <div id="imageModal" class="fixed inset-0 z-50 hidden bg-black/80 flex items-center justify-center p-4" onclick="closeImageModal()">
+    <div class="bg-white rounded-2xl max-w-sm w-full overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      <div class="relative bg-gray-900 aspect-[4/5]">
+        <img id="modalImg" src="" alt="후보 확대 사진" class="w-full h-full object-cover" />
+        <button type="button" onclick="closeImageModal()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 text-white font-bold flex items-center justify-center">✕</button>
+      </div>
+      <div class="p-4">
+        <div class="flex items-center justify-between gap-2">
+          <h4 id="modalName" class="text-base font-extrabold text-gray-900"></h4>
+          <span id="modalGenderBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full"></span>
+        </div>
+        <p id="modalDesc" class="text-xs text-gray-600 mt-1.5"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 빙고 직접 입력 모달                        -->
+  <!-- ========================================== -->
+  <div id="bingoInputModal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4" onclick="closeBingoInputModal()">
+    <div class="bg-white rounded-2xl max-w-xs w-full p-5 shadow-2xl space-y-3" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-gray-900">✏️ 빙고 칸 도시 입력</h3>
+        <button type="button" onclick="closeBingoInputModal()" class="text-gray-400 hover:text-gray-600 font-bold">✕</button>
+      </div>
+      <p class="text-xs text-gray-500">전세계 50개 도시 중 하나를 입력하거나 아래에서 선택하세요.</p>
+      <input id="bingoCellTextInput" type="text" maxlength="12" placeholder="예: 파리, 런던, 도쿄, 뉴욕" class="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-sm font-bold text-center focus:outline-none focus:border-[#1E5F74]" />
+      <div id="bingoQuickCityChips" class="flex flex-wrap gap-1 max-h-32 overflow-y-auto p-1 bg-gray-50 rounded-xl border border-gray-100"></div>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button type="button" onclick="closeBingoInputModal()" class="py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold">취소</button>
+        <button type="button" onclick="saveBingoCellText()" class="py-2.5 rounded-xl bg-[#1E5F74] hover:bg-[#164A5B] text-white text-xs font-bold">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 빙고 달성 시 아이디 미입력 안내 모달         -->
+  <!-- ========================================== -->
+  <div id="bingoWinnerIdModal" class="fixed inset-0 z-50 hidden bg-black/70 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xs w-full p-5 shadow-2xl space-y-3">
+      <div class="text-center">
+        <span class="inline-block text-2xl">🎊</span>
+        <h3 class="text-base font-extrabold text-gray-900 mt-1">빙고 달성 축하합니다!</h3>
+        <p class="text-xs text-gray-600 mt-1">
+          하단 실시간 빙고 달성자 명단에 자동으로 등록할 아이디를 입력해 주세요.
+        </p>
+      </div>
+      <input id="bingoModalWinnerIdInput" type="text" maxlength="20" placeholder="본인의 아이디(닉네임) 입력" class="w-full border-2 border-[#D97706] rounded-xl px-3 py-2.5 text-sm font-extrabold text-center focus:outline-none" />
+      <button type="button" id="btnConfirmWinnerId" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#D97706] to-[#B45309] text-white text-xs font-extrabold shadow-md">
+        🏆 하단 달성자 명단에 등록하기
+      </button>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 배너 -->
+  <div id="toastBox" class="fixed top-20 inset-x-0 z-50 pointer-events-none flex justify-center px-4 transition-opacity duration-200 opacity-0">
+    <div id="toastMsg" class="bg-gray-900/90 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg max-w-sm text-center"></div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- JavaScript & Firebase Firestore 실시간 연동  -->
+  <!-- ========================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, addDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ============================================================
+    // [GitHub + Cloudflare Pages 외부 배포용 실시간 DB 설정]
+    // 발급받은 Firebase 설정값이 연결되어 모든 참석자가 동일한 실시간 화면을 봅니다.
+    // ============================================================
+    const CUSTOM_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyB6PLVlo2DnJB3GDXq7bko5q5MzM24OhYY",
+      authDomain: "yearandparty.firebaseapp.com",
+      projectId: "yearandparty",
+      storageBucket: "yearandparty.firebasestorage.app",
+      messagingSenderId: "556072339460",
+      appId: "1:556072339460:web:a02e59ca0b654920264d51"
+    };
+
+    // ------------------------------------------------------------
+    // 1. 전역 상태 및 기본 데이터 정의
+    // ------------------------------------------------------------
+    const SCHEDULE_DATA = [
+      {
+        id: 0,
+        time: "18:00 (오후 6시)",
+        gate: "GATE 01",
+        title: "입장 시작",
+        subtitle: "웰컴 체크인 & 좌석 안내",
+        details: []
+      },
+      {
+        id: 1,
+        time: "19:00 (오후 7시)",
+        gate: "GATE 02",
+        title: "행사 시작",
+        subtitle: "2026년 한 해의 발자취와 2027년 새로운 여정",
+        details: [
+          "2026 지구별여행자 여행스토리",
+          "지구별여행자 순간포착",
+          "TCAT의 세계여행",
+          "2027 지구별여행자 여행 계획",
+          "QUIZ & 간단 게임"
+        ]
+      },
+      {
+        id: 2,
+        time: "20:00 ~ 22:00 (8시 ~ 10시)",
+        gate: "GATE 03",
+        title: "자유시간",
+        subtitle: "디너 & 네트워킹, 베스트드레서 후보 촬영 및 투표 진행",
+        details: []
+      },
+      {
+        id: 3,
+        time: "22:00 (10:00)",
+        gate: "GATE 04",
+        title: "남녀 베스트드레서 발표 · 선물추첨 · 기념사진촬영",
+        subtitle: "영예의 수상자 발표 및 행운의 피날레",
+        details: [
+          "남녀 베스트드레서 발표",
+          "선물추첨",
+          "기념사진촬영"
+        ]
+      },
+      {
+        id: 4,
+        time: "22:00 ~ 24:00 (10시 ~ 12시)",
+        gate: "GATE 05",
+        title: "자유시간",
+        subtitle: "송년회 뒤풀이 및 자유로운 교류",
+        details: []
+      },
+      {
+        id: 5,
+        time: "24:00 (12시)",
+        gate: "ARRIVAL",
+        title: "행사종료",
+        subtitle: "2026년 한 해 함께해 주신 모든 지구별여행자 여러분 감사합니다",
+        details: []
+      }
+    ];
+
+    const WORLD_CITIES = [
+      "서울", "도쿄", "오사카", "교토", "삿포로",
+      "후쿠오카", "베이징", "상하이", "칭따오", "시안",
+      "홍콩", "타이베이", "방콕", "치앙마이", "하노이",
+      "다낭", "호치민", "싱가포르", "쿠알라룸푸르", "발리",
+      "마닐라", "세부", "두바이", "이스탄불", "카이로",
+      "런던", "파리", "로마", "밀라노", "베네치아",
+      "바르셀로나", "마드리드", "리스본", "암스테르담", "브뤼셀",
+      "취리히", "인터라켄", "뮌헨", "프랑크푸르트", "빈",
+      "프라하", "부다페스트", "바르샤바", "아테네", "뉴욕",
+      "로스앤젤레스", "샌프란시스코", "밴쿠버", "시드니", "오클랜드"
+    ];
+
+    // 기기 고유 ID (로그인 없이 1인 남1/여1 투표 식별용)
+    let deviceId = localStorage.getItem("jigubyeol_device_id");
+    if (!deviceId) {
+      deviceId = "dev_" + (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).substring(2) + Date.now());
+      localStorage.setItem("jigubyeol_device_id", deviceId);
+    }
+
+    // 앱 실시간 데이터 상태
+    let appState = {
+      candidates: [],   // { id, gender, name, desc, photoBase64, createdAt }
+      votes: [],        // { id, deviceId, gender, candidateId }
+      wishes: [],       // { id, deviceId, userIdInput, origin, destination, seatNo, createdAt }
+      bingoWinners: [], // { id, deviceId, nickname, lines, achievedAt }
+      calledCities: [], // 호명된 도시 목록
+      settings: {
+        revealResults: false,
+        votingClosed: false,
+        activeStep: 1 // 기본 하이라이트: 19:00 행사 시작
+      }
+    };
+
+    let isAdminUnlocked = sessionStorage.getItem("jigubyeol_admin_ok") === "1";
+    let compressedPhotoBase64 = "";
+    let currentUser = null;
+    let db = null;
+    let appId = typeof __app_id !== "undefined" ? __app_id : "jigubyeol-2026-party";
+    let toastTimer = null;
+
+    // ------------------------------------------------------------
+    // 2. 공통 UI 유틸 (탭 전환, 토스트, 컨페티)
+    // ------------------------------------------------------------
+    window.switchTab = function(tabName) {
+      ["schedule", "vote", "bingo", "wish"].forEach((name) => {
+        const sec = document.getElementById(`tab-${name}`);
+        if (sec) sec.classList.toggle("hidden", name !== tabName);
+      });
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        const isTarget = btn.getAttribute("data-tab") === tabName;
+        if (isTarget) {
+          btn.classList.remove("text-gray-400", "font-medium");
+          btn.classList.add("text-[#1E5F74]", "font-extrabold");
+        } else {
+          btn.classList.remove("text-[#1E5F74]", "font-extrabold");
+          btn.classList.add("text-gray-400", "font-medium");
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      const text = document.getElementById("toastMsg");
+      if (!box || !text) return;
+      text.textContent = msg;
+      box.classList.remove("opacity-0");
+      box.classList.add("opacity-100");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.remove("opacity-100");
+        box.classList.add("opacity-0");
+      }, 2600);
+    }
+
+    function launchConfetti() {
+      const colors = ["#1E5F74", "#2E86AB", "#D97706", "#F59E0B", "#10B981", "#EF4444"];
+      for (let i = 0; i < 36; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.borderRadius = i % 2 === 0 ? "50%" : "2px";
+        piece.style.animationDuration = (1.8 + Math.random() * 1.4) + "s";
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 3300);
+      }
+    }
+
+    // ------------------------------------------------------------
+    // 3. [기능 1] 행사 순서 렌더링 및 실시간 하이라이트
+    // ------------------------------------------------------------
+    window.setLiveScheduleStep = async function(stepId) {
+      if (!isAdminUnlocked) return;
+      const nextStep = appState.settings.activeStep === stepId ? -1 : stepId;
+      appState.settings.activeStep = nextStep;
+      renderSchedule();
+      if (typeof renderAdminPanel === "function") renderAdminPanel();
+
+      if (currentUser && db) {
+        try {
+          await setDoc(
+            doc(db, "artifacts", appId, "public", "data", "party_settings", "config"),
+            {
+              revealResults: appState.settings.revealResults,
+              votingClosed: appState.settings.votingClosed,
+              activeStep: nextStep
+            }
+          );
+        } catch (err) {
+          console.error("진행 순서 업데이트 오류:", err);
+        }
+      }
+      showToast(nextStep === -1 ? "진행 중 하이라이트가 해제되었습니다." : "현재 진행 중(LIVE) 순서가 변경되었습니다.");
+    };
+
+    function renderSchedule() {
+      const listEl = document.getElementById("scheduleList");
+      const hintEl = document.getElementById("scheduleAdminHint");
+      if (!listEl) return;
+
+      if (hintEl) {
+        hintEl.classList.toggle("hidden", !isAdminUnlocked);
+      }
+
+      const activeStep = appState.settings.activeStep;
+      listEl.innerHTML = SCHEDULE_DATA.map((item) => {
+        const isLive = item.id === activeStep;
+        return `
+          <div
+            ${isAdminUnlocked ? `onclick="setLiveScheduleStep(${item.id})"` : ""}
+            class="rounded-2xl border ${
+              isLive
+                ? "border-[#D97706] bg-amber-50/70 ring-2 ring-[#D97706]/30 shadow-md"
+                : "border-[#E8E2D9] bg-white shadow-xs"
+            } p-4 transition ${isAdminUnlocked ? "cursor-pointer hover:border-[#2E86AB]" : ""}"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-extrabold tracking-wider px-2.5 py-0.5 rounded-full ${
+                isLive ? "bg-[#D97706] text-white" : "bg-[#E6F2F5] text-[#1E5F74]"
+              }">
+                ${item.gate} · ${item.time}
+              </span>
+              ${
+                isLive
+                  ? `<span class="inline-flex items-center gap-1 text-[11px] font-black text-[#B45309] bg-amber-200/80 px-2 py-0.5 rounded-full animate-pulse">
+                      ● 현재 진행 중 (LIVE)
+                    </span>`
+                  : ""
+              }
+            </div>
+            <h3 class="text-base font-extrabold text-gray-900 mt-2">${item.title}</h3>
+            <p class="text-xs text-gray-600 mt-0.5">${item.subtitle}</p>
+            ${
+              item.details.length > 0
+                ? `<ul class="mt-2.5 pt-2.5 border-t border-dashed border-[#E8E2D9] space-y-1.5">
+                    ${item.details
+                      .map(
+                        (d) => `
+                        <li class="text-xs font-bold text-[#1E5F74] flex items-center gap-1.5">
+                          <span class="w-1.5 h-1.5 rounded-full bg-[#D97706]"></span>
+                          <span>${d}</span>
+                        </li>`
+                      )
+                      .join("")}
+                  </ul>`
+                : ""
+            }
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ------------------------------------------------------------
+    // 4. [기능 2] 남녀 베스트드레서 실시간 투표 (남1 / 여1)
+    // ------------------------------------------------------------
+    window.castVote = async function(candidateId, gender) {
+      if (appState.settings.votingClosed) {
+        showToast("🔒 베스트드레서 투표가 마감되었습니다.");
+        return;
+      }
+
+      const voteDocId = `${deviceId}_${gender}`;
+      const existingVote = appState.votes.find((v) => v.deviceId === deviceId && v.gender === gender);
+      if (existingVote && existingVote.candidateId === candidateId) {
+        showToast("이미 해당 후보에게 투표하셨습니다.");
+        return;
+      }
+
+      const cand = appState.candidates.find((c) => c.id === candidateId);
+      const votePayload = {
+        deviceId,
+        gender,
+        candidateId,
+        updatedAt: Date.now()
+      };
+
+      if (!currentUser || !db) {
+        const idx = appState.votes.findIndex((v) => v.deviceId === deviceId && v.gender === gender);
+        if (idx >= 0) {
+          appState.votes[idx] = { id: voteDocId, ...votePayload };
+        } else {
+          appState.votes.push({ id: voteDocId, ...votePayload });
+        }
+        renderCandidates();
+        showToast(`✔ ${gender === "male" ? "남자" : "여자"} 부문 [${cand ? cand.name : ""}] 후보에게 투표 완료!`);
+        return;
+      }
+
+      try {
+        await setDoc(doc(db, "artifacts", appId, "public", "data", "party_votes", voteDocId), votePayload);
+        showToast(`✔ ${gender === "male" ? "남자" : "여자"} 부문 [${cand ? cand.name : ""}] 후보에게 투표 완료!`);
+      } catch (err) {
+        console.error("투표 저장 오류:", err);
+        showToast("투표 처리 중 오류가 발생했습니다.");
+      }
+    };
+
+    window.openImageModal = function(candId) {
+      const cand = appState.candidates.find((c) => c.id === candId);
+      if (!cand) return;
+      document.getElementById("modalImg").src = cand.photoBase64;
+      document.getElementById("modalName").textContent = cand.name;
+      const badge = document.getElementById("modalGenderBadge");
+      if (cand.gender === "male") {
+        badge.textContent = "남자 후보";
+        badge.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-100 text-[#1E5F74]";
+      } else {
+        badge.textContent = "여자 후보";
+        badge.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-[#B45309]";
+      }
+      document.getElementById("modalDesc").textContent = cand.desc || "";
+      document.getElementById("imageModal").classList.remove("hidden");
+    };
+
+    window.closeImageModal = function() {
+      document.getElementById("imageModal").classList.add("hidden");
+    };
+
+    function renderCandidates() {
+      const maleGrid = document.getElementById("maleCandidatesGrid");
+      const femaleGrid = document.getElementById("femaleCandidatesGrid");
+      if (!maleGrid || !femaleGrid) return;
+
+      const statusBadge = document.getElementById("voteStatusBadge");
+      if (statusBadge) {
+        if (appState.settings.votingClosed) {
+          statusBadge.textContent = "투표 마감";
+          statusBadge.className = "flex-shrink-0 text-xs font-bold px-2.5 py-1 rounded-full bg-red-100 text-red-700";
+        } else {
+          statusBadge.textContent = "투표 진행중";
+          statusBadge.className = "flex-shrink-0 text-xs font-bold px-2.5 py-1 rounded-full bg-sky-100 text-[#1E5F74]";
+        }
+      }
+
+      const voteCounts = {};
+      appState.votes.forEach((v) => {
+        voteCounts[v.candidateId] = (voteCounts[v.candidateId] || 0) + 1;
+      });
+
+      const myMaleVote = appState.votes.find((v) => v.deviceId === deviceId && v.gender === "male");
+      const myFemaleVote = appState.votes.find((v) => v.deviceId === deviceId && v.gender === "female");
+
+      const maleCands = appState.candidates.filter((c) => c.gender === "male");
+      const femaleCands = appState.candidates.filter((c) => c.gender === "female");
+
+      const myMaleCand = myMaleVote ? maleCands.find((c) => c.id === myMaleVote.candidateId) : null;
+      const myFemaleCand = myFemaleVote ? femaleCands.find((c) => c.id === myFemaleVote.candidateId) : null;
+
+      const maleStatusEl = document.getElementById("myMaleVoteStatus");
+      if (maleStatusEl) {
+        maleStatusEl.innerHTML = myMaleCand
+          ? `<span class="text-[#1E5F74] font-bold">남자 부문</span><span class="font-extrabold text-[#1E5F74] truncate max-w-[90px]">✔ ${myMaleCand.name}</span>`
+          : `<span class="text-gray-500 font-medium">남자 부문</span><span class="font-bold text-gray-700">미투표</span>`;
+      }
+
+      const femaleStatusEl = document.getElementById("myFemaleVoteStatus");
+      if (femaleStatusEl) {
+        femaleStatusEl.innerHTML = myFemaleCand
+          ? `<span class="text-[#B45309] font-bold">여자 부문</span><span class="font-extrabold text-[#B45309] truncate max-w-[90px]">✔ ${myFemaleCand.name}</span>`
+          : `<span class="text-gray-500 font-medium">여자 부문</span><span class="font-bold text-gray-700">미투표</span>`;
+      }
+
+      document.getElementById("maleCountBadge").textContent = `후보 ${maleCands.length}명`;
+      document.getElementById("femaleCountBadge").textContent = `후보 ${femaleCands.length}명`;
+
+      const renderGroup = (list, gender, myVoteObj) => {
+        if (list.length === 0) {
+          return `
+            <div class="col-span-2 bg-white rounded-2xl border border-dashed border-[#E8E2D9] p-6 text-center text-xs text-gray-400">
+              아직 등록된 ${gender === "male" ? "남자" : "여자"} 후보가 없습니다.<br/>
+              운영진이 현장에서 사진을 촬영해 등록하면 바로 표시됩니다.
+            </div>
+          `;
+        }
+
+        const maxVotes = Math.max(0, ...list.map((c) => voteCounts[c.id] || 0));
+
+        return list
+          .map((c) => {
+            const count = voteCounts[c.id] || 0;
+            const isSelected = myVoteObj && myVoteObj.candidateId === c.id;
+            const isWinner = appState.settings.revealResults && maxVotes > 0 && count === maxVotes;
+            const btnDisabled = appState.settings.votingClosed;
+
+            return `
+              <div class="bg-white rounded-2xl border-2 ${
+                isSelected
+                  ? gender === "male"
+                    ? "border-[#1E5F74] shadow-md"
+                    : "border-[#D97706] shadow-md"
+                  : "border-[#E8E2D9] shadow-xs"
+              } overflow-hidden flex flex-col">
+                <div class="relative aspect-[4/5] bg-gray-100 cursor-pointer overflow-hidden" onclick="openImageModal('${c.id}')">
+                  <img src="${c.photoBase64}" alt="${c.name}" class="w-full h-full object-cover" />
+                  ${
+                    isWinner
+                      ? `<span class="absolute top-2 left-2 bg-amber-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow">
+                          👑 1위 (${count}표)
+                        </span>`
+                      : appState.settings.revealResults
+                      ? `<span class="absolute top-2 left-2 bg-black/70 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+                          ${count}표
+                        </span>`
+                      : ""
+                  }
+                  <span class="absolute bottom-2 right-2 bg-black/50 text-white text-[10px] px-1.5 py-0.5 rounded">확대</span>
+                </div>
+                <div class="p-3 flex-1 flex flex-col justify-between gap-2">
+                  <div>
+                    <h4 class="text-sm font-extrabold text-gray-900 truncate">${c.name}</h4>
+                    <p class="text-[11px] text-gray-500 line-clamp-1 mt-0.5">${c.desc || ""}</p>
+                  </div>
+                  <button
+                    type="button"
+                    ${btnDisabled ? "disabled" : ""}
+                    onclick="castVote('${c.id}', '${gender}')"
+                    class="w-full py-2 rounded-xl text-xs font-extrabold transition ${
+                      isSelected
+                        ? gender === "male"
+                          ? "bg-[#1E5F74] text-white"
+                          : "bg-[#D97706] text-white"
+                        : btnDisabled
+                        ? "bg-gray-100 text-gray-400 cursor-not-allowed"
+                        : "bg-[#FAF8F5] hover:bg-sky-50 text-gray-800 border border-gray-200"
+                    }"
+                  >
+                    ${isSelected ? "✔ 투표 완료" : btnDisabled ? "투표 마감" : "투표하기"}
+                  </button>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      };
+
+      maleGrid.innerHTML = renderGroup(maleCands, "male", myMaleVote);
+      femaleGrid.innerHTML = renderGroup(femaleCands, "female", myFemaleVote);
+    }
+
+    // ------------------------------------------------------------
+    // 6. [기능 3] 전세계 50개 도시 5x5 여권 스탬프 여행 빙고게임
+    // ------------------------------------------------------------
+    const BINGO_STORAGE_KEY = "jigubyeol_bingo_cities_50_v1";
+    const USER_NICKNAME_KEY = "jigubyeol_user_nickname";
+
+    let bingoState = {
+      cells: [],        // 길이 25 배열: { text, stamped }
+      customMode: false,
+      editingIndex: -1,
+      lastCelebratedLines: 0,
+      pendingLines: 0
+    };
+
+    function getRegisteredUserName() {
+      return (localStorage.getItem(USER_NICKNAME_KEY) || "").trim();
+    }
+
+    window.focusGlobalUserInput = function() {
+      const formWrap = document.getElementById("userCheckinFormWrap");
+      const doneWrap = document.getElementById("userCheckinDoneWrap");
+      const inputEl = document.getElementById("globalUserNameInput");
+      if (formWrap && doneWrap && inputEl) {
+        formWrap.classList.remove("hidden");
+        doneWrap.classList.add("hidden");
+        inputEl.value = getRegisteredUserName();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        setTimeout(() => {
+          inputEl.focus();
+          inputEl.select();
+        }, 180);
+      }
+    };
+
+    function updateUserCheckinUI() {
+      const name = getRegisteredUserName();
+      const hasName = Boolean(name);
+
+      const card = document.getElementById("userCheckinCard");
+      const formWrap = document.getElementById("userCheckinFormWrap");
+      const doneWrap = document.getElementById("userCheckinDoneWrap");
+      const displayNameEl = document.getElementById("displayCheckedInName");
+
+      if (hasName) {
+        if (card) {
+          card.classList.remove("border-[#2E86AB]/40");
+          card.classList.add("border-emerald-400/70", "bg-emerald-50/30");
+        }
+        if (formWrap) formWrap.classList.add("hidden");
+        if (doneWrap) doneWrap.classList.remove("hidden");
+        if (displayNameEl) displayNameEl.textContent = name;
+      } else {
+        if (card) {
+          card.classList.add("border-[#2E86AB]/40");
+          card.classList.remove("border-emerald-400/70", "bg-emerald-50/30");
+        }
+        if (formWrap) formWrap.classList.remove("hidden");
+        if (doneWrap) doneWrap.classList.add("hidden");
+      }
+
+      // 빙고 탭 잠금 및 참가자 표시 동기화
+      const bingoLockNotice = document.getElementById("bingoLockNotice");
+      const bingoParticipantBar = document.getElementById("bingoParticipantBar");
+      const bingoActiveUserLabel = document.getElementById("bingoActiveUserLabel");
+      const bingoOverlay = document.getElementById("bingoBoardLockOverlay");
+
+      if (bingoLockNotice) bingoLockNotice.classList.toggle("hidden", hasName);
+      if (bingoParticipantBar) bingoParticipantBar.classList.toggle("hidden", !hasName);
+      if (bingoActiveUserLabel) bingoActiveUserLabel.textContent = name;
+      if (bingoOverlay) bingoOverlay.classList.toggle("hidden", hasName);
+
+      // 2027 보딩패스 탭 탑승객 아이디 입력란 동기화
+      const wishUserInput = document.getElementById("wishUserIdInput");
+      if (wishUserInput) {
+        wishUserInput.value = name;
+      }
+    }
+
+    function saveGlobalUserName() {
+      const inputEl = document.getElementById("globalUserNameInput");
+      if (!inputEl) return;
+      const val = inputEl.value.trim();
+      if (!val) {
+        showToast("당신의 이름이나 아이디를 적어주세요!");
+        inputEl.focus();
+        return;
+      }
+      localStorage.setItem(USER_NICKNAME_KEY, val);
+      updateUserCheckinUI();
+
+      const existingWinner = appState.bingoWinners.find((w) => w.deviceId === deviceId);
+      if (existingWinner && existingWinner.nickname !== val) {
+        syncBingoWinnerRecord(val, existingWinner.lines, existingWinner.achievedAt);
+      }
+      showToast(`✈ [${val}] 님 체크인 완료! 이제 빙고와 보딩패스에 참여할 수 있습니다.`);
+    }
+
+    document.getElementById("btnSaveGlobalUserName").addEventListener("click", saveGlobalUserName);
+    document.getElementById("globalUserNameInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") saveGlobalUserName();
+    });
+    document.getElementById("btnEditGlobalUserName").addEventListener("click", () => {
+      window.focusGlobalUserInput();
+    });
+
+    function initBingoBoard(forceReset = false) {
+      const saved = localStorage.getItem(BINGO_STORAGE_KEY);
+      if (saved && !forceReset) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length === 25) {
+            bingoState.cells = parsed;
+            bingoState.lastCelebratedLines = calculateBingoLines();
+            renderBingo();
+            return;
+          }
+        } catch (e) {}
+      }
+
+      // 전세계 50개 도시 중 24개 랜덤 셔플 (가운데 12번 칸은 '지구별여행자 FREE' 무료 스탬프)
+      const shuffled = [...WORLD_CITIES].sort(() => Math.random() - 0.5).slice(0, 24);
+      const cells = [];
+      let wordIdx = 0;
+      for (let i = 0; i < 25; i++) {
+        if (i === 12) {
+          cells.push({ text: "지구별여행자\nFREE", stamped: true, isFree: true });
+        } else {
+          cells.push({ text: shuffled[wordIdx++], stamped: false, isFree: false });
+        }
+      }
+      bingoState.cells = cells;
+      bingoState.lastCelebratedLines = 0;
+      saveBingoLocal();
+      renderBingo();
+    }
+
+    function saveBingoLocal() {
+      localStorage.setItem(BINGO_STORAGE_KEY, JSON.stringify(bingoState.cells));
+    }
+
+    function calculateBingoLines() {
+      const s = bingoState.cells.map((c) => c.stamped);
+      let lines = 0;
+      // 가로 5줄
+      for (let r = 0; r < 5; r++) {
+        if (s[r * 5] && s[r * 5 + 1] && s[r * 5 + 2] && s[r * 5 + 3] && s[r * 5 + 4]) lines++;
+      }
+      // 세로 5줄
+      for (let c = 0; c < 5; c++) {
+        if (s[c] && s[c + 5] && s[c + 10] && s[c + 15] && s[c + 20]) lines++;
+      }
+      // 대각선 2줄
+      if (s[0] && s[6] && s[12] && s[18] && s[24]) lines++;
+      if (s[4] && s[8] && s[12] && s[16] && s[20]) lines++;
+      return lines;
+    }
+
+    async function syncBingoWinnerRecord(nickname, lines, existingAchievedAt = null) {
+      const existing = appState.bingoWinners.find((w) => w.deviceId === deviceId);
+      const achievedAt = existingAchievedAt || (existing ? existing.achievedAt : Date.now());
+      const payload = {
+        deviceId,
+        nickname,
+        lines,
+        achievedAt
+      };
+
+      if (!currentUser || !db) {
+        const idx = appState.bingoWinners.findIndex((w) => w.deviceId === deviceId);
+        if (idx >= 0) {
+          appState.bingoWinners[idx] = { id: deviceId, ...payload };
+        } else {
+          appState.bingoWinners.push({ id: deviceId, ...payload });
+        }
+        appState.bingoWinners.sort((a, b) => (a.achievedAt || 0) - (b.achievedAt || 0));
+        renderBingoWinners();
+        return;
+      }
+
+      try {
+        await setDoc(
+          doc(db, "artifacts", appId, "public", "data", "party_bingo_winners", deviceId),
+          payload
+        );
+      } catch (err) {
+        console.error("빙고 달성자 등록 오류:", err);
+      }
+    }
+
+    function handleBingoAchievement(lines) {
+      const nickname = getRegisteredUserName();
+
+      if (!nickname) {
+        bingoState.pendingLines = lines;
+        document.getElementById("bingoModalWinnerIdInput").value = "";
+        document.getElementById("bingoWinnerIdModal").classList.remove("hidden");
+        setTimeout(() => document.getElementById("bingoModalWinnerIdInput").focus(), 50);
+        return;
+      }
+
+      syncBingoWinnerRecord(nickname, lines);
+      showToast(`🎊 [${nickname}] 님 ${lines}줄 빙고 달성! 하단 명단에 자동 등록되었습니다!`);
+    }
+
+    document.getElementById("btnConfirmWinnerId").addEventListener("click", () => {
+      const inputEl = document.getElementById("bingoModalWinnerIdInput");
+      const nick = inputEl.value.trim();
+      if (!nick) {
+        showToast("아이디(닉네임)를 입력해 주세요.");
+        inputEl.focus();
+        return;
+      }
+      localStorage.setItem(USER_NICKNAME_KEY, nick);
+      updateUserCheckinUI();
+      document.getElementById("bingoWinnerIdModal").classList.add("hidden");
+
+      const lines = Math.max(1, bingoState.pendingLines || calculateBingoLines());
+      syncBingoWinnerRecord(nick, lines);
+      showToast(`🎊 [${nick}] 님 ${lines}줄 빙고 달성! 하단 명단에 자동 등록되었습니다!`);
+    });
+
+    document.getElementById("bingoModalWinnerIdInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") document.getElementById("btnConfirmWinnerId").click();
+    });
+
+    function renderBingoWinners() {
+      const listEl = document.getElementById("bingoWinnersList");
+      const badgeEl = document.getElementById("bingoWinnerCountBadge");
+      if (!listEl || !badgeEl) return;
+
+      const sorted = [...appState.bingoWinners].sort((a, b) => (a.achievedAt || 0) - (b.achievedAt || 0));
+      badgeEl.textContent = `달성 ${sorted.length}명`;
+
+      if (sorted.length === 0) {
+        listEl.innerHTML = `
+          <p class="text-xs text-gray-400 text-center py-3">
+            아직 빙고 달성자가 없습니다. 가장 먼저 빙고를 완성해 보세요!
+          </p>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = sorted.map((w, idx) => {
+        const rank = idx + 1;
+        const medal = rank === 1 ? "🥇 1위" : rank === 2 ? "🥈 2위" : rank === 3 ? "🥉 3위" : `${rank}위`;
+        const rowStyle = rank === 1
+          ? "bg-amber-50 border-amber-300"
+          : "bg-[#FAF8F5] border-[#E8E2D9]";
+        const timeStr = w.achievedAt
+          ? new Date(w.achievedAt).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", second: "2-digit" })
+          : "";
+        return `
+          <div class="flex items-center justify-between rounded-xl border ${rowStyle} px-3 py-2.5 gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-xs font-black ${rank === 1 ? 'text-[#B45309]' : 'text-[#1E5F74]'} flex-shrink-0">${medal}</span>
+              <span class="text-sm font-extrabold text-gray-900 truncate">${w.nickname}</span>
+            </div>
+            <div class="flex items-center gap-1.5 flex-shrink-0">
+              <span class="text-[11px] font-extrabold bg-[#1E5F74] text-white px-2 py-0.5 rounded-full">${w.lines || 1}줄 빙고</span>
+              ${timeStr ? `<span class="text-[10px] font-mono text-gray-400">${timeStr}</span>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderBingo() {
+      const grid = document.getElementById("bingoGrid");
+      const lines = calculateBingoLines();
+      document.getElementById("bingoLineCount").textContent = lines;
+
+      const banner = document.getElementById("bingoBanner");
+      const bannerText = document.getElementById("bingoBannerText");
+      if (lines >= 1) {
+        banner.classList.remove("hidden");
+        if (lines >= 3) {
+          bannerText.textContent = `🎊 대박! ${lines}줄 빙고 완성! 지금 바로 "빙고!"를 외쳐주세요! 🎊`;
+        } else if (lines === 2) {
+          bannerText.textContent = `🔥 2줄 빙고 달성! 3줄 빙고까지 단 한 걸음 남았습니다!`;
+        } else {
+          bannerText.textContent = `✨ 1줄 빙고 성공! 여권 스탬프가 연결되었습니다!`;
+        }
+
+        if (lines > bingoState.lastCelebratedLines) {
+          launchConfetti();
+          bingoState.lastCelebratedLines = lines;
+          handleBingoAchievement(lines);
+        }
+      } else {
+        banner.classList.add("hidden");
+        bingoState.lastCelebratedLines = 0;
+      }
+
+      grid.innerHTML = bingoState.cells.map((cell, idx) => {
+        const displayText = cell.text ? cell.text.replace(/\n/g, "<br/>") : (bingoState.customMode ? "+ 입력" : "");
+        return `
+          <button type="button" onclick="handleBingoCellClick(${idx})" class="relative rounded-xl border ${
+            cell.stamped
+              ? "bg-[#FAF8F5] border-[#2E86AB] shadow-inner"
+              : "bg-white hover:bg-sky-50/60 border-gray-200"
+          } flex items-center justify-center p-1 text-center select-none overflow-hidden transition active:scale-95">
+            <span class="text-[11px] sm:text-xs font-extrabold leading-tight break-keep ${
+              cell.text ? "text-gray-800" : "text-gray-300"
+            }">${displayText}</span>
+            ${
+              cell.stamped
+                ? `<div class="passport-stamp absolute inset-0 flex items-center justify-center pointer-events-none">
+                    <div class="w-11 h-11 sm:w-13 sm:h-13 rounded-full border-2 border-[#D97706]/85 bg-amber-500/15 flex flex-col items-center justify-center text-[#B45309] rotate-[-12deg]">
+                      <span class="text-[7px] font-black tracking-tighter uppercase">PASSED</span>
+                      <span class="text-[9px] font-black leading-none">2026</span>
+                    </div>
+                  </div>`
+                : ""
+            }
+          </button>
+        `;
+      }).join("");
+    }
+
+    window.handleBingoCellClick = function(idx) {
+      if (!getRegisteredUserName()) {
+        showToast("먼저 상단에 당신의 이름이나 아이디를 적어주세요!");
+        window.focusGlobalUserInput();
+        return;
+      }
+      if (bingoState.customMode) {
+        bingoState.editingIndex = idx;
+        document.getElementById("bingoCellTextInput").value = bingoState.cells[idx].text.replace(/\n/g, " ");
+        document.getElementById("bingoInputModal").classList.remove("hidden");
+        setTimeout(() => document.getElementById("bingoCellTextInput").focus(), 50);
+        return;
+      }
+      bingoState.cells[idx].stamped = !bingoState.cells[idx].stamped;
+      saveBingoLocal();
+      renderBingo();
+    };
+
+    window.closeBingoInputModal = function() {
+      document.getElementById("bingoInputModal").classList.add("hidden");
+    };
+
+    window.saveBingoCellText = function() {
+      const idx = bingoState.editingIndex;
+      if (idx < 0 || idx >= 25) return;
+      const val = document.getElementById("bingoCellTextInput").value.trim();
+      bingoState.cells[idx].text = val;
+      bingoState.cells[idx].stamped = false;
+      saveBingoLocal();
+      closeBingoInputModal();
+      renderBingo();
+    };
+
+    document.getElementById("btnShuffleBingo").addEventListener("click", () => {
+      if (!getRegisteredUserName()) {
+        showToast("먼저 상단에 당신의 이름이나 아이디를 적어주세요!");
+        window.focusGlobalUserInput();
+        return;
+      }
+      bingoState.customMode = false;
+      document.getElementById("customModeLabel").textContent = "✏️ 직접 입력 모드";
+      document.getElementById("confirmCustomBingoWrap").classList.add("hidden");
+      initBingoBoard(true);
+      showToast("🎲 전세계 50개 도시로 새 빙고판이 생성되었습니다!");
+    });
+
+    document.getElementById("btnToggleCustomBingo").addEventListener("click", () => {
+      if (!getRegisteredUserName()) {
+        showToast("먼저 상단에 당신의 이름이나 아이디를 적어주세요!");
+        window.focusGlobalUserInput();
+        return;
+      }
+      bingoState.customMode = !bingoState.customMode;
+      const label = document.getElementById("customModeLabel");
+      const confirmWrap = document.getElementById("confirmCustomBingoWrap");
+      const guide = document.getElementById("bingoGuideText");
+      if (bingoState.customMode) {
+        label.textContent = "✏️ 입력 모드 진행중";
+        confirmWrap.classList.remove("hidden");
+        guide.textContent = "원하는 칸을 터치해 전세계 50개 도시 이름을 직접 입력하세요!";
+      } else {
+        label.textContent = "✏️ 직접 입력 모드";
+        confirmWrap.classList.add("hidden");
+        guide.textContent = "사회자가 부르는 도시를 터치하면 여권 스탬프가 찍힙니다! (가운데 칸은 무료 스탬프)";
+      }
+      renderBingo();
+    });
+
+    document.getElementById("btnConfirmCustomBingo").addEventListener("click", () => {
+      bingoState.customMode = false;
+      document.getElementById("customModeLabel").textContent = "✏️ 직접 입력 모드";
+      document.getElementById("confirmCustomBingoWrap").classList.add("hidden");
+      document.getElementById("bingoGuideText").textContent = "사회자가 부르는 도시를 터치하면 여권 스탬프가 찍힙니다! (가운데 칸은 무료 스탬프)";
+      renderBingo();
+      showToast("✔ 빙고판이 확정되었습니다! 게임을 시작하세요!");
+    });
+
+    // ------------------------------------------------------------
+    // 6-2. [기능 4] 2027 내가 가고 싶은 여행지는? (보딩패스 발권 및 운영자 열람)
+    // ------------------------------------------------------------
+    const wishDestInputEl = document.getElementById("wishDestInput");
+    const liveDestPreviewEl = document.getElementById("liveDestPreview");
+    if (wishDestInputEl && liveDestPreviewEl) {
+      wishDestInputEl.addEventListener("input", (e) => {
+        const val = e.target.value.trim();
+        liveDestPreviewEl.textContent = val || "미정";
+      });
+    }
+
+    function renderMyLocalWishCard() {
+      const card = document.getElementById("myIssuedWishCard");
+      const summary = document.getElementById("myIssuedWishSummary");
+      if (!card || !summary) return;
+      const saved = localStorage.getItem("jigubyeol_my_wish_2027");
+      if (!saved) {
+        card.classList.add("hidden");
+        return;
+      }
+      try {
+        const parsed = JSON.parse(saved);
+        if (parsed && parsed.userIdInput && parsed.destination) {
+          summary.textContent = `탑승객 [${parsed.userIdInput}] 님 · 출발: 서울 ✈ 도착: ${parsed.destination}`;
+          card.classList.remove("hidden");
+        }
+      } catch (e) {}
+    }
+
+    document.getElementById("btnSubmitWishPass").addEventListener("click", async () => {
+      const dest = document.getElementById("wishDestInput").value.trim();
+      const userIdText = getRegisteredUserName();
+
+      if (!userIdText) {
+        showToast("먼저 상단에 당신의 이름이나 아이디를 적어주세요!");
+        window.focusGlobalUserInput();
+        return;
+      }
+      if (!dest) {
+        showToast("가고 싶은 도착지를 한글로 입력해 주세요.");
+        document.getElementById("wishDestInput").focus();
+        return;
+      }
+
+      const btn = document.getElementById("btnSubmitWishPass");
+      btn.disabled = true;
+      btn.textContent = "보딩패스 발권 중...";
+
+      const seatIdx = appState.wishes.length;
+      const rowNum = Math.floor(seatIdx / 6) + 1;
+      const seatLetter = ["A", "B", "C", "D", "E", "F"][seatIdx % 6];
+      const seatNo = String(rowNum).padStart(2, "0") + seatLetter;
+      const wishPayload = {
+        deviceId,
+        userIdInput: userIdText,
+        origin: "서울",
+        destination: dest,
+        rowNum,
+        seatNo,
+        createdAt: Date.now()
+      };
+
+      try {
+        if (!currentUser || !db) {
+          appState.wishes.push({ id: "wish_" + Date.now(), ...wishPayload });
+          localStorage.setItem("jigubyeol_local_wishes_2027", JSON.stringify(appState.wishes));
+          renderAdminPanel();
+        } else {
+          const wishColRef = collection(db, "artifacts", appId, "public", "data", "party_wishes");
+          await addDoc(wishColRef, wishPayload);
+        }
+
+        localStorage.setItem("jigubyeol_my_wish_2027", JSON.stringify(wishPayload));
+        renderMyLocalWishCard();
+
+        document.getElementById("wishDestInput").value = "";
+        if (liveDestPreviewEl) liveDestPreviewEl.textContent = "미정";
+        launchConfetti();
+        showToast(`🎫 [${userIdText}] 님의 2027 희망 여행지(${dest}) 보딩패스가 발권되었습니다!`);
+      } catch (err) {
+        console.error("보딩패스 발권 오류:", err);
+        showToast("보딩패스 발권 중 오류가 발생했습니다. 다시 시도해 주세요.");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = "<span>🎫 2027 희망 여행지 보딩패스 발권하기</span>";
+      }
+    });
+
+    let currentViewingWishId = null;
+
+    function parseWishSeatInfo(wish, fallbackIndex = 0) {
+      const idx = Math.max(0, fallbackIndex);
+      const rawSeat = (wish.seatNo || "").trim();
+      const match = rawSeat.match(/^(\d+)\s*([A-Z])$/i);
+      if (match) {
+        const rNum = Number(match[1]);
+        const letter = match[2].toUpperCase();
+        return {
+          rowText: `${String(rNum).padStart(2, "0")}열`,
+          rowCode: `ROW ${String(rNum).padStart(2, "0")}`,
+          seatText: `${String(rNum).padStart(2, "0")}${letter}석`,
+          seatCode: `${String(rNum).padStart(2, "0")}${letter}`
+        };
+      }
+      const rNum = wish.rowNum ? Number(wish.rowNum) : Math.floor(idx / 6) + 1;
+      const letter = ["A", "B", "C", "D", "E", "F"][idx % 6];
+      return {
+        rowText: `${String(rNum).padStart(2, "0")}열`,
+        rowCode: `ROW ${String(rNum).padStart(2, "0")}`,
+        seatText: `${String(rNum).padStart(2, "0")}${letter}석`,
+        seatCode: `${String(rNum).padStart(2, "0")}${letter}`
+      };
+    }
+
+    function buildAuthenticBoardingPassHTML(wish, index = 0) {
+      const seatInfo = parseWishSeatInfo(wish, index);
+      const timeStr = wish.createdAt
+        ? new Date(wish.createdAt).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" })
+        : "22:00";
+      const logoUrl = "https://lh3.googleusercontent.com/gg-dl/AHiVA1lvWs7QZLGzli5RGWrBObdlxab5gGjfbi_I2sGHrclAUmIx2hTtPGFpOzmZufEoxw3HgnYWhiO6gGATGMgsV3NtYE2V-DkN7djvCUqodUXcucqm_lhJsvSOEhX-C6S7UVPK094E3LT-vsdsAN1CXRlpjxOe8063xa7YIvpU5XLSbeuiaA=s0";
+
+      // 실제 Code-128 스타일 고밀도 바코드 패턴
+      const bars = [
+        3, 1, 2, 1, 4, 1, 2, 3, 1, 1, 3, 2, 1, 4, 2, 1, 1, 3, 2, 1,
+        2, 4, 1, 2, 1, 3, 1, 1, 4, 2, 1, 3, 2, 1, 2, 1, 4, 1, 3, 2,
+        1, 2, 3, 1, 4, 1, 2, 1, 3, 2, 1, 1, 4, 2, 1, 3
+      ];
+      const barcodeHTML = bars
+        .map((w, i) => `<span style="width:${w}px" class="inline-block h-11 ${i % 2 === 0 ? "bg-gray-900" : "bg-gray-800"}"></span>`)
+        .join("");
+
+      const serialNo = `JGB2027-ICN-${seatInfo.seatCode}-${String(index + 1).padStart(3, "0")}`;
+
+      return `
+        <div class="bg-white rounded-3xl border-2 border-[#1E5F74] shadow-2xl overflow-hidden text-left select-none">
+          <!-- 상단 지구별 AIR 항공사 헤더 -->
+          <div class="bg-gradient-to-r from-[#164A5B] via-[#1E5F74] to-[#2E86AB] text-white px-5 py-3.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-white p-0.5 flex-shrink-0 shadow-xs flex items-center justify-center overflow-hidden">
+                <img
+                  src="${logoUrl}"
+                  alt="지구별AIR 로고"
+                  class="w-full h-full object-contain"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                />
+                <svg style="display:none" viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="50" cy="50" r="40" fill="#63A3A3" stroke="#1F636B" stroke-width="6"/>
+                  <path d="M35 28C41 25 48 30 49 38C50 45 43 49 39 54C35 59 39 68 34 74C29 79 22 75 21 66C20 56 26 36 35 28Z" fill="#FAF6EC"/>
+                  <path d="M58 30C66 28 77 35 78 46C79 56 71 63 65 67C59 71 62 80 56 84C50 86 48 76 51 66C54 56 49 36 58 30Z" fill="#FAF6EC"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-base font-black tracking-tight text-white">지구별 AIR</span>
+                  <span class="text-[9px] font-extrabold tracking-widest bg-amber-400 text-gray-950 px-1.5 py-0.5 rounded">FIRST</span>
+                </div>
+                <div class="text-[10px] font-bold tracking-widest text-sky-200 uppercase">JIGUBYEOL AIRLINES · FLIGHT JGB 2027</div>
+              </div>
+            </div>
+            <div class="text-right flex-shrink-0">
+              <div class="text-[10px] font-black tracking-widest uppercase text-amber-300">BOARDING PASS</div>
+              <div class="text-[11px] font-bold text-white/90">탑승권</div>
+            </div>
+          </div>
+
+          <!-- 노선 (출발 서울 ✈ 도착 희망여행지) -->
+          <div class="px-5 py-5 bg-gradient-to-b from-[#FAF8F5] to-white border-b border-[#E8E2D9]">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex-1 min-w-0">
+                <div class="text-[10px] font-extrabold text-gray-400 tracking-widest uppercase">FROM · 출발지</div>
+                <div class="text-3xl font-black text-[#1E5F74] tracking-tight mt-0.5">ICN</div>
+                <div class="text-sm font-extrabold text-gray-800 mt-0.5">서울 (SEOUL)</div>
+              </div>
+
+              <div class="flex flex-col items-center px-2 flex-shrink-0">
+                <span class="text-[10px] font-black text-[#2E86AB] tracking-widest mb-1">NON-STOP</span>
+                <div class="flex items-center gap-1.5 text-[#D97706]">
+                  <span class="w-6 border-t-2 border-dashed border-[#D97706]/60"></span>
+                  <span class="text-2xl leading-none">✈</span>
+                  <span class="w-6 border-t-2 border-dashed border-[#D97706]/60"></span>
+                </div>
+                <span class="text-[10px] font-extrabold text-gray-400 mt-1">2027 WISH</span>
+              </div>
+
+              <div class="flex-1 min-w-0 text-right">
+                <div class="text-[10px] font-extrabold text-gray-400 tracking-widest uppercase">TO · 도착지</div>
+                <div class="text-2xl sm:text-3xl font-black text-[#D97706] tracking-tight mt-0.5 break-keep leading-tight">${wish.destination}</div>
+                <div class="text-[11px] font-bold text-gray-500 mt-0.5">DESTINATION 2027</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 탑승객 정보 & 열(ROW) · 좌석번호(SEAT) 상세 그리드 -->
+          <div class="px-5 py-4 bg-white space-y-3.5">
+            <!-- 탑승객 성명 / 아이디 -->
+            <div class="flex items-center justify-between bg-[#FAF8F5] border border-[#E8E2D9] rounded-2xl px-4 py-2.5">
+              <div class="min-w-0">
+                <div class="text-[10px] font-extrabold text-gray-400 uppercase tracking-wider">PASSENGER NAME · 탑승객 아이디</div>
+                <div class="text-lg font-black text-gray-900 truncate mt-0.5">${wish.userIdInput}</div>
+              </div>
+              <span class="flex-shrink-0 text-[10px] font-extrabold bg-[#E6F2F5] text-[#1E5F74] px-2.5 py-1 rounded-full">
+                지구별 VIP
+              </span>
+            </div>
+
+            <!-- 편명 / 탑승구 / 열(ROW) / 좌석번호(SEAT) 4칸 그리드 -->
+            <div class="grid grid-cols-4 gap-2 text-center">
+              <div class="bg-[#FAF8F5] border border-[#E8E2D9] rounded-xl py-2.5 px-1.5">
+                <div class="text-[9px] font-extrabold text-gray-400 uppercase">FLIGHT · 편명</div>
+                <div class="text-xs sm:text-sm font-black text-gray-800 mt-1">JGB27</div>
+              </div>
+              <div class="bg-[#FAF8F5] border border-[#E8E2D9] rounded-xl py-2.5 px-1.5">
+                <div class="text-[9px] font-extrabold text-gray-400 uppercase">GATE · 탑승구</div>
+                <div class="text-xs sm:text-sm font-black text-gray-800 mt-1">G27</div>
+              </div>
+              <div class="bg-sky-50 border-2 border-[#2E86AB]/40 rounded-xl py-2.5 px-1.5">
+                <div class="text-[9px] font-extrabold text-[#1E5F74] uppercase">ROW · 열</div>
+                <div class="text-sm sm:text-base font-black text-[#1E5F74] mt-0.5">${seatInfo.rowText}</div>
+              </div>
+              <div class="bg-amber-50 border-2 border-[#D97706]/50 rounded-xl py-2.5 px-1.5">
+                <div class="text-[9px] font-extrabold text-[#B45309] uppercase">SEAT · 좌석</div>
+                <div class="text-sm sm:text-base font-black text-[#D97706] mt-0.5">${seatInfo.seatCode}</div>
+              </div>
+            </div>
+
+            <!-- 탑승일 / 탑승시각 / 수하물 표기 -->
+            <div class="grid grid-cols-3 gap-2 pt-1 text-xs border-t border-gray-100">
+              <div>
+                <span class="text-[9px] font-bold text-gray-400 block uppercase">DATE · 탑승연도</span>
+                <span class="font-extrabold text-gray-800">2027 SEASON</span>
+              </div>
+              <div class="text-center">
+                <span class="text-[9px] font-bold text-gray-400 block uppercase">ISSUED · 발권시각</span>
+                <span class="font-extrabold text-gray-800">${timeStr}</span>
+              </div>
+              <div class="text-right">
+                <span class="text-[9px] font-bold text-gray-400 block uppercase">ZONE · 구역</span>
+                <span class="font-extrabold text-[#1E5F74]">ZONE A</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 절취선 & 하단 스텁(바코드 영역) -->
+          <div class="bg-[#FAF8F5] px-5 pt-2 pb-4">
+            <div class="boarding-pass-divider mb-3"></div>
+            <div class="flex items-center justify-between text-[10px] font-extrabold text-gray-500 mb-2">
+              <span class="text-[#1E5F74]">지구별 AIR · ${wish.userIdInput}</span>
+              <span>서울 ✈ ${wish.destination} · ${seatInfo.rowText} ${seatInfo.seatCode}</span>
+            </div>
+            <div class="bg-white border border-[#E8E2D9] rounded-xl px-3 py-2.5 flex flex-col items-center justify-center">
+              <div class="flex items-center justify-center gap-[1.5px] w-full overflow-hidden">
+                ${barcodeHTML}
+              </div>
+              <div class="text-[10px] font-mono font-bold tracking-[0.2em] text-gray-500 mt-1.5">
+                ${serialNo}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.openBoardingPassModal = function(wishId) {
+      const sortedWishes = [...appState.wishes].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+      const idx = sortedWishes.findIndex((w) => w.id === wishId);
+      if (idx < 0) return;
+
+      currentViewingWishId = wishId;
+      const wish = sortedWishes[idx];
+      const body = document.getElementById("boardingPassModalBody");
+      if (body) {
+        body.innerHTML = buildAuthenticBoardingPassHTML(wish, idx);
+      }
+
+      const controls = document.getElementById("boardingPassModalControls");
+      const prevBtn = document.getElementById("btnPrevBoardingPass");
+      const nextBtn = document.getElementById("btnNextBoardingPass");
+      if (controls && prevBtn && nextBtn) {
+        const hasMultiple = sortedWishes.length > 1;
+        prevBtn.classList.toggle("hidden", !hasMultiple);
+        nextBtn.classList.toggle("hidden", !hasMultiple);
+      }
+
+      document.getElementById("boardingPassModal").classList.remove("hidden");
+    };
+
+    window.navigateBoardingPass = function(direction) {
+      const sortedWishes = [...appState.wishes].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+      if (sortedWishes.length <= 1) return;
+      const currentIdx = sortedWishes.findIndex((w) => w.id === currentViewingWishId);
+      const nextIdx = (currentIdx + direction + sortedWishes.length) % sortedWishes.length;
+      window.openBoardingPassModal(sortedWishes[nextIdx].id);
+    };
+
+    window.closeBoardingPassModal = function() {
+      document.getElementById("boardingPassModal").classList.add("hidden");
+      currentViewingWishId = null;
+    };
+
+    function renderWorldCityLists() {
+      const refList = document.getElementById("keywordReferenceList");
+      if (refList) {
+        refList.innerHTML = WORLD_CITIES.map(
+          (city) => `<span class="text-[11px] font-semibold bg-[#FAF8F5] border border-[#E8E2D9] text-gray-700 px-2 py-0.5 rounded-lg">${city}</span>`
+        ).join("");
+      }
+
+      const quickChips = document.getElementById("bingoQuickCityChips");
+      if (quickChips) {
+        quickChips.innerHTML = WORLD_CITIES.map(
+          (city) => `<button type="button" onclick="selectQuickCity('${city}')" class="text-[11px] font-bold bg-white hover:bg-sky-100 border border-gray-200 text-gray-800 px-2 py-1 rounded-lg transition">${city}</button>`
+        ).join("");
+      }
+    }
+
+    window.selectQuickCity = function(city) {
+      const input = document.getElementById("bingoCellTextInput");
+      if (input) {
+        input.value = city;
+        saveBingoCellText();
+      }
+    };
+
+    document.getElementById("bingoCellTextInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") saveBingoCellText();
+    });
+
+    // ------------------------------------------------------------
+    // 7. 운영자 모드 인증 (PIN: 6730) 및 관리 대시보드
+    // ------------------------------------------------------------
+    const ADMIN_PIN = "6730";
+
+    function updateAdminBadgeUI() {
+      const label = document.getElementById("adminHeaderBtnLabel");
+      if (label) {
+        label.textContent = isAdminUnlocked ? "운영자 ON" : "운영자";
+      }
+    }
+
+    document.getElementById("btnAdminOpen").addEventListener("click", () => {
+      if (isAdminUnlocked) {
+        renderAdminPanel();
+        document.getElementById("adminPanelModal").classList.remove("hidden");
+      } else {
+        document.getElementById("adminPinInput").value = "";
+        document.getElementById("adminPinModal").classList.remove("hidden");
+        setTimeout(() => document.getElementById("adminPinInput").focus(), 60);
+      }
+    });
+
+    window.closeAdminPinModal = function() {
+      document.getElementById("adminPinModal").classList.add("hidden");
+    };
+
+    window.closeAdminPanel = function() {
+      document.getElementById("adminPanelModal").classList.add("hidden");
+    };
+
+    function verifyAdminPin() {
+      const val = document.getElementById("adminPinInput").value.trim();
+      if (val === ADMIN_PIN) {
+        isAdminUnlocked = true;
+        sessionStorage.setItem("jigubyeol_admin_ok", "1");
+        closeAdminPinModal();
+        updateAdminBadgeUI();
+        renderSchedule();
+        renderAdminPanel();
+        document.getElementById("adminPanelModal").classList.remove("hidden");
+        showToast("🔓 운영자 모드가 활성화되었습니다.");
+      } else {
+        showToast("비밀번호가 일치하지 않습니다.");
+        document.getElementById("adminPinInput").value = "";
+        document.getElementById("adminPinInput").focus();
+      }
+    }
+
+    document.getElementById("btnConfirmPin").addEventListener("click", verifyAdminPin);
+    document.getElementById("adminPinInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") verifyAdminPin();
+    });
+
+    // 사진 자동 리사이즈 & 압축 (Firestore 용량 최적화)
+    function compressImageFile(file, maxWidth = 720, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const w = Math.round(img.width * scale);
+            const h = Math.round(img.height * scale);
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById("candPhotoInput").addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      document.getElementById("photoFileName").textContent = file.name;
+      try {
+        compressedPhotoBase64 = await compressImageFile(file);
+        const preview = document.getElementById("photoPreview");
+        preview.src = compressedPhotoBase64;
+        preview.classList.remove("hidden");
+      } catch (err) {
+        console.error("이미지 압축 오류:", err);
+        showToast("사진을 불러오는 중 오류가 발생했습니다.");
+      }
+    });
+
+    document.getElementById("btnRegisterCandidate").addEventListener("click", async () => {
+      const genderEl = document.querySelector('input[name="candGender"]:checked');
+      const gender = genderEl ? genderEl.value : "male";
+      const name = document.getElementById("candNameInput").value.trim();
+      const desc = document.getElementById("candDescInput").value.trim();
+
+      if (!name) {
+        showToast("후보 이름 또는 닉네임을 입력해 주세요.");
+        document.getElementById("candNameInput").focus();
+        return;
+      }
+      if (!compressedPhotoBase64) {
+        showToast("후보 사진을 촬영하거나 앨범에서 선택해 주세요.");
+        return;
+      }
+
+      const btn = document.getElementById("btnRegisterCandidate");
+      btn.disabled = true;
+      btn.textContent = "후보 등록 중...";
+
+      const candPayload = {
+        gender,
+        name,
+        desc,
+        photoBase64: compressedPhotoBase64,
+        createdAt: Date.now()
+      };
+
+      try {
+        if (!currentUser || !db) {
+          appState.candidates.push({ id: "cand_" + Date.now(), ...candPayload });
+          renderCandidates();
+          renderAdminPanel();
+        } else {
+          await addDoc(collection(db, "artifacts", appId, "public", "data", "party_candidates"), candPayload);
+        }
+
+        document.getElementById("candNameInput").value = "";
+        document.getElementById("candDescInput").value = "";
+        document.getElementById("candPhotoInput").value = "";
+        document.getElementById("photoFileName").textContent = "선택된 사진 없음";
+        const preview = document.getElementById("photoPreview");
+        preview.src = "";
+        preview.classList.add("hidden");
+        compressedPhotoBase64 = "";
+
+        showToast(`📸 [${name}] 후보가 등록되었습니다!`);
+      } catch (err) {
+        console.error("후보 등록 오류:", err);
+        showToast("후보 등록 중 오류가 발생했습니다.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "＋ 베스트드레서 후보 등록하기";
+      }
+    });
+
+    window.deleteCandidate = async function(candId, candName) {
+      if (!isAdminUnlocked) return;
+      try {
+        if (!currentUser || !db) {
+          appState.candidates = appState.candidates.filter((c) => c.id !== candId);
+          renderCandidates();
+          renderAdminPanel();
+        } else {
+          await deleteDoc(doc(db, "artifacts", appId, "public", "data", "party_candidates", candId));
+        }
+        showToast(`🗑 [${candName}] 후보가 삭제되었습니다.`);
+      } catch (err) {
+        console.error("후보 삭제 오류:", err);
+        showToast("후보 삭제 중 오류가 발생했습니다.");
+      }
+    };
+
+    document.getElementById("btnToggleVotingClosed").addEventListener("click", async () => {
+      const nextClosed = !appState.settings.votingClosed;
+      appState.settings.votingClosed = nextClosed;
+      renderCandidates();
+      renderAdminPanel();
+
+      if (currentUser && db) {
+        try {
+          await setDoc(doc(db, "artifacts", appId, "public", "data", "party_settings", "config"), {
+            revealResults: appState.settings.revealResults,
+            votingClosed: nextClosed,
+            activeStep: appState.settings.activeStep
+          });
+        } catch (err) {
+          console.error("투표 마감 전환 오류:", err);
+        }
+      }
+      showToast(nextClosed ? "🔒 베스트드레서 투표가 마감되었습니다." : "🗳️ 베스트드레서 투표가 재개되었습니다.");
+    });
+
+    document.getElementById("btnToggleReveal").addEventListener("click", async () => {
+      const nextReveal = !appState.settings.revealResults;
+      appState.settings.revealResults = nextReveal;
+      renderCandidates();
+      renderAdminPanel();
+
+      if (currentUser && db) {
+        try {
+          await setDoc(doc(db, "artifacts", appId, "public", "data", "party_settings", "config"), {
+            revealResults: nextReveal,
+            votingClosed: appState.settings.votingClosed,
+            activeStep: appState.settings.activeStep
+          });
+        } catch (err) {
+          console.error("결과 공개 전환 오류:", err);
+        }
+      }
+      showToast(nextReveal ? "🏆 실시간 득표수와 1위 왕관이 공개되었습니다!" : "🙈 득표수가 비공개(집계중)로 전환되었습니다.");
+    });
+
+    document.getElementById("adminActiveStepSelect").addEventListener("change", async (e) => {
+      const stepVal = Number(e.target.value);
+      appState.settings.activeStep = stepVal;
+      renderSchedule();
+
+      if (currentUser && db) {
+        try {
+          await setDoc(doc(db, "artifacts", appId, "public", "data", "party_settings", "config"), {
+            revealResults: appState.settings.revealResults,
+            votingClosed: appState.settings.votingClosed,
+            activeStep: stepVal
+          });
+        } catch (err) {
+          console.error("진행 순서 변경 오류:", err);
+        }
+      }
+      showToast("현재 진행 순서 표시가 업데이트되었습니다.");
+    });
+
+    document.getElementById("btnDrawNextCity").addEventListener("click", async () => {
+      const remaining = WORLD_CITIES.filter((c) => !appState.calledCities.includes(c));
+      if (remaining.length === 0) {
+        showToast("50개 도시가 모두 호명되었습니다!");
+        return;
+      }
+      const nextCity = remaining[Math.floor(Math.random() * remaining.length)];
+      const updatedCalled = [...appState.calledCities, nextCity];
+      appState.calledCities = updatedCalled;
+      renderAdminPanel();
+
+      if (currentUser && db) {
+        try {
+          await setDoc(doc(db, "artifacts", appId, "public", "data", "party_settings", "bingo_mc"), {
+            calledCities: updatedCalled,
+            updatedAt: Date.now()
+          });
+        } catch (err) {
+          console.error("도시 호명 저장 오류:", err);
+        }
+      }
+      showToast(`📣 호명 도시: ${nextCity}`);
+    });
+
+    document.getElementById("btnResetBingoGame").addEventListener("click", async () => {
+      const prevWinners = [...appState.bingoWinners];
+      appState.calledCities = [];
+      appState.bingoWinners = [];
+      renderAdminPanel();
+      renderBingoWinners();
+
+      if (currentUser && db) {
+        try {
+          await setDoc(doc(db, "artifacts", appId, "public", "data", "party_settings", "bingo_mc"), {
+            calledCities: [],
+            updatedAt: Date.now()
+          });
+          for (const w of prevWinners) {
+            await deleteDoc(doc(db, "artifacts", appId, "public", "data", "party_bingo_winners", w.id));
+          }
+        } catch (err) {
+          console.error("빙고 초기화 오류:", err);
+        }
+      }
+      showToast("🔄 빙고 호명 기록과 달성자 명단이 초기화되었습니다.");
+    });
+
+    function renderAdminPanel() {
+      const btnClosed = document.getElementById("btnToggleVotingClosed");
+      if (btnClosed) {
+        if (appState.settings.votingClosed) {
+          btnClosed.textContent = "현재: 투표 마감됨";
+          btnClosed.className = "flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold transition bg-red-600 text-white";
+        } else {
+          btnClosed.textContent = "현재: 투표 진행중";
+          btnClosed.className = "flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold transition bg-emerald-600 text-white";
+        }
+      }
+
+      const btnReveal = document.getElementById("btnToggleReveal");
+      if (btnReveal) {
+        if (appState.settings.revealResults) {
+          btnReveal.textContent = "현재: 결과 공개중";
+          btnReveal.className = "flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold transition bg-[#D97706] text-white";
+        } else {
+          btnReveal.textContent = "현재: 집계중(비공개)";
+          btnReveal.className = "flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold transition bg-gray-200 text-gray-700";
+        }
+      }
+
+      const stepSelect = document.getElementById("adminActiveStepSelect");
+      if (stepSelect) {
+        stepSelect.value = String(appState.settings.activeStep);
+      }
+
+      const voteCounts = {};
+      appState.votes.forEach((v) => {
+        voteCounts[v.candidateId] = (voteCounts[v.candidateId] || 0) + 1;
+      });
+
+      const listEl = document.getElementById("adminCandidateList");
+      if (listEl) {
+        if (appState.candidates.length === 0) {
+          listEl.innerHTML = `<p class="text-xs text-gray-400 text-center py-4">등록된 후보가 없습니다.</p>`;
+        } else {
+          listEl.innerHTML = appState.candidates
+            .map((c) => {
+              const cnt = voteCounts[c.id] || 0;
+              const badge =
+                c.gender === "male"
+                  ? `<span class="text-[10px] font-bold bg-sky-100 text-[#1E5F74] px-2 py-0.5 rounded-full">남자</span>`
+                  : `<span class="text-[10px] font-bold bg-amber-100 text-[#B45309] px-2 py-0.5 rounded-full">여자</span>`;
+              const safeName = (c.name || "").replace(/'/g, "\\'");
+              return `
+                <div class="flex items-center justify-between bg-[#FAF8F5] border border-[#E8E2D9] rounded-xl p-2.5 gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <img src="${c.photoBase64}" alt="${c.name}" class="w-10 h-12 object-cover rounded-lg flex-shrink-0 border border-gray-200" />
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1.5">
+                        ${badge}
+                        <span class="text-xs font-extrabold text-gray-900 truncate">${c.name}</span>
+                      </div>
+                      <div class="text-[11px] font-bold text-[#1E5F74] mt-0.5">현재 득표: ${cnt}표</div>
+                    </div>
+                  </div>
+                  <button type="button" onclick="deleteCandidate('${c.id}', '${safeName}')" class="flex-shrink-0 bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-bold px-2.5 py-1.5 rounded-lg">
+                    삭제
+                  </button>
+                </div>
+              `;
+            })
+            .join("");
+        }
+      }
+
+      // 2027 희망 여행지 보딩패스 리스트 렌더링 (운영자 전용: 아이디/이름 클릭 시 팝업)
+      const wishBadge = document.getElementById("adminWishCountBadge");
+      const wishListEl = document.getElementById("adminWishList");
+      if (wishBadge) {
+        wishBadge.textContent = `총 ${appState.wishes.length}명`;
+      }
+      if (wishListEl) {
+        if (appState.wishes.length === 0) {
+          wishListEl.innerHTML = `<p class="text-xs text-gray-400 text-center py-4">아직 발권된 2027 희망 여행지 보딩패스가 없습니다.</p>`;
+        } else {
+          const sortedWishes = [...appState.wishes].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+          wishListEl.innerHTML = sortedWishes
+            .map((w, idx) => {
+              const seatInfo = parseWishSeatInfo(w, idx);
+              return `
+                <button
+                  type="button"
+                  onclick="openBoardingPassModal('${w.id}')"
+                  class="w-full flex items-center justify-between bg-[#FAF8F5] hover:bg-sky-50 active:scale-[0.99] transition border border-[#E8E2D9] hover:border-[#2E86AB] rounded-xl px-3.5 py-3 text-left gap-2"
+                >
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-7 h-7 rounded-lg bg-[#1E5F74] text-white text-xs font-black flex items-center justify-center flex-shrink-0">
+                      ${idx + 1}
+                    </span>
+                    <div class="min-w-0">
+                      <div class="text-sm font-extrabold text-gray-900 truncate">${w.userIdInput}</div>
+                      <div class="text-[11px] font-semibold text-gray-500 truncate">
+                        서울 ✈ <span class="text-[#D97706] font-bold">${w.destination}</span> · ${seatInfo.rowText} ${seatInfo.seatCode}
+                      </div>
+                    </div>
+                  </div>
+                  <span class="flex-shrink-0 bg-white border border-[#2E86AB]/40 text-[#1E5F74] text-[11px] font-extrabold px-2.5 py-1.5 rounded-lg shadow-2xs">
+                    보딩패스 열기 🎫
+                  </span>
+                </button>
+              `;
+            })
+            .join("");
+        }
+      }
+
+      // 50개 도시 빙고 사회자 진행 상태 렌더링
+      const calledBadge = document.getElementById("adminCalledCountBadge");
+      const currentCityEl = document.getElementById("adminCurrentCalledCity");
+      const calledHistoryEl = document.getElementById("adminCalledHistoryList");
+      if (calledBadge) {
+        calledBadge.textContent = `${appState.calledCities.length} / 50`;
+      }
+      if (currentCityEl) {
+        currentCityEl.textContent =
+          appState.calledCities.length > 0
+            ? appState.calledCities[appState.calledCities.length - 1]
+            : "대기 중";
+      }
+      if (calledHistoryEl) {
+        calledHistoryEl.innerHTML = [...appState.calledCities]
+          .reverse()
+          .map(
+            (city, idx) =>
+              `<span class="text-[11px] font-bold px-2 py-0.5 rounded-lg ${
+                idx === 0 ? "bg-[#D97706] text-white" : "bg-gray-100 text-gray-700"
+              }">${city}</span>`
+          )
+          .join("");
+      }
+    }
+
+    // ------------------------------------------------------------
+    // 8. Firebase 초기화 및 실시간 컬렉션 동기화
+    // ------------------------------------------------------------
+    async function initFirebase() {
+      try {
+        const localWishes = JSON.parse(localStorage.getItem("jigubyeol_local_wishes_2027") || "[]");
+        if (Array.isArray(localWishes) && localWishes.length > 0) {
+          appState.wishes = localWishes;
+        }
+      } catch (e) {}
+
+      updateAdminBadgeUI();
+      updateUserCheckinUI();
+      renderSchedule();
+      renderCandidates();
+      initBingoBoard(false);
+      renderBingoWinners();
+      renderWorldCityLists();
+      renderMyLocalWishCard();
+      renderAdminPanel();
+
+      const syncDot = document.getElementById("syncDot");
+      const syncText = document.getElementById("syncText");
+
+      try {
+        let firebaseConfig = null;
+        if (CUSTOM_FIREBASE_CONFIG && CUSTOM_FIREBASE_CONFIG.apiKey && CUSTOM_FIREBASE_CONFIG.projectId) {
+          firebaseConfig = CUSTOM_FIREBASE_CONFIG;
+        } else if (typeof __firebase_config !== "undefined" && __firebase_config) {
+          firebaseConfig = JSON.parse(__firebase_config);
+        }
+
+        if (!firebaseConfig) {
+          throw new Error("Firebase config not found");
+        }
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        onAuthStateChanged(auth, (user) => {
+          if (!user) return;
+          currentUser = user;
+
+          if (syncDot) {
+            syncDot.classList.remove("bg-amber-400", "animate-pulse");
+            syncDot.classList.add("bg-emerald-400");
+          }
+          if (syncText) {
+            syncText.textContent = "실시간 송년회 서버 연결됨 (LIVE)";
+          }
+
+          onSnapshot(
+            collection(db, "artifacts", appId, "public", "data", "party_candidates"),
+            (snap) => {
+              appState.candidates = snap.docs
+                .map((d) => ({ id: d.id, ...d.data() }))
+                .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+              renderCandidates();
+              renderAdminPanel();
+            },
+            (err) => console.error("후보 구독 오류:", err)
+          );
+
+          onSnapshot(
+            collection(db, "artifacts", appId, "public", "data", "party_votes"),
+            (snap) => {
+              appState.votes = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+              renderCandidates();
+              renderAdminPanel();
+            },
+            (err) => console.error("투표 구독 오류:", err)
+          );
+
+          onSnapshot(
+            collection(db, "artifacts", appId, "public", "data", "party_wishes"),
+            (snap) => {
+              appState.wishes = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+              localStorage.setItem("jigubyeol_local_wishes_2027", JSON.stringify(appState.wishes));
+              renderAdminPanel();
+            },
+            (err) => console.error("보딩패스 구독 오류:", err)
+          );
+
+          onSnapshot(
+            collection(db, "artifacts", appId, "public", "data", "party_bingo_winners"),
+            (snap) => {
+              appState.bingoWinners = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+              renderBingoWinners();
+            },
+            (err) => console.error("빙고 달성자 구독 오류:", err)
+          );
+
+          onSnapshot(
+            doc(db, "artifacts", appId, "public", "data", "party_settings", "config"),
+            (docSnap) => {
+              if (docSnap.exists()) {
+                const data = docSnap.data();
+                appState.settings.revealResults = Boolean(data.revealResults);
+                appState.settings.votingClosed = Boolean(data.votingClosed);
+                appState.settings.activeStep =
+                  typeof data.activeStep === "number" ? data.activeStep : 1;
+                renderSchedule();
+                renderCandidates();
+                renderAdminPanel();
+              }
+            },
+            (err) => console.error("설정 구독 오류:", err)
+          );
+
+          onSnapshot(
+            doc(db, "artifacts", appId, "public", "data", "party_settings", "bingo_mc"),
+            (docSnap) => {
+              if (docSnap.exists()) {
+                const data = docSnap.data();
+                appState.calledCities = Array.isArray(data.calledCities) ? data.calledCities : [];
+                renderAdminPanel();
+              }
+            },
+            (err) => console.error("빙고 MC 구독 오류:", err)
+          );
+        });
+      } catch (err) {
+        console.warn("로컬 모드로 동작합니다:", err.message);
+        if (syncDot) {
+          syncDot.classList.remove("animate-pulse", "bg-emerald-400");
+          syncDot.classList.add("bg-amber-400");
+        }
+        if (syncText) {
+          syncText.textContent = "단독 기기 모드 (실시간 공유를 위해 DB 설정 필요)";
+        }
+      }
+    }
+
+    initFirebase();
+  </script>
+</body>
+</html>
