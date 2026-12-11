@@ -229,6 +229,28 @@
     <!-- TAB 1: 행사 순서 안내 (보딩패스 스타일)      -->
     <!-- ========================================== -->
     <section id="tab-schedule" class="space-y-4">
+      <!-- 운영자 모드 전용: 메인페이지 실시간 2027 희망 여행지 통계 & 보딩패스 현황 (일반 참석자에게는 미표시) -->
+      <div id="adminMainPagePanel" class="hidden bg-white rounded-2xl border-2 border-[#1E5F74] shadow-md overflow-hidden">
+        <div class="bg-gradient-to-r from-[#164A5B] via-[#1E5F74] to-[#2E86AB] text-white px-4 py-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-black uppercase tracking-wider bg-amber-400 text-gray-950 px-2 py-0.5 rounded">운영자 전용 뷰</span>
+              <span class="text-[10px] text-sky-100 truncate">나에게만 보이며 일반 화면엔 숨김</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-extrabold mt-1">📊 2027 희망 여행지 통계 & 보딩패스 현황</h3>
+          </div>
+          <div class="flex items-center gap-1.5 flex-shrink-0">
+            <button type="button" onclick="document.getElementById('btnAdminOpen').click()" class="bg-white/20 hover:bg-white/30 active:scale-95 transition text-white text-[11px] font-extrabold px-2.5 py-1.5 rounded-xl">
+              관리패널
+            </button>
+            <button type="button" onclick="lockAdminMode()" class="bg-red-500/85 hover:bg-red-500 active:scale-95 transition text-white text-[11px] font-extrabold px-2.5 py-1.5 rounded-xl">
+              잠금
+            </button>
+          </div>
+        </div>
+        <div id="adminMainPageContent" class="p-4 space-y-4"></div>
+      </div>
+
       <!-- 보딩패스 상단 요약 카드 -->
       <div class="bg-white rounded-2xl border border-[#E8E2D9] shadow-sm p-4 relative overflow-hidden">
         <div class="flex items-center justify-between gap-3 pb-3">
@@ -345,6 +367,88 @@
     <!-- TAB 3: 지구별여행자 여행 빙고게임           -->
     <!-- ========================================== -->
     <section id="tab-bingo" class="hidden space-y-4">
+      <!-- 운영자 모드 전용: 빙고 게임 시작 & 다음 빙고 여행지 선택 패널 (화면 공유용 라이브 보드 · 일반 참석자에게는 숨김) -->
+      <div id="adminBingoControlPanel" class="hidden bg-white rounded-2xl border-2 border-[#1E5F74] shadow-lg overflow-hidden">
+        <div class="bg-gradient-to-r from-[#164A5B] via-[#1E5F74] to-[#2E86AB] text-white px-4 py-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-black uppercase tracking-wider bg-amber-400 text-gray-950 px-2 py-0.5 rounded">운영자 화면 공유 보드</span>
+              <span class="text-[10px] text-sky-100 truncate">나만 선택 가능 · 참석자는 호명된 곳만 체크</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-extrabold mt-1">🎙️ 빙고 게임 진행 & 다음 여행지 정하기</h3>
+          </div>
+          <button type="button" onclick="lockAdminMode()" class="flex-shrink-0 bg-red-500/85 hover:bg-red-500 active:scale-95 transition text-white text-[11px] font-extrabold px-2.5 py-1.5 rounded-xl">
+            운영자 끄기
+          </button>
+        </div>
+
+        <div class="p-4 space-y-3.5">
+          <!-- 1) 게임 시작 / 대기 제어 -->
+          <div id="adminBingoStartBox"></div>
+
+          <!-- 2) 화면 공유용 현재 호명 여행지 대형 전광판 -->
+          <div class="bg-gradient-to-br from-[#164A5B] to-[#1E5F74] text-white rounded-2xl p-4 shadow-inner relative overflow-hidden">
+            <div class="flex items-center justify-between gap-2">
+              <span id="bingoTabCallOrderBadge" class="text-[11px] font-extrabold bg-white/15 text-amber-200 px-2.5 py-0.5 rounded-full">
+                호명 대기 중
+              </span>
+              <div class="flex items-center gap-1.5">
+                <span id="bingoTabCalledCountBadge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-gray-950">0 / 50</span>
+                <button type="button" onclick="openBingoCalloutModal()" class="bg-white/20 hover:bg-white/30 active:scale-95 transition text-white text-[11px] font-extrabold px-2.5 py-1 rounded-lg">
+                  🖥️ 크게 띄우기
+                </button>
+                <button type="button" onclick="undoLastCalledCity()" class="bg-white/15 hover:bg-white/25 active:scale-95 transition text-sky-100 text-[11px] font-bold px-2 py-1 rounded-lg">
+                  ↩ 취소
+                </button>
+              </div>
+            </div>
+            <div class="text-center py-3">
+              <div class="text-[11px] font-bold text-sky-200 tracking-widest uppercase">CURRENT BINGO DESTINATION · 이번 빙고 여행지</div>
+              <div id="bingoTabCurrentCalledCity" class="text-3xl sm:text-4xl font-black text-amber-300 tracking-tight mt-1 drop-shadow-xs">
+                대기 중
+              </div>
+            </div>
+          </div>
+
+          <!-- 3) 운영자 전용 다음 여행지 직접 선택 -->
+          <div class="bg-[#FAF8F5] border border-[#E8E2D9] rounded-xl p-3 space-y-2.5">
+            <!-- 직접 입력 / 검색 후 확정 -->
+            <div class="flex items-center gap-1.5">
+              <input
+                id="adminNextCityInput"
+                type="text"
+                maxlength="20"
+                placeholder="다음 여행지 검색 또는 직접 입력 (예: 파리)"
+                class="flex-1 min-w-0 bg-white border border-gray-300 rounded-xl px-3 py-2 text-xs font-extrabold text-gray-900 focus:outline-none focus:border-[#1E5F74]"
+              />
+              <button type="button" onclick="confirmTypedNextCity()" class="flex-shrink-0 bg-[#D97706] hover:bg-[#B45309] active:scale-95 transition text-white text-xs font-extrabold px-3 py-2 rounded-xl shadow-xs">
+                📣 호명 확정
+              </button>
+              <button type="button" onclick="drawRandomBingoCity()" class="flex-shrink-0 bg-[#1E5F74] hover:bg-[#164A5B] active:scale-95 transition text-white text-xs font-extrabold px-2.5 py-2 rounded-xl shadow-xs" title="남은 도시 중 랜덤 선택">
+                🎲 랜덤
+              </button>
+            </div>
+
+            <!-- 50개 도시 원터치 선택 리스트 -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[11px] font-extrabold text-gray-700">👇 아래 50개 여행지 중 다음 여행지를 터치해 선택 (운영자 전용)</span>
+                <span class="text-[10px] text-gray-400">터치 즉시 화면 반영</span>
+              </div>
+              <div id="adminBingoCityPickerGrid" class="flex flex-wrap gap-1.5 max-h-44 overflow-y-auto p-2 bg-white rounded-xl border border-[#E8E2D9]"></div>
+            </div>
+          </div>
+
+          <!-- 4) 호명 순서 기록 & 전체 초기화 -->
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <div id="bingoTabCalledHistory" class="flex-1 flex items-center gap-1 overflow-x-auto no-scrollbar text-[11px]"></div>
+            <button type="button" onclick="resetBingoGameByAdmin()" class="flex-shrink-0 bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-extrabold px-2.5 py-1.5 rounded-lg">
+              🔄 게임 초기화
+            </button>
+          </div>
+        </div>
+      </div>
+
       <!-- 빙고 헤더 & 상태 카드 -->
       <div class="bg-white rounded-2xl border border-[#E8E2D9] shadow-sm p-4">
         <div class="flex items-center justify-between">
@@ -355,6 +459,30 @@
           <div class="bg-gradient-to-br from-[#1E5F74] to-[#2E86AB] text-white rounded-2xl px-3.5 py-2 text-center shadow-sm">
             <div class="text-[10px] font-semibold text-sky-100">완성 빙고</div>
             <div class="text-xl font-extrabold leading-tight"><span id="bingoLineCount">0</span> <span class="text-xs font-normal">줄</span></div>
+          </div>
+        </div>
+
+        <!-- 운영자 게임 시작 대기 안내 (게임 시작 전 일반 참석자 화면에만 표시) -->
+        <div id="bingoWaitingStartBanner" class="hidden mt-3 pt-3 border-t border-gray-100">
+          <div class="bg-sky-50 border border-[#2E86AB]/40 rounded-xl p-3 flex items-center gap-2">
+            <span class="text-base flex-shrink-0">⏳</span>
+            <p class="text-xs font-bold text-[#1E5F74] leading-snug">
+              운영자가 곧 <strong>여행 빙고게임</strong>을 시작합니다! 아래 버튼으로 미리 나만의 빙고판을 섞거나 수정해 준비해 주세요.
+            </p>
+          </div>
+        </div>
+
+        <!-- 게임 진행 중 실시간 호명 여행지 안내 배너 (참석자용) -->
+        <div id="attendeeCalledCityBanner" class="hidden mt-3 pt-3 border-t border-gray-100">
+          <div class="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-300 rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="text-[10px] font-black bg-[#D97706] text-white px-2 py-0.5 rounded-full flex-shrink-0">LIVE 호명</span>
+                <span class="text-xs font-bold text-amber-900 truncate">이번 빙고 여행지:</span>
+              </div>
+              <span id="attendeeLatestCityText" class="text-base font-black text-[#B45309] truncate">호명 대기 중</span>
+            </div>
+            <div id="attendeeCalledHistoryChips" class="flex items-center gap-1 overflow-x-auto no-scrollbar text-[10px]"></div>
           </div>
         </div>
 
@@ -395,7 +523,7 @@
           </button>
         </div>
         <p id="bingoGuideText" class="text-[11px] text-gray-500 mt-2 text-center">
-          사회자가 부르는 도시를 터치하면 여권 스탬프가 찍힙니다! (가운데 칸은 무료 스탬프)
+          운영자가 호명한 여행지만 터치해 여권 스탬프를 찍을 수 있습니다! (가운데 칸은 무료 스탬프)
         </p>
       </div>
 
@@ -553,6 +681,20 @@
           <span class="text-[10px] font-bold bg-emerald-600 text-white px-2 py-0.5 rounded-full">ISSUED</span>
         </div>
         <p id="myIssuedWishSummary" class="text-xs text-emerald-900 font-semibold"></p>
+      </div>
+
+      <!-- 운영자 모드 전용: 2027 여행지 탭 내 실시간 통계 & 전체 보딩패스 열람 -->
+      <div id="adminWishTabPanel" class="hidden bg-white rounded-2xl border-2 border-[#1E5F74] shadow-md overflow-hidden">
+        <div class="bg-gradient-to-r from-[#164A5B] via-[#1E5F74] to-[#2E86AB] text-white px-4 py-3 flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-black uppercase tracking-wider bg-amber-400 text-gray-950 px-2 py-0.5 rounded">운영자 전용 뷰</span>
+            <h3 class="text-sm sm:text-base font-extrabold mt-1">📊 실시간 2027 희망 여행지 결과 통계 & 보딩패스</h3>
+          </div>
+          <button type="button" onclick="lockAdminMode()" class="flex-shrink-0 bg-red-500/85 hover:bg-red-500 active:scale-95 transition text-white text-[11px] font-extrabold px-2.5 py-1.5 rounded-xl">
+            운영자 끄기
+          </button>
+        </div>
+        <div id="adminWishTabContent" class="p-4 space-y-4"></div>
       </div>
     </section>
 
@@ -826,6 +968,31 @@
     </div>
   </div>
 
+  <!-- ========================================== -->
+  <!-- 운영자 화면 공유용: 현재 빙고 여행지 전광판 모달 -->
+  <!-- ========================================== -->
+  <div id="bingoCalloutModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeBingoCalloutModal()">
+    <div class="bg-gradient-to-br from-[#164A5B] via-[#1E5F74] to-[#2E86AB] text-white rounded-3xl border-4 border-amber-400 max-w-md w-full p-7 shadow-2xl text-center space-y-4" onclick="event.stopPropagation()">
+      <div class="inline-flex items-center gap-1.5 bg-amber-400 text-gray-950 text-xs font-black px-3 py-1 rounded-full">
+        <span>📣 2026 지구별여행자 빙고게임</span>
+      </div>
+      <div id="calloutModalOrderText" class="text-sm font-extrabold text-sky-200">
+        이번 빙고 여행지
+      </div>
+      <div class="bg-white/10 border border-white/25 rounded-2xl py-8 px-4">
+        <div id="calloutModalCityText" class="text-5xl sm:text-6xl font-black text-amber-300 tracking-tight break-keep">
+          대기 중
+        </div>
+      </div>
+      <p class="text-xs text-sky-100">
+        본인의 빙고판에서 위 여행지를 찾아 여권 스탬프를 찍어주세요!
+      </p>
+      <button type="button" onclick="closeBingoCalloutModal()" class="w-full py-3 rounded-xl bg-white text-[#1E5F74] text-sm font-extrabold shadow-md">
+        확인 (닫기)
+      </button>
+    </div>
+  </div>
+
   <!-- 토스트 알림 배너 -->
   <div id="toastBox" class="fixed top-20 inset-x-0 z-50 pointer-events-none flex justify-center px-4 transition-opacity duration-200 opacity-0">
     <div id="toastMsg" class="bg-gray-900/90 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg max-w-sm text-center"></div>
@@ -942,6 +1109,7 @@
       votes: [],        // { id, deviceId, gender, candidateId }
       wishes: [],       // { id, deviceId, userIdInput, origin, destination, seatNo, createdAt }
       bingoWinners: [], // { id, deviceId, nickname, lines, achievedAt }
+      bingoStarted: false, // 운영자가 빙고 게임 시작 버튼을 눌렀는지 여부
       calledCities: [], // 호명된 도시 목록
       settings: {
         revealResults: false,
@@ -1344,11 +1512,42 @@
       const bingoParticipantBar = document.getElementById("bingoParticipantBar");
       const bingoActiveUserLabel = document.getElementById("bingoActiveUserLabel");
       const bingoOverlay = document.getElementById("bingoBoardLockOverlay");
+      const waitingBanner = document.getElementById("bingoWaitingStartBanner");
+      const attendeeCalledBanner = document.getElementById("attendeeCalledCityBanner");
 
       if (bingoLockNotice) bingoLockNotice.classList.toggle("hidden", hasName);
       if (bingoParticipantBar) bingoParticipantBar.classList.toggle("hidden", !hasName);
       if (bingoActiveUserLabel) bingoActiveUserLabel.textContent = name;
       if (bingoOverlay) bingoOverlay.classList.toggle("hidden", hasName);
+      if (waitingBanner) {
+        waitingBanner.classList.toggle("hidden", !hasName || appState.bingoStarted || isAdminUnlocked);
+      }
+      if (attendeeCalledBanner) {
+        attendeeCalledBanner.classList.toggle("hidden", !hasName || !appState.bingoStarted);
+        const latestEl = document.getElementById("attendeeLatestCityText");
+        const chipsEl = document.getElementById("attendeeCalledHistoryChips");
+        if (latestEl) {
+          latestEl.textContent =
+            appState.calledCities.length > 0
+              ? appState.calledCities[appState.calledCities.length - 1]
+              : "호명 대기 중";
+        }
+        if (chipsEl) {
+          if (appState.calledCities.length === 0) {
+            chipsEl.innerHTML = `<span class="text-amber-700/80">운영자가 곧 첫 번째 빙고 여행지를 선택합니다.</span>`;
+          } else {
+            chipsEl.innerHTML = [...appState.calledCities]
+              .reverse()
+              .map(
+                (c, i) =>
+                  `<span class="flex-shrink-0 px-2 py-0.5 rounded font-bold ${
+                    i === 0 ? "bg-[#D97706] text-white" : "bg-white/90 text-amber-900 border border-amber-200"
+                  }">${c}</span>`
+              )
+              .join("");
+          }
+        }
+      }
 
       // 2027 보딩패스 탭 탑승객 아이디 입력란 동기화
       const wishUserInput = document.getElementById("wishUserIdInput");
@@ -1611,7 +1810,33 @@
         setTimeout(() => document.getElementById("bingoCellTextInput").focus(), 50);
         return;
       }
-      bingoState.cells[idx].stamped = !bingoState.cells[idx].stamped;
+      const cell = bingoState.cells[idx];
+      if (!cell || cell.isFree) return;
+
+      if (!appState.bingoStarted) {
+        showToast("⏳ 운영자가 빙고 게임을 시작하면 선택할 수 있습니다!");
+        return;
+      }
+
+      // 운영자가 정해 호명한 여행지만 선택(스탬프) 가능하도록 검증
+      const cellCity = (cell.text || "").trim();
+      const isCalledByAdmin = appState.calledCities.some(
+        (called) => called.trim().toLowerCase() === cellCity.toLowerCase()
+      );
+      if (!isCalledByAdmin) {
+        const latestCity =
+          appState.calledCities.length > 0
+            ? appState.calledCities[appState.calledCities.length - 1]
+            : null;
+        showToast(
+          latestCity
+            ? `🚫 아직 호명되지 않은 여행지입니다! (현재 호명: ${latestCity})`
+            : "⏳ 아직 운영자가 첫 번째 빙고 여행지를 정하지 않았습니다!"
+        );
+        return;
+      }
+
+      cell.stamped = !cell.stamped;
       saveBingoLocal();
       renderBingo();
     };
@@ -2008,13 +2233,6 @@
     // ------------------------------------------------------------
     const ADMIN_PIN = "6730";
 
-    function updateAdminBadgeUI() {
-      const label = document.getElementById("adminHeaderBtnLabel");
-      if (label) {
-        label.textContent = isAdminUnlocked ? "운영자 ON" : "운영자";
-      }
-    }
-
     document.getElementById("btnAdminOpen").addEventListener("click", () => {
       if (isAdminUnlocked) {
         renderAdminPanel();
@@ -2022,7 +2240,7 @@
       } else {
         document.getElementById("adminPinInput").value = "";
         document.getElementById("adminPinModal").classList.remove("hidden");
-        setTimeout(() => document.getElementById("adminPinInput").focus(), 60);
+        setTimeout(() => document.getElementById("adminPinInput").focus(), 50);
       }
     });
 
@@ -2057,28 +2275,402 @@
       if (e.key === "Enter") verifyAdminPin();
     });
 
-    // 사진 자동 리사이즈 & 압축 (Firestore 용량 최적화)
-    function compressImageFile(file, maxWidth = 720, quality = 0.78) {
+    function compressImageFile(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = (ev) => {
           const img = new Image();
           img.onload = () => {
+            const maxWidth = 640;
             const scale = Math.min(1, maxWidth / img.width);
-            const w = Math.round(img.width * scale);
-            const h = Math.round(img.height * scale);
             const canvas = document.createElement("canvas");
-            canvas.width = w;
-            canvas.height = h;
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
             const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL("image/jpeg", quality));
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", 0.78));
           };
           img.onerror = reject;
           img.src = ev.target.result;
         };
         reader.onerror = reject;
         reader.readAsDataURL(file);
+      });
+    }
+
+    function buildAdminWishStatsAndListHTML() {
+      const total = appState.wishes.length;
+      if (total === 0) {
+        return `<p class="text-xs text-gray-400 text-center py-4">아직 발권된 2027 희망 여행지 보딩패스가 없습니다.</p>`;
+      }
+
+      const counts = {};
+      appState.wishes.forEach((w) => {
+        const dest = (w.destination || "미정").trim();
+        if (!counts[dest]) counts[dest] = { dest, count: 0, users: [] };
+        counts[dest].count += 1;
+        counts[dest].users.push(w.userIdInput);
+      });
+      const rankedDests = Object.values(counts).sort((a, b) => b.count - a.count);
+      const topDest = rankedDests[0];
+      const sortedWishes = [...appState.wishes].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+      return `
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="bg-[#FAF8F5] border border-[#E8E2D9] rounded-xl p-2.5">
+            <div class="text-[10px] font-bold text-gray-400">총 발권 인원</div>
+            <div class="text-base font-black text-[#1E5F74] mt-0.5">${total}명</div>
+          </div>
+          <div class="bg-[#FAF8F5] border border-[#E8E2D9] rounded-xl p-2.5">
+            <div class="text-[10px] font-bold text-gray-400">희망 여행지 수</div>
+            <div class="text-base font-black text-[#2E86AB] mt-0.5">${rankedDests.length}곳</div>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5">
+            <div class="text-[10px] font-bold text-amber-700">인기 1위 여행지</div>
+            <div class="text-sm font-black text-[#B45309] mt-0.5 truncate">${topDest ? `${topDest.dest} (${topDest.count}명)` : "-"}</div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-extrabold text-gray-700">📈 여행지별 희망 순위 통계</div>
+          <div class="space-y-1.5 max-h-44 overflow-y-auto pr-1">
+            ${rankedDests
+              .map((item, i) => {
+                const pct = Math.round((item.count / total) * 100);
+                return `
+                  <div class="bg-[#FAF8F5] border border-[#E8E2D9] rounded-xl p-2.5">
+                    <div class="flex items-center justify-between text-xs font-extrabold">
+                      <span class="text-gray-900">${i + 1}. ${item.dest}</span>
+                      <span class="text-[#1E5F74]">${item.count}명 (${pct}%)</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-gray-200 rounded-full overflow-hidden mt-1.5">
+                      <div class="h-full bg-gradient-to-r from-[#1E5F74] to-[#D97706] rounded-full" style="width:${pct}%"></div>
+                    </div>
+                    <div class="text-[10px] text-gray-500 mt-1 truncate">탑승객: ${item.users.join(", ")}</div>
+                  </div>
+                `;
+              })
+              .join("")}
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-xs font-extrabold text-gray-700">🎫 탑승객별 보딩패스 (클릭 시 탑승권 팝업)</div>
+          <div class="space-y-1.5 max-h-52 overflow-y-auto pr-1">
+            ${sortedWishes
+              .map((w, idx) => {
+                const seatInfo = parseWishSeatInfo(w, idx);
+                return `
+                  <button
+                    type="button"
+                    onclick="openBoardingPassModal('${w.id}')"
+                    class="w-full flex items-center justify-between bg-[#FAF8F5] hover:bg-sky-50 border border-[#E8E2D9] hover:border-[#2E86AB] rounded-xl px-3 py-2 text-left gap-2 transition"
+                  >
+                    <div class="min-w-0">
+                      <span class="text-xs font-extrabold text-gray-900">${idx + 1}. ${w.userIdInput}</span>
+                      <span class="text-[11px] font-bold text-[#D97706] ml-1.5">서울 ✈ ${w.destination}</span>
+                    </div>
+                    <span class="flex-shrink-0 text-[10px] font-extrabold text-[#1E5F74] bg-white border border-[#2E86AB]/30 px-2 py-1 rounded-lg">
+                      ${seatInfo.seatCode} 열기
+                    </span>
+                  </button>
+                `;
+              })
+              .join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminMainBoard() {
+      const mainPanel = document.getElementById("adminMainPagePanel");
+      const mainContent = document.getElementById("adminMainPageContent");
+      const wishPanel = document.getElementById("adminWishTabPanel");
+      const wishContent = document.getElementById("adminWishTabContent");
+
+      if (mainPanel) mainPanel.classList.toggle("hidden", !isAdminUnlocked);
+      if (wishPanel) wishPanel.classList.toggle("hidden", !isAdminUnlocked);
+
+      if (!isAdminUnlocked) return;
+
+      const html = buildAdminWishStatsAndListHTML();
+      if (mainContent) mainContent.innerHTML = html;
+      if (wishContent) wishContent.innerHTML = html;
+    }
+
+    window.openBingoCalloutModal = function() {
+      const latest =
+        appState.calledCities.length > 0
+          ? appState.calledCities[appState.calledCities.length - 1]
+          : "대기 중";
+      const orderEl = document.getElementById("calloutModalOrderText");
+      const cityEl = document.getElementById("calloutModalCityText");
+      if (orderEl) {
+        orderEl.textContent =
+          appState.calledCities.length > 0
+            ? `제 ${appState.calledCities.length}번째 호명 여행지`
+            : "빙고 게임 호명 대기 중";
+      }
+      if (cityEl) cityEl.textContent = latest;
+      document.getElementById("bingoCalloutModal").classList.remove("hidden");
+    };
+
+    window.closeBingoCalloutModal = function() {
+      document.getElementById("bingoCalloutModal").classList.add("hidden");
+    };
+
+    function updateAdminBadgeUI() {
+      const label = document.getElementById("adminHeaderBtnLabel");
+      if (label) {
+        label.textContent = isAdminUnlocked ? "운영자 ON" : "운영자";
+      }
+      renderAdminMainBoard();
+      renderAdminBingoController();
+      updateUserCheckinUI();
+    }
+
+    window.lockAdminMode = function() {
+      isAdminUnlocked = false;
+      sessionStorage.removeItem("jigubyeol_admin_ok");
+      closeAdminPanel();
+      updateAdminBadgeUI();
+      renderSchedule();
+      showToast("🔒 운영자 모드가 해제되었습니다. 일반 참석자 화면으로 전환됩니다.");
+    };
+
+    async function persistBingoMcState() {
+      localStorage.setItem(
+        "jigubyeol_local_bingo_mc",
+        JSON.stringify({
+          bingoStarted: appState.bingoStarted,
+          calledCities: appState.calledCities
+        })
+      );
+      if (currentUser && db) {
+        try {
+          await setDoc(doc(db, "artifacts", appId, "public", "data", "party_settings", "bingo_mc"), {
+            bingoStarted: appState.bingoStarted,
+            calledCities: appState.calledCities,
+            updatedAt: Date.now()
+          });
+        } catch (err) {
+          console.error("빙고 진행 상태 저장 오류:", err);
+        }
+      }
+    }
+
+    window.startBingoGameByAdmin = async function() {
+      if (!isAdminUnlocked) return;
+      appState.bingoStarted = true;
+      renderAdminBingoController();
+      updateUserCheckinUI();
+      renderAdminPanel();
+      await persistBingoMcState();
+      showToast("🚀 여행 빙고게임이 시작되었습니다! 모든 참석자가 빙고를 선택할 수 있습니다.");
+    };
+
+    window.pauseBingoGameByAdmin = async function() {
+      if (!isAdminUnlocked) return;
+      appState.bingoStarted = false;
+      renderAdminBingoController();
+      updateUserCheckinUI();
+      renderAdminPanel();
+      await persistBingoMcState();
+      showToast("⏸ 빙고 게임이 대기 상태로 전환되었습니다.");
+    };
+
+    window.selectAdminBingoCity = async function(cityName) {
+      if (!isAdminUnlocked) return;
+      const cleanCity = (cityName || "").trim();
+      if (!cleanCity) return;
+
+      if (!appState.bingoStarted) {
+        appState.bingoStarted = true;
+      }
+
+      if (appState.calledCities.includes(cleanCity)) {
+        // 이미 호명된 도시를 다시 선택하면 최신 호명 여행지로 맨 뒤로 이동
+        appState.calledCities = [...appState.calledCities.filter((c) => c !== cleanCity), cleanCity];
+      } else {
+        appState.calledCities = [...appState.calledCities, cleanCity];
+      }
+
+      const searchInput = document.getElementById("adminNextCityInput");
+      if (searchInput) searchInput.value = "";
+
+      renderAdminBingoController();
+      updateUserCheckinUI();
+      renderAdminPanel();
+      await persistBingoMcState();
+      showToast(`📣 다음 빙고 여행지 확정: [${cleanCity}]`);
+    };
+
+    window.confirmTypedNextCity = function() {
+      const inputEl = document.getElementById("adminNextCityInput");
+      if (!inputEl) return;
+      const val = inputEl.value.trim();
+      if (!val) {
+        showToast("다음 빙고 여행지를 입력하거나 아래 도시를 터치해 주세요.");
+        inputEl.focus();
+        return;
+      }
+      window.selectAdminBingoCity(val);
+    };
+
+    window.undoLastCalledCity = async function() {
+      if (!isAdminUnlocked || appState.calledCities.length === 0) return;
+      const removed = appState.calledCities[appState.calledCities.length - 1];
+      appState.calledCities = appState.calledCities.slice(0, -1);
+      renderAdminBingoController();
+      renderAdminPanel();
+      await persistBingoMcState();
+      showToast(`↩ [${removed}] 호명이 취소되었습니다.`);
+    };
+
+    window.drawRandomBingoCity = async function() {
+      if (!isAdminUnlocked) return;
+      const remaining = WORLD_CITIES.filter((c) => !appState.calledCities.includes(c));
+      if (remaining.length === 0) {
+        showToast("50개 도시가 모두 호명되었습니다!");
+        return;
+      }
+      const nextCity = remaining[Math.floor(Math.random() * remaining.length)];
+      await window.selectAdminBingoCity(nextCity);
+    };
+
+    window.resetBingoGameByAdmin = async function() {
+      if (!isAdminUnlocked) return;
+      const prevWinners = [...appState.bingoWinners];
+      appState.bingoStarted = false;
+      appState.calledCities = [];
+      appState.bingoWinners = [];
+      renderAdminBingoController();
+      updateUserCheckinUI();
+      renderAdminPanel();
+      renderBingoWinners();
+      await persistBingoMcState();
+
+      if (currentUser && db) {
+        try {
+          for (const w of prevWinners) {
+            await deleteDoc(doc(db, "artifacts", appId, "public", "data", "party_bingo_winners", w.id));
+          }
+        } catch (err) {
+          console.error("빙고 달성자 초기화 오류:", err);
+        }
+      }
+      showToast("🔄 빙고 게임 상태와 달성자 명단이 초기화되었습니다.");
+    };
+
+    function renderAdminBingoController() {
+      const panel = document.getElementById("adminBingoControlPanel");
+      if (!panel) return;
+
+      if (!isAdminUnlocked) {
+        panel.classList.add("hidden");
+        return;
+      }
+      panel.classList.remove("hidden");
+
+      const startBox = document.getElementById("adminBingoStartBox");
+      if (startBox) {
+        if (!appState.bingoStarted) {
+          startBox.innerHTML = `
+            <button type="button" onclick="startBingoGameByAdmin()" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:opacity-95 active:scale-[0.99] transition text-white text-sm font-extrabold shadow-md flex items-center justify-center gap-2">
+              <span>🚀 빙고 게임 시작하기 (참석자 전체 오픈)</span>
+            </button>
+          `;
+        } else {
+          startBox.innerHTML = `
+            <div class="flex items-center justify-between bg-emerald-50 border border-emerald-300 rounded-xl px-3.5 py-2.5 gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+                <span class="text-xs sm:text-sm font-extrabold text-emerald-900">🟢 빙고 게임 진행 중 (참석자 선택 가능)</span>
+              </div>
+              <button type="button" onclick="pauseBingoGameByAdmin()" class="flex-shrink-0 bg-white hover:bg-gray-100 border border-emerald-300 text-emerald-800 text-[11px] font-extrabold px-2.5 py-1 rounded-lg">
+                ⏸ 대기 전환
+              </button>
+            </div>
+          `;
+        }
+      }
+
+      const currentCityEl = document.getElementById("bingoTabCurrentCalledCity");
+      const countBadgeEl = document.getElementById("bingoTabCalledCountBadge");
+      const orderBadgeEl = document.getElementById("bingoTabCallOrderBadge");
+      if (currentCityEl) {
+        currentCityEl.textContent =
+          appState.calledCities.length > 0
+            ? appState.calledCities[appState.calledCities.length - 1]
+            : "대기 중";
+      }
+      if (countBadgeEl) {
+        countBadgeEl.textContent = `${appState.calledCities.length} / 50`;
+      }
+      if (orderBadgeEl) {
+        orderBadgeEl.textContent =
+          appState.calledCities.length > 0
+            ? `제 ${appState.calledCities.length}번째 호명`
+            : "호명 대기 중";
+      }
+
+      const pickerGrid = document.getElementById("adminBingoCityPickerGrid");
+      const filterInput = document.getElementById("adminNextCityInput");
+      const filterText = filterInput ? filterInput.value.trim().toLowerCase() : "";
+
+      if (pickerGrid) {
+        const filteredCities = filterText
+          ? WORLD_CITIES.filter((c) => c.toLowerCase().includes(filterText))
+          : WORLD_CITIES;
+
+        pickerGrid.innerHTML = filteredCities
+          .map((city) => {
+            const calledIdx = appState.calledCities.indexOf(city);
+            const isCalled = calledIdx >= 0;
+            const isLatest = isCalled && calledIdx === appState.calledCities.length - 1;
+            const safeCity = city.replace(/'/g, "\\'");
+            return `
+              <button
+                type="button"
+                onclick="selectAdminBingoCity('${safeCity}')"
+                class="text-xs font-extrabold px-2.5 py-1.5 rounded-lg border transition active:scale-95 ${
+                  isLatest
+                    ? "bg-[#D97706] text-white border-[#D97706] shadow-xs"
+                    : isCalled
+                    ? "bg-gray-100 text-gray-400 border-gray-200 line-through"
+                    : "bg-[#FAF8F5] hover:bg-sky-100 text-gray-800 border-[#E8E2D9] hover:border-[#2E86AB]"
+                }"
+              >
+                ${isCalled ? `${calledIdx + 1}. ` : ""}${city}
+              </button>
+            `;
+          })
+          .join("");
+      }
+
+      const historyEl = document.getElementById("bingoTabCalledHistory");
+      if (historyEl) {
+        if (appState.calledCities.length === 0) {
+          historyEl.innerHTML = `<span class="text-gray-400">호명된 여행지 없음</span>`;
+        } else {
+          historyEl.innerHTML = [...appState.calledCities]
+            .reverse()
+            .map(
+              (c, i) =>
+                `<span class="flex-shrink-0 px-2 py-0.5 rounded-md font-bold ${
+                  i === 0 ? "bg-[#D97706] text-white" : "bg-gray-100 text-gray-700"
+                }">${c}</span>`
+            )
+            .join("");
+        }
+      }
+    }
+
+    const adminNextCityInputEl = document.getElementById("adminNextCityInput");
+    if (adminNextCityInputEl) {
+      adminNextCityInputEl.addEventListener("input", () => renderAdminBingoController());
+      adminNextCityInputEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") window.confirmTypedNextCity();
       });
     }
 
@@ -2230,50 +2822,11 @@
     });
 
     document.getElementById("btnDrawNextCity").addEventListener("click", async () => {
-      const remaining = WORLD_CITIES.filter((c) => !appState.calledCities.includes(c));
-      if (remaining.length === 0) {
-        showToast("50개 도시가 모두 호명되었습니다!");
-        return;
-      }
-      const nextCity = remaining[Math.floor(Math.random() * remaining.length)];
-      const updatedCalled = [...appState.calledCities, nextCity];
-      appState.calledCities = updatedCalled;
-      renderAdminPanel();
-
-      if (currentUser && db) {
-        try {
-          await setDoc(doc(db, "artifacts", appId, "public", "data", "party_settings", "bingo_mc"), {
-            calledCities: updatedCalled,
-            updatedAt: Date.now()
-          });
-        } catch (err) {
-          console.error("도시 호명 저장 오류:", err);
-        }
-      }
-      showToast(`📣 호명 도시: ${nextCity}`);
+      await window.drawRandomBingoCity();
     });
 
     document.getElementById("btnResetBingoGame").addEventListener("click", async () => {
-      const prevWinners = [...appState.bingoWinners];
-      appState.calledCities = [];
-      appState.bingoWinners = [];
-      renderAdminPanel();
-      renderBingoWinners();
-
-      if (currentUser && db) {
-        try {
-          await setDoc(doc(db, "artifacts", appId, "public", "data", "party_settings", "bingo_mc"), {
-            calledCities: [],
-            updatedAt: Date.now()
-          });
-          for (const w of prevWinners) {
-            await deleteDoc(doc(db, "artifacts", appId, "public", "data", "party_bingo_winners", w.id));
-          }
-        } catch (err) {
-          console.error("빙고 초기화 오류:", err);
-        }
-      }
-      showToast("🔄 빙고 호명 기록과 달성자 명단이 초기화되었습니다.");
+      await window.resetBingoGameByAdmin();
     });
 
     function renderAdminPanel() {
@@ -2345,6 +2898,7 @@
       }
 
       // 2027 희망 여행지 보딩패스 리스트 렌더링 (운영자 전용: 아이디/이름 클릭 시 팝업)
+      renderAdminMainBoard();
       const wishBadge = document.getElementById("adminWishCountBadge");
       const wishListEl = document.getElementById("adminWishList");
       if (wishBadge) {
@@ -2419,6 +2973,14 @@
         const localWishes = JSON.parse(localStorage.getItem("jigubyeol_local_wishes_2027") || "[]");
         if (Array.isArray(localWishes) && localWishes.length > 0) {
           appState.wishes = localWishes;
+        }
+      } catch (e) {}
+
+      try {
+        const localBingoMc = JSON.parse(localStorage.getItem("jigubyeol_local_bingo_mc") || "null");
+        if (localBingoMc) {
+          appState.bingoStarted = Boolean(localBingoMc.bingoStarted);
+          appState.calledCities = Array.isArray(localBingoMc.calledCities) ? localBingoMc.calledCities : [];
         }
       } catch (e) {}
 
@@ -2532,7 +3094,10 @@
             (docSnap) => {
               if (docSnap.exists()) {
                 const data = docSnap.data();
+                appState.bingoStarted = Boolean(data.bingoStarted);
                 appState.calledCities = Array.isArray(data.calledCities) ? data.calledCities : [];
+                renderAdminBingoController();
+                updateUserCheckinUI();
                 renderAdminPanel();
               }
             },
