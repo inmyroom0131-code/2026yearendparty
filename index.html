@@ -232,9 +232,17 @@
       <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200">
         <div class="flex items-center justify-between mb-1">
           <h2 class="text-base font-black text-slate-900">👑 2026 베스트드레서 투표</h2>
-          <span class="text-[11px] font-bold bg-rose-50 text-rose-700 px-2.5 py-1 rounded-full">남·여 각 1인 1표</span>
+          <span id="voteStatusBadge" class="text-[11px] font-bold bg-rose-50 text-rose-700 px-2.5 py-1 rounded-full">남·여 각 1인 1표</span>
         </div>
-        <p class="text-xs text-slate-500 mb-3">사진을 터치하면 크게 볼 수 있습니다. 남자·여자 부문 각 1명씩 투표해 주세요!</p>
+        <p id="voteGuideText" class="text-xs text-slate-500 mb-3">사진을 터치하면 크게 볼 수 있습니다. 투표 마감 전까지 득표수는 비공개로 진행됩니다!</p>
+
+        <!-- 투표 마감 시 최종 1위 수상자 배너 -->
+        <div id="voteResultBanner" class="hidden bg-gradient-to-r from-amber-50 via-rose-50 to-amber-50 border-2 border-amber-300 rounded-2xl p-3.5 mb-3 space-y-2">
+          <div class="text-xs font-black text-rose-700 flex items-center gap-1.5">
+            <span>🎉 2026 베스트드레서 투표가 마감되었습니다! 최종 결과 공개</span>
+          </div>
+          <div id="voteWinnersSummary" class="grid grid-cols-2 gap-2 text-xs"></div>
+        </div>
 
         <!-- 부문 전환 탭 -->
         <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl mb-4">
@@ -509,7 +517,12 @@
 
         <!-- 2. 베스트드레서 후보 등록 & 현황 -->
         <div class="space-y-3 pt-4 border-t border-slate-200">
-          <h4 class="text-xs font-black text-slate-900 uppercase tracking-wider">2. 베스트드레서 후보 등록 &amp; 득표 현황</h4>
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-xs font-black text-slate-900 uppercase tracking-wider">2. 베스트드레서 후보 &amp; 투표 마감</h4>
+            <button id="btnToggleVoteClosed" type="button" onclick="toggleVoteClosedByAdmin()" class="text-[11px] font-black px-2.5 py-1 rounded-lg border transition bg-rose-600 text-white border-rose-600">
+              🔒 투표 마감 및 결과 공개
+            </button>
+          </div>
           <form id="addCandidateForm" class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-2.5">
             <div class="grid grid-cols-2 gap-2">
               <select id="candGenderInput" class="bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold">
@@ -532,9 +545,36 @@
 
         <!-- 3. 2027 희망 여행지 보딩패스 확인 (아이디 클릭 시 팝업) -->
         <div class="space-y-2 pt-4 border-t border-slate-200">
-          <h4 class="text-xs font-black text-slate-900 uppercase tracking-wider">3. 2027 희망 여행지 보딩패스 확인</h4>
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-xs font-black text-slate-900 uppercase tracking-wider">3. 2027 희망 여행지 보딩패스 확인</h4>
+            <button type="button" onclick="confirmAdminAction('wishPasses')" class="text-[11px] font-black text-rose-600 hover:bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-lg transition">
+              🗑️ 보딩패스 일괄삭제
+            </button>
+          </div>
           <p class="text-[11px] text-slate-500">아래 명단에서 아이디(이름)를 클릭하면 실제 보딩패스가 크게 팝업으로 열립니다.</p>
           <div id="adminModalWishList" class="space-y-2"></div>
+        </div>
+
+        <!-- 4. 전체 기능 초기화 -->
+        <div class="space-y-2 pt-4 border-t border-slate-200">
+          <h4 class="text-xs font-black text-rose-700 uppercase tracking-wider">4. 송년회 전체 기능 초기화</h4>
+          <p class="text-[11px] text-slate-500">행사 순서(1부), 베스트드레서 후보·투표, 빙고게임, 2027 보딩패스 데이터를 모두 초기 상태로 되돌립니다.</p>
+          <button type="button" onclick="confirmAdminAction('all')" class="w-full bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-black text-xs py-3 rounded-xl shadow transition">
+            ⚠️ 전체 기능 초기화 (모든 데이터 삭제)
+          </button>
+        </div>
+
+        <!-- 운영자 확인용 인라인 컨펌 배너 -->
+        <div id="adminConfirmBox" class="hidden bg-rose-50 border-2 border-rose-400 rounded-2xl p-3.5 space-y-2.5">
+          <p id="adminConfirmMessage" class="text-xs font-black text-rose-900 leading-relaxed"></p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="cancelAdminAction()" class="bg-white border border-slate-300 text-slate-700 font-bold text-xs py-2 rounded-xl">
+              취소
+            </button>
+            <button type="button" onclick="executeAdminAction()" class="bg-rose-600 hover:bg-rose-700 text-white font-black text-xs py-2 rounded-xl">
+              확인 및 실행
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -705,6 +745,7 @@
 
     let appState = {
       liveStep: 1,
+      voteClosed: false,
       candidates: [], // { id, gender, name, desc, photo, votes: [deviceId...] }
       bingo: {
         started: false,
@@ -784,6 +825,7 @@
             if (snap.exists()) {
               const data = snap.data();
               appState.liveStep = data.liveStep || 1;
+              appState.voteClosed = Boolean(data.voteClosed);
               appState.candidates = Array.isArray(data.candidates) ? data.candidates : [];
               appState.bingo = {
                 started: Boolean(data.bingo?.started),
@@ -975,7 +1017,55 @@
       document.getElementById('maleCountBadge').textContent = males.length;
       document.getElementById('femaleCountBadge').textContent = females.length;
 
-      const list = uiState.voteCategory === 'male' ? males : females;
+      const isClosed = Boolean(appState.voteClosed);
+      const canSeeScores = isClosed || uiState.isAdmin;
+
+      // 상단 상태 배지 & 안내 문구 & 마감 결과 배너 업데이트
+      const badge = document.getElementById('voteStatusBadge');
+      const guide = document.getElementById('voteGuideText');
+      const resultBanner = document.getElementById('voteResultBanner');
+
+      if (isClosed) {
+        badge.textContent = '🏁 투표 마감 · 결과 공개';
+        badge.className = 'text-[11px] font-black bg-amber-100 text-amber-900 px-2.5 py-1 rounded-full border border-amber-300';
+        guide.textContent = '투표가 마감되어 최종 득표수와 베스트드레서 결과가 공개되었습니다!';
+        resultBanner.classList.remove('hidden');
+
+        const getTopWinner = (arr) => {
+          if (arr.length === 0) return '후보 없음';
+          const sorted = [...arr].sort((a, b) => (b.votes?.length || 0) - (a.votes?.length || 0));
+          const topVotes = sorted[0].votes?.length || 0;
+          if (topVotes === 0) return '득표 없음';
+          const topNames = sorted.filter((c) => (c.votes?.length || 0) === topVotes).map((c) => c.name).join(', ');
+          return `${topNames} (${topVotes}표)`;
+        };
+
+        document.getElementById('voteWinnersSummary').innerHTML = `
+          <div class="bg-white rounded-xl p-2.5 border border-amber-200">
+            <div class="text-[10px] font-bold text-slate-400">🤵 남자 베스트드레서</div>
+            <div class="font-black text-slate-900 mt-0.5 truncate">${escapeHTML(getTopWinner(males))}</div>
+          </div>
+          <div class="bg-white rounded-xl p-2.5 border border-amber-200">
+            <div class="text-[10px] font-bold text-slate-400">💃 여자 베스트드레서</div>
+            <div class="font-black text-slate-900 mt-0.5 truncate">${escapeHTML(getTopWinner(females))}</div>
+          </div>
+        `;
+      } else {
+        badge.textContent = '🔒 투표 진행 중 (득표 비공개)';
+        badge.className = 'text-[11px] font-bold bg-rose-50 text-rose-700 px-2.5 py-1 rounded-full';
+        guide.textContent = uiState.isAdmin
+          ? '현재 운영자 모드이므로 실시간 득표수가 보입니다. 일반 참여자에게는 마감 전까지 득표수가 숨겨집니다.'
+          : '사진을 터치하면 크게 볼 수 있습니다. 투표 마감 전까지 득표수는 비공개로 진행됩니다!';
+        resultBanner.classList.add('hidden');
+      }
+
+      const rawList = uiState.voteCategory === 'male' ? males : females;
+      // 마감 시 득표순 정렬, 진행 중에는 등록순 유지
+      const list = isClosed
+        ? [...rawList].sort((a, b) => (b.votes?.length || 0) - (a.votes?.length || 0))
+        : rawList;
+      const maxVotes = isClosed && list.length > 0 ? Math.max(...list.map((c) => c.votes?.length || 0)) : 0;
+
       const grid = document.getElementById('candidateGrid');
 
       if (list.length === 0) {
@@ -991,31 +1081,54 @@
       grid.innerHTML = list.map((cand) => {
         const votes = Array.isArray(cand.votes) ? cand.votes : [];
         const hasVoted = votes.includes(deviceId);
+        const isWinner = isClosed && maxVotes > 0 && votes.length === maxVotes;
+
+        const scoreBadgeHTML = canSeeScores
+          ? `<span class="text-xs font-black ${isClosed ? 'text-rose-600' : 'text-amber-600'} flex-shrink-0">${votes.length}표${!isClosed ? ' (운영자)' : ''}</span>`
+          : `<span class="text-[10px] font-bold text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded flex-shrink-0">비공개</span>`;
+
+        const actionBtnHTML = isClosed
+          ? `<div class="w-full py-2 rounded-xl text-xs font-black text-center ${
+              isWinner
+                ? 'bg-amber-400 text-slate-950'
+                : hasVoted
+                ? 'bg-slate-200 text-slate-700'
+                : 'bg-slate-100 text-slate-400'
+            }">${isWinner ? '👑 1위 베스트드레서' : hasVoted ? '❤️ 내가 투표한 후보' : '투표 마감'}</div>`
+          : `<button
+              type="button"
+              onclick="castVote('${cand.id}')"
+              class="w-full py-2 rounded-xl text-xs font-black transition active:scale-95 ${
+                hasVoted
+                  ? 'bg-rose-600 text-white shadow-xs'
+                  : 'bg-slate-100 hover:bg-rose-50 text-slate-800 border border-slate-200'
+              }"
+            >
+              ${hasVoted ? '❤️ 투표 완료' : '🤍 투표하기'}
+            </button>`;
+
         return `
-          <div class="bg-white rounded-2xl border ${hasVoted ? 'border-rose-500 ring-2 ring-rose-200' : 'border-slate-200'} overflow-hidden shadow-xs flex flex-col">
+          <div class="bg-white rounded-2xl border ${
+            isWinner
+              ? 'border-amber-400 ring-2 ring-amber-300'
+              : hasVoted
+              ? 'border-rose-500 ring-2 ring-rose-200'
+              : 'border-slate-200'
+          } overflow-hidden shadow-xs flex flex-col">
             <div class="relative aspect-[3/4] bg-slate-100 cursor-pointer overflow-hidden" onclick="openImageModal('${cand.id}')">
               <img src="${cand.photo}" alt="${escapeHTML(cand.name)}" class="w-full h-full object-cover" />
+              ${isWinner ? '<span class="absolute top-2 left-2 bg-amber-400 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-full shadow">👑 1위</span>' : ''}
               <span class="absolute bottom-2 right-2 bg-black/60 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">🔍 확대</span>
             </div>
             <div class="p-3 flex-1 flex flex-col justify-between space-y-2">
               <div>
                 <div class="flex items-center justify-between gap-1">
                   <h4 class="text-sm font-black text-slate-900 truncate">${escapeHTML(cand.name)}</h4>
-                  <span class="text-xs font-black text-rose-600 flex-shrink-0">${votes.length}표</span>
+                  ${scoreBadgeHTML}
                 </div>
                 ${cand.desc ? `<p class="text-[11px] text-slate-500 line-clamp-1 mt-0.5">${escapeHTML(cand.desc)}</p>` : ''}
               </div>
-              <button
-                type="button"
-                onclick="castVote('${cand.id}')"
-                class="w-full py-2 rounded-xl text-xs font-black transition active:scale-95 ${
-                  hasVoted
-                    ? 'bg-rose-600 text-white shadow-xs'
-                    : 'bg-slate-100 hover:bg-rose-50 text-slate-800 border border-slate-200'
-                }"
-              >
-                ${hasVoted ? '❤️ 투표 완료' : '🤍 투표하기'}
-              </button>
+              ${actionBtnHTML}
             </div>
           </div>
         `;
@@ -1023,6 +1136,10 @@
     }
 
     window.castVote = async function (candidateId) {
+      if (appState.voteClosed) {
+        showToast('베스트드레서 투표가 이미 마감되었습니다.');
+        return;
+      }
       const target = appState.candidates.find((c) => c.id === candidateId);
       if (!target) return;
 
@@ -1746,14 +1863,29 @@
           <button
             type="button"
             onclick="setLiveScheduleStep(${item.id})"
-            class="p-2 rounded-xl border text-left text-xs font-bold transition ${
-              active ? 'bg-red-700 text-white border-red-700' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+            class="text-left px-2.5 py-2 rounded-xl border text-xs font-bold transition truncate ${
+              active
+                ? 'bg-red-700 text-white border-red-700 shadow-xs'
+                : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
             }"
-          >${item.id}부 · ${escapeHTML(item.title.slice(0, 12))}</button>
+          >
+            ${item.id}부 · ${escapeHTML(item.title)}
+          </button>
         `;
       }).join('');
 
-      // 2. 베스트드레서 후보 목록
+      // 2. 베스트드레서 후보 목록 & 투표 마감 버튼 상태
+      const toggleVoteBtn = document.getElementById('btnToggleVoteClosed');
+      if (toggleVoteBtn) {
+        if (appState.voteClosed) {
+          toggleVoteBtn.textContent = '🔓 투표 다시 열기 (결과 숨김)';
+          toggleVoteBtn.className = 'text-[11px] font-black px-2.5 py-1 rounded-lg border transition bg-emerald-600 text-white border-emerald-600';
+        } else {
+          toggleVoteBtn.textContent = '🔒 투표 마감 및 결과 공개';
+          toggleVoteBtn.className = 'text-[11px] font-black px-2.5 py-1 rounded-lg border transition bg-rose-600 text-white border-rose-600';
+        }
+      }
+
       const candList = document.getElementById('adminCandidateList');
       if (appState.candidates.length === 0) {
         candList.innerHTML = `<p class="text-xs text-slate-400 text-center py-2">등록된 후보가 없습니다.</p>`;
@@ -1870,6 +2002,76 @@
       appState.candidates = appState.candidates.filter((c) => c.id !== candId);
       showToast('후보가 삭제되었습니다.');
       await persistAppState();
+    };
+
+    window.toggleVoteClosedByAdmin = async function () {
+      if (!uiState.isAdmin) return;
+      appState.voteClosed = !appState.voteClosed;
+      showToast(
+        appState.voteClosed
+          ? '🎉 베스트드레서 투표가 마감되어 전체 참여자에게 결과가 공개되었습니다!'
+          : '🔓 베스트드레서 투표가 재개되었습니다. (득표수 비공개 전환)'
+      );
+      await persistAppState();
+    };
+
+    // 보딩패스 일괄삭제 & 전체 기능 초기화 (인라인 확인 UI 연동)
+    let pendingAdminAction = null;
+
+    window.confirmAdminAction = function (actionType) {
+      if (!uiState.isAdmin) return;
+      pendingAdminAction = actionType;
+      const box = document.getElementById('adminConfirmBox');
+      const msg = document.getElementById('adminConfirmMessage');
+      if (actionType === 'wishPasses') {
+        if (appState.wishPasses.length === 0) {
+          showToast('삭제할 보딩패스가 없습니다.');
+          return;
+        }
+        msg.textContent = `등록된 2027 희망 여행지 보딩패스 ${appState.wishPasses.length}건을 모두 일괄 삭제하시겠습니까?`;
+      } else if (actionType === 'all') {
+        msg.textContent = '정말로 행사 진행 단계, 베스트드레서 후보·투표, 빙고게임, 2027 보딩패스를 모두 초기화하시겠습니까?';
+      }
+      box.classList.remove('hidden');
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    };
+
+    window.cancelAdminAction = function () {
+      pendingAdminAction = null;
+      document.getElementById('adminConfirmBox').classList.add('hidden');
+    };
+
+    window.executeAdminAction = async function () {
+      if (!uiState.isAdmin || !pendingAdminAction) return;
+      const action = pendingAdminAction;
+      cancelAdminAction();
+
+      if (action === 'wishPasses') {
+        appState.wishPasses = [];
+        closeBoardingPassModal();
+        showToast('2027 희망 여행지 보딩패스가 모두 일괄 삭제되었습니다.');
+        await persistAppState();
+      } else if (action === 'all') {
+        appState = {
+          liveStep: 1,
+          voteClosed: false,
+          candidates: [],
+          bingo: {
+            started: false,
+            ended: false,
+            currentCity: '',
+            calledCities: [],
+            winners: []
+          },
+          wishPasses: []
+        };
+        uiState.bingoMarks = [12];
+        saveLocalBingo();
+        closeBoardingPassModal();
+        closeBingoCalloutModal();
+        showToast('송년회 전체 기능이 초기 상태로 리셋되었습니다.');
+        await persistAppState();
+      }
     };
 
     // ==================== 13. 공통 유틸 & 전체 렌더링 ====================
