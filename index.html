@@ -447,12 +447,9 @@
         </form>
 
         <!-- 내 발권 완료 상태 표시 (다른 사람 내역은 일반 사용자에게 비공개) -->
-        <div id="myWishStatusBox" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs text-emerald-900">
-          <div class="font-black flex items-center gap-1.5">
-            <span>✅ 보딩패스 발권이 완료되었습니다!</span>
-          </div>
-          <p class="mt-1 text-emerald-800">
-            탑승객 <strong id="mySavedWishName"></strong> 님의 2027 희망 여행지 <strong id="mySavedWishDest"></strong> 탑승권이 운영자 보관함에 안전하게 접수되었습니다. (다시 입력하면 수정됩니다)
+        <div id="myWishStatusBox" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 text-xs text-emerald-950">
+          <p class="font-black leading-relaxed">
+            🎫 탑승객 <span id="mySavedWishName" class="text-blue-700"></span>님의 2027 희망 여행지 <span id="mySavedWishDest" class="text-red-700"></span> 탑승권이 발권되었습니다. 이제 여행을 떠날 준비를 하세요!
           </p>
         </div>
       </div>
@@ -469,15 +466,15 @@
       </button>
       <button type="button" data-tab="vote" onclick="switchTab('vote')" class="nav-btn py-2.5 flex flex-col items-center justify-center gap-0.5 text-slate-500 font-bold">
         <span class="text-base">👑</span>
-        <span class="text-[11px]">② 베스트드레서</span>
+        <span class="text-[11px]">베스트드레서</span>
       </button>
       <button type="button" data-tab="bingo" onclick="switchTab('bingo')" class="nav-btn py-2.5 flex flex-col items-center justify-center gap-0.5 text-slate-500 font-bold">
         <span class="text-base">🎯</span>
-        <span class="text-[11px]">③ 여행 빙고</span>
+        <span class="text-[11px]">여행 빙고</span>
       </button>
       <button type="button" data-tab="wish2027" onclick="switchTab('wish2027')" class="nav-btn py-2.5 flex flex-col items-center justify-center gap-0.5 text-slate-500 font-bold">
         <span class="text-base">✈️</span>
-        <span class="text-[11px]">④ 2027 여행지</span>
+        <span class="text-[11px]">2027 여행지</span>
       </button>
     </div>
   </nav>
@@ -1585,7 +1582,7 @@
         appState.wishPasses.push(newPass);
       }
 
-      showToast('🎫 2027 희망 여행지 보딩패스가 발권되었습니다!');
+      showToast(`🎫 탑승객 ${uiState.memberName}님의 2027 희망 여행지 ${dest} 탑승권이 발권되었습니다. 이제 여행을 떠날 준비를 하세요!`);
       await persistAppState();
     });
 
