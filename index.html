@@ -85,19 +85,18 @@
     </div>
 
     <div class="max-w-lg mx-auto px-4 py-3.5 flex items-center justify-between gap-2.5 relative z-10">
-      <!-- 좌측: 앞쪽에 크게 배치된 지구별여행자 공식 로고 + 타이틀 & 날짜 -->
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-2xl bg-white p-1.5 shadow-lg border-2 border-amber-300 flex-shrink-0 flex items-center justify-center">
+      <!-- 좌측: 앞쪽에 크게 배치된 지구별여행자 공식 로고 + 한 줄 타이틀 & 날짜 -->
+      <div class="flex items-center gap-3 min-w-0 flex-1">
+        <div class="w-14 h-14 sm:w-[72px] sm:h-[72px] rounded-2xl bg-white p-1.5 shadow-lg border-2 border-amber-300 flex-shrink-0 flex items-center justify-center">
           <img
             src="https://lh3.googleusercontent.com/gg-dl/AHiVA1lvWs7QZLGzli5RGWrBObdlxab5gGjfbi_I2sGHrclAUmIx2hTtPGFpOzmZufEoxw3HgnYWhiO6gGATGMgsV3NtYE2V-DkN7djvCUqodUXcucqm_lhJsvSOEhX-C6S7UVPK094E3LT-vsdsAN1CXRlpjxOe8063xa7YIvpU5XLSbeuiaA=s0"
             alt="지구별여행자 로고"
             class="w-full h-full object-contain"
           />
         </div>
-        <div class="min-w-0">
-          <h1 class="text-base sm:text-xl font-black tracking-tight leading-tight text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)] break-keep">
-            <span class="block sm:inline">2026 지구별여행자</span>
-            <span class="block sm:inline">송년회</span>
+        <div class="min-w-0 flex-1">
+          <h1 class="text-[17px] sm:text-xl font-black tracking-tight leading-snug text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)] whitespace-nowrap">
+            2026 지구별여행자 송년회
           </h1>
           <div class="mt-1.5 inline-flex items-center gap-1.5 bg-black/30 border border-amber-300/60 rounded-lg px-2.5 py-0.5">
             <span class="text-xs sm:text-sm font-black text-amber-300 tracking-tight">
@@ -106,15 +105,6 @@
           </div>
         </div>
       </div>
-
-      <!-- 우측 운영자 버튼 -->
-      <button id="btnAdminOpen" type="button" class="flex-shrink-0 bg-black/35 hover:bg-black/50 active:scale-95 transition border border-amber-200/60 rounded-xl px-2.5 py-2 text-xs font-bold flex items-center gap-1 shadow-sm">
-        <svg class="w-3.5 h-3.5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-        </svg>
-        <span id="adminHeaderBtnLabel">운영자</span>
-      </button>
     </div>
 
     <!-- 실시간 연결 상태 배너 -->
@@ -455,6 +445,22 @@
         </div>
       </div>
     </section>
+
+    <!-- 페이지 전체 하단 운영자 모드 진입 버튼 -->
+    <footer class="pt-4 pb-6 flex flex-col items-center justify-center gap-1.5">
+      <button
+        id="btnAdminOpen"
+        type="button"
+        class="bg-slate-800 hover:bg-slate-900 active:scale-95 transition text-slate-200 border border-slate-700 rounded-xl px-4 py-2 text-xs font-bold flex items-center gap-1.5 shadow-sm"
+      >
+        <svg class="w-3.5 h-3.5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <span id="adminHeaderBtnLabel">운영자 모드</span>
+      </button>
+      <span class="text-[10px] text-slate-400">2026 지구별여행자 송년회</span>
+    </footer>
 
   </main>
 
@@ -1831,7 +1837,7 @@
 
     window.logoutAdminMode = function () {
       uiState.isAdmin = false;
-      document.getElementById('adminHeaderBtnLabel').textContent = '운영자';
+      document.getElementById('adminHeaderBtnLabel').textContent = '운영자 모드';
       closeAdminModal();
       renderAll();
       showToast('운영자 모드가 해제되었습니다.');
