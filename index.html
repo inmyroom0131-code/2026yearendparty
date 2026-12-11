@@ -367,15 +367,15 @@
     <!-- TAB 3: 지구별여행자 여행 빙고게임           -->
     <!-- ========================================== -->
     <section id="tab-bingo" class="hidden space-y-4">
-      <!-- 운영자 모드 전용: 빙고 게임 시작 & 다음 빙고 여행지 선택 패널 (화면 공유용 라이브 보드 · 일반 참석자에게는 숨김) -->
+      <!-- 운영자 모드 전용: 빙고 게임 시작 & 전광판 랜덤 진행 패널 (일반 참석자에게는 숨김) -->
       <div id="adminBingoControlPanel" class="hidden bg-white rounded-2xl border-2 border-[#1E5F74] shadow-lg overflow-hidden">
         <div class="bg-gradient-to-r from-[#164A5B] via-[#1E5F74] to-[#2E86AB] text-white px-4 py-3 flex items-center justify-between gap-2">
           <div class="min-w-0">
             <div class="flex items-center gap-1.5">
               <span class="text-[10px] font-black uppercase tracking-wider bg-amber-400 text-gray-950 px-2 py-0.5 rounded">운영자 화면 공유 보드</span>
-              <span class="text-[10px] text-sky-100 truncate">나만 선택 가능 · 참석자는 호명된 곳만 체크</span>
+              <span class="text-[10px] text-sky-100 truncate">전광판 랜덤 진행 · 참석자는 호명된 곳만 체크</span>
             </div>
-            <h3 class="text-sm sm:text-base font-extrabold mt-1">🎙️ 빙고 게임 진행 & 다음 여행지 정하기</h3>
+            <h3 class="text-sm sm:text-base font-extrabold mt-1">🎙️ 빙고 게임 진행 (전광판 랜덤 추첨)</h3>
           </div>
           <button type="button" onclick="lockAdminMode()" class="flex-shrink-0 bg-red-500/85 hover:bg-red-500 active:scale-95 transition text-white text-[11px] font-extrabold px-2.5 py-1.5 rounded-xl">
             운영자 끄기
@@ -394,10 +394,7 @@
               </span>
               <div class="flex items-center gap-1.5">
                 <span id="bingoTabCalledCountBadge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-gray-950">0 / 50</span>
-                <button type="button" onclick="openBingoCalloutModal()" class="bg-white/20 hover:bg-white/30 active:scale-95 transition text-white text-[11px] font-extrabold px-2.5 py-1 rounded-lg">
-                  🖥️ 크게 띄우기
-                </button>
-                <button type="button" onclick="undoLastCalledCity()" class="bg-white/15 hover:bg-white/25 active:scale-95 transition text-sky-100 text-[11px] font-bold px-2 py-1 rounded-lg">
+                <button type="button" onclick="undoLastCalledCity()" class="bg-white/15 hover:bg-white/25 active:scale-95 transition text-sky-100 text-[11px] font-bold px-2.5 py-1 rounded-lg">
                   ↩ 취소
                 </button>
               </div>
@@ -408,38 +405,12 @@
                 대기 중
               </div>
             </div>
+            <button type="button" onclick="openBingoCalloutModal()" class="w-full mt-1 py-3 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 active:scale-[0.99] transition text-gray-950 text-sm font-black shadow-md flex items-center justify-center gap-1.5">
+              <span>🖥️ 크게 띄우기 (전광판에서 랜덤 진행)</span>
+            </button>
           </div>
 
-          <!-- 3) 운영자 전용 다음 여행지 직접 선택 -->
-          <div class="bg-[#FAF8F5] border border-[#E8E2D9] rounded-xl p-3 space-y-2.5">
-            <!-- 직접 입력 / 검색 후 확정 -->
-            <div class="flex items-center gap-1.5">
-              <input
-                id="adminNextCityInput"
-                type="text"
-                maxlength="20"
-                placeholder="다음 여행지 검색 또는 직접 입력 (예: 파리)"
-                class="flex-1 min-w-0 bg-white border border-gray-300 rounded-xl px-3 py-2 text-xs font-extrabold text-gray-900 focus:outline-none focus:border-[#1E5F74]"
-              />
-              <button type="button" onclick="confirmTypedNextCity()" class="flex-shrink-0 bg-[#D97706] hover:bg-[#B45309] active:scale-95 transition text-white text-xs font-extrabold px-3 py-2 rounded-xl shadow-xs">
-                📣 호명 확정
-              </button>
-              <button type="button" onclick="drawRandomBingoCity()" class="flex-shrink-0 bg-[#1E5F74] hover:bg-[#164A5B] active:scale-95 transition text-white text-xs font-extrabold px-2.5 py-2 rounded-xl shadow-xs" title="남은 도시 중 랜덤 선택">
-                🎲 랜덤
-              </button>
-            </div>
-
-            <!-- 50개 도시 원터치 선택 리스트 -->
-            <div>
-              <div class="flex items-center justify-between mb-1.5">
-                <span class="text-[11px] font-extrabold text-gray-700">👇 아래 50개 여행지 중 다음 여행지를 터치해 선택 (운영자 전용)</span>
-                <span class="text-[10px] text-gray-400">터치 즉시 화면 반영</span>
-              </div>
-              <div id="adminBingoCityPickerGrid" class="flex flex-wrap gap-1.5 max-h-44 overflow-y-auto p-2 bg-white rounded-xl border border-[#E8E2D9]"></div>
-            </div>
-          </div>
-
-          <!-- 4) 호명 순서 기록 & 전체 초기화 -->
+          <!-- 3) 호명 순서 기록 & 전체 초기화 -->
           <div class="flex items-center justify-between gap-2 pt-0.5">
             <div id="bingoTabCalledHistory" class="flex-1 flex items-center gap-1 overflow-x-auto no-scrollbar text-[11px]"></div>
             <button type="button" onclick="resetBingoGameByAdmin()" class="flex-shrink-0 bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-extrabold px-2.5 py-1.5 rounded-lg">
@@ -468,6 +439,17 @@
             <span class="text-base flex-shrink-0">⏳</span>
             <p class="text-xs font-bold text-[#1E5F74] leading-snug">
               운영자가 곧 <strong>여행 빙고게임</strong>을 시작합니다! 아래 버튼으로 미리 나만의 빙고판을 섞거나 수정해 준비해 주세요.
+            </p>
+          </div>
+        </div>
+
+        <!-- 빙고게임 시작 안내 배너 (운영자가 게임 시작 후 표시) -->
+        <div id="bingoStartedBanner" class="hidden mt-3 pt-3 border-t border-gray-100">
+          <div class="bg-emerald-50 border-2 border-emerald-400 rounded-xl p-3 flex items-center gap-2 shadow-xs">
+            <span class="text-base flex-shrink-0">🚀</span>
+            <p class="text-xs sm:text-sm font-extrabold text-emerald-900 leading-snug">
+              빙고게임이 시작되었습니다!
+              <span class="block sm:inline text-[11px] font-semibold text-emerald-700 mt-0.5 sm:mt-0">(빙고판 자동생성 및 수정이 잠금 처리되었습니다)</span>
             </p>
           </div>
         </div>
@@ -547,6 +529,9 @@
           <span class="mt-2.5 inline-block bg-[#1E5F74] text-white text-xs font-extrabold px-4 py-2 rounded-xl shadow-sm">
             지금 이름/아이디 입력하기 ↑
           </span>
+        </div>
+      </div>
+
       <!-- 실시간 빙고 달성자 명예의 전당 (선착순 5명 자동 표시) -->
       <div class="bg-white rounded-2xl border-2 border-amber-300/80 shadow-sm p-4 space-y-2.5">
         <div class="flex items-center justify-between">
@@ -1571,11 +1556,17 @@
       const bingoActiveUserLabel = document.getElementById("bingoActiveUserLabel");
       const bingoOverlay = document.getElementById("bingoBoardLockOverlay");
       const waitingBanner = document.getElementById("bingoWaitingStartBanner");
+      const startedBanner = document.getElementById("bingoStartedBanner");
       const finishedBanner = document.getElementById("bingoFinishedBanner");
       const attendeeCalledBanner = document.getElementById("attendeeCalledCityBanner");
+      const btnShuffle = document.getElementById("btnShuffleBingo");
+      const btnCustom = document.getElementById("btnToggleCustomBingo");
+      const customModeLabelEl = document.getElementById("customModeLabel");
+      const confirmCustomWrap = document.getElementById("confirmCustomBingoWrap");
 
       const sortedWinners = [...appState.bingoWinners].sort((a, b) => (a.achievedAt || 0) - (b.achievedAt || 0));
       const isFinished = appState.bingoFinished || sortedWinners.length >= MAX_BINGO_WINNERS;
+      const isBoardLockedByGame = appState.bingoStarted || isFinished;
 
       if (bingoLockNotice) bingoLockNotice.classList.toggle("hidden", hasName);
       if (bingoParticipantBar) bingoParticipantBar.classList.toggle("hidden", !hasName);
@@ -1584,8 +1575,40 @@
       if (waitingBanner) {
         waitingBanner.classList.toggle("hidden", !hasName || appState.bingoStarted || isFinished || isAdminUnlocked);
       }
+      if (startedBanner) {
+        startedBanner.classList.toggle("hidden", !(appState.bingoStarted && !isFinished));
+      }
       if (finishedBanner) {
         finishedBanner.classList.toggle("hidden", !isFinished);
+      }
+
+      // 게임이 시작되면 참여자의 빙고판 자동 생성 및 직접 수정 잠금
+      if (isBoardLockedByGame && bingoState.customMode) {
+        bingoState.customMode = false;
+        if (confirmCustomWrap) confirmCustomWrap.classList.add("hidden");
+        renderBingo();
+      }
+      if (btnShuffle) {
+        btnShuffle.disabled = isBoardLockedByGame;
+        if (isBoardLockedByGame) {
+          btnShuffle.className = "flex-1 bg-gray-200 text-gray-400 cursor-not-allowed text-xs font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5";
+          btnShuffle.innerHTML = `<span>🔒 자동 생성 잠금</span>`;
+        } else {
+          btnShuffle.className = "flex-1 bg-[#1E5F74] hover:bg-[#164A5B] active:scale-95 transition text-white text-xs font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-xs";
+          btnShuffle.innerHTML = `<span>🎲 자동 생성 (새 빙고판)</span>`;
+        }
+      }
+      if (btnCustom) {
+        btnCustom.disabled = isBoardLockedByGame;
+        if (isBoardLockedByGame) {
+          btnCustom.className = "flex-1 bg-gray-100 text-gray-400 cursor-not-allowed text-xs font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5";
+          if (customModeLabelEl) customModeLabelEl.textContent = "🔒 직접 입력 잠금";
+        } else {
+          btnCustom.className = "flex-1 bg-amber-100 hover:bg-amber-200 active:scale-95 transition text-amber-900 text-xs font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5";
+          if (customModeLabelEl) {
+            customModeLabelEl.textContent = bingoState.customMode ? "✏️ 입력 모드 진행중" : "✏️ 직접 입력 모드";
+          }
+        }
       }
       if (attendeeCalledBanner) {
         attendeeCalledBanner.classList.toggle("hidden", !hasName || !appState.bingoStarted || isFinished);
@@ -1989,6 +2012,11 @@
         window.focusGlobalUserInput();
         return;
       }
+      const sortedWinners = [...appState.bingoWinners].sort((a, b) => (a.achievedAt || 0) - (b.achievedAt || 0));
+      if (appState.bingoStarted || appState.bingoFinished || sortedWinners.length >= MAX_BINGO_WINNERS) {
+        showToast("🔒 빙고게임이 시작되어 빙고판을 새로 생성할 수 없습니다.");
+        return;
+      }
       bingoState.customMode = false;
       document.getElementById("customModeLabel").textContent = "✏️ 직접 입력 모드";
       document.getElementById("confirmCustomBingoWrap").classList.add("hidden");
@@ -2000,6 +2028,11 @@
       if (!getRegisteredUserName()) {
         showToast("먼저 상단에 당신의 이름이나 아이디를 적어주세요!");
         window.focusGlobalUserInput();
+        return;
+      }
+      const sortedWinners = [...appState.bingoWinners].sort((a, b) => (a.achievedAt || 0) - (b.achievedAt || 0));
+      if (appState.bingoStarted || appState.bingoFinished || sortedWinners.length >= MAX_BINGO_WINNERS) {
+        showToast("🔒 빙고게임이 시작되어 빙고판을 수정할 수 없습니다.");
         return;
       }
       bingoState.customMode = !bingoState.customMode;
@@ -2742,7 +2775,7 @@
       renderAdminPanel();
       syncBingoCalloutModalUI(false);
       await persistBingoMcState();
-      showToast("🚀 여행 빙고게임이 시작되었습니다! 모든 참석자가 빙고를 선택할 수 있습니다.");
+      showToast("🚀 빙고게임이 시작되었습니다! 참여자의 빙고판 자동생성이 잠금 처리됩니다.");
     };
 
     window.pauseBingoGameByAdmin = async function() {
@@ -2775,9 +2808,6 @@
         appState.calledCities = [...appState.calledCities, cleanCity];
       }
 
-      const searchInput = document.getElementById("adminNextCityInput");
-      if (searchInput) searchInput.value = "";
-
       renderAdminBingoController();
       updateUserCheckinUI();
       renderAdminPanel();
@@ -2786,22 +2816,15 @@
       showToast(`📣 다음 빙고 여행지 확정: [${cleanCity}]`);
     };
 
-    window.confirmTypedNextCity = function() {
-      const inputEl = document.getElementById("adminNextCityInput");
-      if (!inputEl) return;
-      const val = inputEl.value.trim();
-      if (!val) {
-        showToast("다음 빙고 여행지를 입력하거나 아래 도시를 터치해 주세요.");
-        inputEl.focus();
+    window.undoLastCalledCity = async function() {
+      if (!isAdminUnlocked) return;
+      if (appState.calledCities.length === 0) {
+        showToast("취소할 호명 여행지가 없습니다.");
         return;
       }
-      window.selectAdminBingoCity(val);
-    };
-
-    window.undoLastCalledCity = async function() {
-      if (!isAdminUnlocked || appState.calledCities.length === 0) return;
       const removed = appState.calledCities[appState.calledCities.length - 1];
       appState.calledCities = appState.calledCities.slice(0, -1);
+
       renderAdminBingoController();
       updateUserCheckinUI();
       renderAdminPanel();
@@ -2813,7 +2836,7 @@
     window.drawRandomBingoCity = async function() {
       if (!isAdminUnlocked) return;
       if (appState.bingoFinished || appState.bingoWinners.length >= MAX_BINGO_WINNERS) {
-        showToast("🏁 선착순 5명 당첨 완료로 빙고 게임이 종료되었습니다!");
+        showToast("🏁 이미 선착순 5명 당첨이 완료되어 빙고 게임이 종료되었습니다!");
         return;
       }
       const remaining = WORLD_CITIES.filter((c) => !appState.calledCities.includes(c));
@@ -2821,35 +2844,49 @@
         showToast("50개 도시가 모두 호명되었습니다!");
         return;
       }
-      const nextCity = remaining[Math.floor(Math.random() * remaining.length)];
-      await window.selectAdminBingoCity(nextCity);
+      const picked = remaining[Math.floor(Math.random() * remaining.length)];
+      await window.selectAdminBingoCity(picked);
     };
 
     window.resetBingoGameByAdmin = async function() {
       if (!isAdminUnlocked) return;
-      const prevWinners = [...appState.bingoWinners];
       appState.bingoStarted = false;
       appState.bingoFinished = false;
       appState.calledCities = [];
       appState.bingoWinners = [];
       lastKnownWinnerCount = 0;
+
+      // 로컬 빙고판 스탬프(무료 칸 제외) 초기화
+      bingoState.cells = bingoState.cells.map((cell) => ({
+        ...cell,
+        stamped: Boolean(cell.isFree)
+      }));
+      bingoState.lastCelebratedLines = 0;
+      saveBingoLocal();
+
+      renderBingo();
+      renderBingoWinners();
       renderAdminBingoController();
       updateUserCheckinUI();
       renderAdminPanel();
-      renderBingoWinners();
       syncBingoCalloutModalUI(false);
       await persistBingoMcState();
 
       if (currentUser && db) {
         try {
-          for (const w of prevWinners) {
-            await deleteDoc(doc(db, "artifacts", appId, "public", "data", "party_bingo_winners", w.id));
-          }
+          const winnersCol = collection(db, "artifacts", appId, "public", "data", "party_bingo_winners");
+          // 기존에 동기화된 당첨자 문서 삭제
+          const existingIds = Object.keys(knownWinnerDocIds);
+          await Promise.all(
+            existingIds.map((docId) =>
+              deleteDoc(doc(db, "artifacts", appId, "public", "data", "party_bingo_winners", docId)).catch(() => {})
+            )
+          );
         } catch (err) {
           console.error("빙고 달성자 초기화 오류:", err);
         }
       }
-      showToast("🔄 빙고 게임 상태와 달성자 명단이 초기화되었습니다.");
+      showToast("🔄 빙고 게임 호명 내역과 달성자 순위가 모두 초기화되었습니다.");
     };
 
     function renderAdminBingoController() {
@@ -2862,90 +2899,64 @@
       }
       panel.classList.remove("hidden");
 
+      const sortedWinners = [...appState.bingoWinners].sort((a, b) => (a.achievedAt || 0) - (b.achievedAt || 0));
+      const isFinished = appState.bingoFinished || sortedWinners.length >= MAX_BINGO_WINNERS;
+
       const startBox = document.getElementById("adminBingoStartBox");
       if (startBox) {
-        const isFinished = appState.bingoFinished || appState.bingoWinners.length >= MAX_BINGO_WINNERS;
         if (isFinished) {
           startBox.innerHTML = `
-            <div class="flex items-center justify-between bg-amber-50 border border-amber-300 rounded-xl px-3.5 py-2.5 gap-2">
-              <span class="text-xs sm:text-sm font-extrabold text-amber-900">🏁 선착순 5명 빙고 당첨 완료 · 게임 종료됨</span>
-              <button type="button" onclick="resetBingoGameByAdmin()" class="flex-shrink-0 bg-[#1E5F74] text-white text-[11px] font-extrabold px-2.5 py-1 rounded-lg">
-                🔄 새 게임 초기화
+            <div class="bg-amber-50 border border-amber-300 rounded-xl p-3 flex items-center justify-between gap-2">
+              <div class="text-xs font-extrabold text-amber-900">
+                🏁 선착순 5명 빙고 당첨 완료 (게임 종료)
+              </div>
+              <button type="button" onclick="resetBingoGameByAdmin()" class="flex-shrink-0 bg-[#1E5F74] text-white text-xs font-extrabold px-3 py-1.5 rounded-xl shadow-xs">
+                새 게임 초기화
               </button>
             </div>
           `;
-        } else if (!appState.bingoStarted) {
+        } else if (appState.bingoStarted) {
           startBox.innerHTML = `
-            <button type="button" onclick="startBingoGameByAdmin()" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:opacity-95 active:scale-[0.99] transition text-white text-sm font-extrabold shadow-md flex items-center justify-center gap-2">
-              <span>🚀 빙고 게임 시작하기 (참석자 전체 오픈)</span>
-            </button>
-          `;
-        } else {
-          startBox.innerHTML = `
-            <div class="flex items-center justify-between bg-emerald-50 border border-emerald-300 rounded-xl px-3.5 py-2.5 gap-2">
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
-                <span class="text-xs sm:text-sm font-extrabold text-emerald-900">🟢 빙고 게임 진행 중 (참석자 선택 가능)</span>
+            <div class="bg-emerald-50 border border-emerald-300 rounded-xl p-3 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-emerald-900">🟢 빙고게임 진행 중</div>
+                <div class="text-[11px] text-emerald-700 truncate">참여자 빙고판 자동생성 잠금 상태</div>
               </div>
-              <button type="button" onclick="pauseBingoGameByAdmin()" class="flex-shrink-0 bg-white hover:bg-gray-100 border border-emerald-300 text-emerald-800 text-[11px] font-extrabold px-2.5 py-1 rounded-lg">
+              <button type="button" onclick="pauseBingoGameByAdmin()" class="flex-shrink-0 bg-white border border-emerald-300 text-emerald-800 text-xs font-extrabold px-3 py-1.5 rounded-xl">
                 ⏸ 대기 전환
               </button>
             </div>
           `;
+        } else {
+          startBox.innerHTML = `
+            <button type="button" onclick="startBingoGameByAdmin()" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:opacity-95 active:scale-[0.99] transition text-white text-sm font-extrabold shadow-sm flex items-center justify-center gap-2">
+              <span>🚀 빙고 게임 시작하기 (참여자 자동생성 잠금)</span>
+            </button>
+          `;
         }
       }
 
-      const currentCityEl = document.getElementById("bingoTabCurrentCalledCity");
       const countBadgeEl = document.getElementById("bingoTabCalledCountBadge");
-      const orderBadgeEl = document.getElementById("bingoTabCallOrderBadge");
-      if (currentCityEl) {
-        currentCityEl.textContent =
-          appState.calledCities.length > 0
-            ? appState.calledCities[appState.calledCities.length - 1]
-            : "대기 중";
-      }
       if (countBadgeEl) {
         countBadgeEl.textContent = `${appState.calledCities.length} / 50`;
       }
-      if (orderBadgeEl) {
-        orderBadgeEl.textContent =
-          appState.calledCities.length > 0
-            ? `제 ${appState.calledCities.length}번째 호명`
-            : "호명 대기 중";
+
+      const currentCityEl = document.getElementById("bingoTabCurrentCalledCity");
+      if (currentCityEl) {
+        currentCityEl.textContent = isFinished
+          ? "게임 종료"
+          : appState.calledCities.length > 0
+          ? appState.calledCities[appState.calledCities.length - 1]
+          : "대기 중";
       }
 
-      const pickerGrid = document.getElementById("adminBingoCityPickerGrid");
-      const filterInput = document.getElementById("adminNextCityInput");
-      const filterText = filterInput ? filterInput.value.trim().toLowerCase() : "";
-
-      if (pickerGrid) {
-        const filteredCities = filterText
-          ? WORLD_CITIES.filter((c) => c.toLowerCase().includes(filterText))
-          : WORLD_CITIES;
-
-        pickerGrid.innerHTML = filteredCities
-          .map((city) => {
-            const calledIdx = appState.calledCities.indexOf(city);
-            const isCalled = calledIdx >= 0;
-            const isLatest = isCalled && calledIdx === appState.calledCities.length - 1;
-            const safeCity = city.replace(/'/g, "\\'");
-            return `
-              <button
-                type="button"
-                onclick="selectAdminBingoCity('${safeCity}')"
-                class="text-xs font-extrabold px-2.5 py-1.5 rounded-lg border transition active:scale-95 ${
-                  isLatest
-                    ? "bg-[#D97706] text-white border-[#D97706] shadow-xs"
-                    : isCalled
-                    ? "bg-gray-100 text-gray-400 border-gray-200 line-through"
-                    : "bg-[#FAF8F5] hover:bg-sky-100 text-gray-800 border-[#E8E2D9] hover:border-[#2E86AB]"
-                }"
-              >
-                ${isCalled ? `${calledIdx + 1}. ` : ""}${city}
-              </button>
-            `;
-          })
-          .join("");
+      const orderBadgeEl = document.getElementById("bingoTabCallOrderBadge");
+      if (orderBadgeEl) {
+        orderBadgeEl.textContent = isFinished
+          ? "선착순 5명 당첨 완료"
+          : appState.calledCities.length > 0
+          ? `제 ${appState.calledCities.length}번째 호명`
+          : "호명 대기 중";
       }
 
       const historyEl = document.getElementById("bingoTabCalledHistory");
@@ -2966,14 +2977,134 @@
       }
     }
 
-    const adminNextCityInputEl = document.getElementById("adminNextCityInput");
-    if (adminNextCityInputEl) {
-      adminNextCityInputEl.addEventListener("input", () => renderAdminBingoController());
-      adminNextCityInputEl.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") window.confirmTypedNextCity();
+    function renderAdminPanel() {
+      // 1. 투표 마감 / 진행 상태 버튼
+      const btnClosed = document.getElementById("btnToggleVotingClosed");
+      if (btnClosed) {
+        if (appState.settings.votingClosed) {
+          btnClosed.textContent = "현재: 투표 마감됨";
+          btnClosed.className = "flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold transition bg-red-600 text-white";
+        } else {
+          btnClosed.textContent = "현재: 투표 진행중";
+          btnClosed.className = "flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold transition bg-emerald-600 text-white";
+        }
+      }
+
+      // 2. 결과 공개 / 비공개 버튼
+      const btnReveal = document.getElementById("btnToggleReveal");
+      if (btnReveal) {
+        if (appState.settings.revealResults) {
+          btnReveal.textContent = "현재: 득표수 공개중";
+          btnReveal.className = "flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold transition bg-[#D97706] text-white";
+        } else {
+          btnReveal.textContent = "현재: 집계중(비공개)";
+          btnReveal.className = "flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold transition bg-gray-200 text-gray-700";
+        }
+      }
+
+      // 3. 진행 순서 셀렉트 동기화
+      const stepSelect = document.getElementById("adminActiveStepSelect");
+      if (stepSelect) {
+        stepSelect.value = String(appState.settings.activeStep ?? -1);
+      }
+
+      // 4. 등록된 후보 목록 및 득표수
+      const voteCounts = {};
+      appState.votes.forEach((v) => {
+        voteCounts[v.candidateId] = (voteCounts[v.candidateId] || 0) + 1;
       });
+
+      const candListEl = document.getElementById("adminCandidateList");
+      if (candListEl) {
+        if (appState.candidates.length === 0) {
+          candListEl.innerHTML = `<p class="text-xs text-gray-400 text-center py-3">등록된 베스트드레서 후보가 없습니다.</p>`;
+        } else {
+          candListEl.innerHTML = appState.candidates
+            .map((c) => {
+              const count = voteCounts[c.id] || 0;
+              return `
+                <div class="flex items-center justify-between bg-[#FAF8F5] border border-[#E8E2D9] rounded-xl p-2 gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <img src="${c.photoBase64}" alt="${c.name}" class="w-10 h-12 rounded-lg object-cover flex-shrink-0 border border-gray-200" />
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1">
+                        <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded ${
+                          c.gender === "male" ? "bg-sky-100 text-[#1E5F74]" : "bg-amber-100 text-[#B45309]"
+                        }">${c.gender === "male" ? "남자" : "여자"}</span>
+                        <span class="text-xs font-extrabold text-gray-900 truncate">${c.name}</span>
+                      </div>
+                      <div class="text-[11px] font-bold text-[#1E5F74] mt-0.5">현재 득표: ${count}표</div>
+                    </div>
+                  </div>
+                  <button type="button" onclick="deleteCandidate('${c.id}')" class="flex-shrink-0 bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-extrabold px-2.5 py-1.5 rounded-lg">
+                    삭제
+                  </button>
+                </div>
+              `;
+            })
+            .join("");
+        }
+      }
+
+      // 5. 2027 희망 여행지 보딩패스 목록 (클릭 시 탑승권 모달 오픈)
+      const wishBadge = document.getElementById("adminWishCountBadge");
+      if (wishBadge) {
+        wishBadge.textContent = `총 ${appState.wishes.length}명`;
+      }
+      const wishListEl = document.getElementById("adminWishList");
+      if (wishListEl) {
+        if (appState.wishes.length === 0) {
+          wishListEl.innerHTML = `<p class="text-xs text-gray-400 text-center py-3">아직 발권된 보딩패스가 없습니다.</p>`;
+        } else {
+          const sortedWishes = [...appState.wishes].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+          wishListEl.innerHTML = sortedWishes
+            .map((w, idx) => {
+              const seatInfo = parseWishSeatInfo(w, idx);
+              return `
+                <button
+                  type="button"
+                  onclick="openBoardingPassModal('${w.id}')"
+                  class="w-full flex items-center justify-between bg-[#FAF8F5] hover:bg-sky-50 border border-[#E8E2D9] rounded-xl px-3 py-2 text-left gap-2 transition"
+                >
+                  <div class="min-w-0">
+                    <div class="text-xs font-extrabold text-gray-900 truncate">${idx + 1}. ${w.userIdInput}</div>
+                    <div class="text-[11px] text-gray-500 truncate">서울 ✈ <strong class="text-[#D97706]">${w.destination}</strong> (${seatInfo.rowText} ${seatInfo.seatCode})</div>
+                  </div>
+                  <span class="flex-shrink-0 text-[10px] font-extrabold text-[#1E5F74] bg-white border border-[#2E86AB]/30 px-2 py-1 rounded-lg">탑승권 보기</span>
+                </button>
+              `;
+            })
+            .join("");
+        }
+      }
+
+      // 6. 50개 도시 빙고 사회자 현황
+      const calledBadge = document.getElementById("adminCalledCountBadge");
+      if (calledBadge) {
+        calledBadge.textContent = `${appState.calledCities.length} / 50`;
+      }
+      const adminCurCity = document.getElementById("adminCurrentCalledCity");
+      if (adminCurCity) {
+        adminCurCity.textContent =
+          appState.calledCities.length > 0
+            ? appState.calledCities[appState.calledCities.length - 1]
+            : "대기 중";
+      }
+      const historyListEl = document.getElementById("adminCalledHistoryList");
+      if (historyListEl) {
+        historyListEl.innerHTML = [...appState.calledCities]
+          .reverse()
+          .map(
+            (c, i) =>
+              `<span class="text-[11px] font-bold px-2 py-0.5 rounded ${
+                i === 0 ? "bg-[#D97706] text-white" : "bg-gray-100 text-gray-700"
+              }">${c}</span>`
+          )
+          .join("");
+      }
     }
 
+    // 후보 사진 선택 및 자동 압축
     document.getElementById("candPhotoInput").addEventListener("change", async (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
@@ -2989,7 +3120,9 @@
       }
     });
 
+    // 베스트드레서 후보 등록
     document.getElementById("btnRegisterCandidate").addEventListener("click", async () => {
+      if (!isAdminUnlocked) return;
       const genderEl = document.querySelector('input[name="candGender"]:checked');
       const gender = genderEl ? genderEl.value : "male";
       const name = document.getElementById("candNameInput").value.trim();
@@ -3007,7 +3140,7 @@
 
       const btn = document.getElementById("btnRegisterCandidate");
       btn.disabled = true;
-      btn.textContent = "후보 등록 중...";
+      btn.textContent = "등록 중...";
 
       const candPayload = {
         gender,
@@ -3034,8 +3167,7 @@
         preview.src = "";
         preview.classList.add("hidden");
         compressedPhotoBase64 = "";
-
-        showToast(`📸 [${name}] 후보가 등록되었습니다!`);
+        showToast(`✔ [${name}] 후보가 등록되었습니다!`);
       } catch (err) {
         console.error("후보 등록 오류:", err);
         showToast("후보 등록 중 오류가 발생했습니다.");
@@ -3045,272 +3177,111 @@
       }
     });
 
-    window.deleteCandidate = async function(candId, candName) {
+    window.deleteCandidate = async function(candId) {
       if (!isAdminUnlocked) return;
+      if (!currentUser || !db) {
+        appState.candidates = appState.candidates.filter((c) => c.id !== candId);
+        renderCandidates();
+        renderAdminPanel();
+        showToast("후보가 삭제되었습니다.");
+        return;
+      }
       try {
-        if (!currentUser || !db) {
-          appState.candidates = appState.candidates.filter((c) => c.id !== candId);
-          renderCandidates();
-          renderAdminPanel();
-        } else {
-          await deleteDoc(doc(db, "artifacts", appId, "public", "data", "party_candidates", candId));
-        }
-        showToast(`🗑 [${candName}] 후보가 삭제되었습니다.`);
+        await deleteDoc(doc(db, "artifacts", appId, "public", "data", "party_candidates", candId));
+        showToast("후보가 삭제되었습니다.");
       } catch (err) {
         console.error("후보 삭제 오류:", err);
         showToast("후보 삭제 중 오류가 발생했습니다.");
       }
     };
 
+    // 투표 마감 토글
     document.getElementById("btnToggleVotingClosed").addEventListener("click", async () => {
-      const nextClosed = !appState.settings.votingClosed;
-      appState.settings.votingClosed = nextClosed;
+      if (!isAdminUnlocked) return;
+      appState.settings.votingClosed = !appState.settings.votingClosed;
       renderCandidates();
       renderAdminPanel();
-
       if (currentUser && db) {
         try {
-          await setDoc(doc(db, "artifacts", appId, "public", "data", "party_settings", "config"), {
-            revealResults: appState.settings.revealResults,
-            votingClosed: nextClosed,
-            activeStep: appState.settings.activeStep
-          });
+          await setDoc(doc(db, "artifacts", appId, "public", "data", "party_settings", "config"), appState.settings);
         } catch (err) {
-          console.error("투표 마감 전환 오류:", err);
+          console.error("설정 저장 오류:", err);
         }
       }
-      showToast(nextClosed ? "🔒 베스트드레서 투표가 마감되었습니다." : "🗳️ 베스트드레서 투표가 재개되었습니다.");
+      showToast(appState.settings.votingClosed ? "🔒 베스트드레서 투표가 마감되었습니다." : "🔓 베스트드레서 투표가 재개되었습니다.");
     });
 
+    // 결과 공개 토글
     document.getElementById("btnToggleReveal").addEventListener("click", async () => {
-      const nextReveal = !appState.settings.revealResults;
-      appState.settings.revealResults = nextReveal;
+      if (!isAdminUnlocked) return;
+      appState.settings.revealResults = !appState.settings.revealResults;
       renderCandidates();
       renderAdminPanel();
-
       if (currentUser && db) {
         try {
-          await setDoc(doc(db, "artifacts", appId, "public", "data", "party_settings", "config"), {
-            revealResults: nextReveal,
-            votingClosed: appState.settings.votingClosed,
-            activeStep: appState.settings.activeStep
-          });
+          await setDoc(doc(db, "artifacts", appId, "public", "data", "party_settings", "config"), appState.settings);
         } catch (err) {
-          console.error("결과 공개 전환 오류:", err);
+          console.error("설정 저장 오류:", err);
         }
       }
-      showToast(nextReveal ? "🏆 실시간 득표수와 1위 왕관이 공개되었습니다!" : "🙈 득표수가 비공개(집계중)로 전환되었습니다.");
+      showToast(appState.settings.revealResults ? "🏆 실시간 득표수와 1위가 공개되었습니다!" : "🙈 득표수가 비공개로 전환되었습니다.");
     });
 
+    // 행사 진행 순서 셀렉트 변경
     document.getElementById("adminActiveStepSelect").addEventListener("change", async (e) => {
+      if (!isAdminUnlocked) return;
       const stepVal = Number(e.target.value);
       appState.settings.activeStep = stepVal;
       renderSchedule();
-
       if (currentUser && db) {
         try {
-          await setDoc(doc(db, "artifacts", appId, "public", "data", "party_settings", "config"), {
-            revealResults: appState.settings.revealResults,
-            votingClosed: appState.settings.votingClosed,
-            activeStep: stepVal
-          });
+          await setDoc(doc(db, "artifacts", appId, "public", "data", "party_settings", "config"), appState.settings);
         } catch (err) {
-          console.error("진행 순서 변경 오류:", err);
+          console.error("순서 설정 저장 오류:", err);
         }
       }
-      showToast("현재 진행 순서 표시가 업데이트되었습니다.");
+      showToast("현재 진행 중인 행사 순서가 업데이트되었습니다.");
     });
 
-    document.getElementById("btnDrawNextCity").addEventListener("click", async () => {
-      await window.drawRandomBingoCity();
+    // 운영자 모달 내 빙고 다음 도시 뽑기 / 초기화 버튼
+    document.getElementById("btnDrawNextCity").addEventListener("click", () => {
+      window.drawRandomBingoCity();
+    });
+    document.getElementById("btnResetBingoGame").addEventListener("click", () => {
+      window.resetBingoGameByAdmin();
     });
 
-    document.getElementById("btnResetBingoGame").addEventListener("click", async () => {
-      await window.resetBingoGameByAdmin();
-    });
+    // ------------------------------------------------------------
+    // 8. Firebase 실시간 동기화 및 초기 부팅
+    // ------------------------------------------------------------
+    let knownWinnerDocIds = {};
 
-    function renderAdminPanel() {
-      const btnClosed = document.getElementById("btnToggleVotingClosed");
-      if (btnClosed) {
-        if (appState.settings.votingClosed) {
-          btnClosed.textContent = "현재: 투표 마감됨";
-          btnClosed.className = "flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold transition bg-red-600 text-white";
-        } else {
-          btnClosed.textContent = "현재: 투표 진행중";
-          btnClosed.className = "flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold transition bg-emerald-600 text-white";
-        }
-      }
-
-      const btnReveal = document.getElementById("btnToggleReveal");
-      if (btnReveal) {
-        if (appState.settings.revealResults) {
-          btnReveal.textContent = "현재: 결과 공개중";
-          btnReveal.className = "flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold transition bg-[#D97706] text-white";
-        } else {
-          btnReveal.textContent = "현재: 집계중(비공개)";
-          btnReveal.className = "flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold transition bg-gray-200 text-gray-700";
-        }
-      }
-
-      const stepSelect = document.getElementById("adminActiveStepSelect");
-      if (stepSelect) {
-        stepSelect.value = String(appState.settings.activeStep);
-      }
-
-      const voteCounts = {};
-      appState.votes.forEach((v) => {
-        voteCounts[v.candidateId] = (voteCounts[v.candidateId] || 0) + 1;
-      });
-
-      const listEl = document.getElementById("adminCandidateList");
-      if (listEl) {
-        if (appState.candidates.length === 0) {
-          listEl.innerHTML = `<p class="text-xs text-gray-400 text-center py-4">등록된 후보가 없습니다.</p>`;
-        } else {
-          listEl.innerHTML = appState.candidates
-            .map((c) => {
-              const cnt = voteCounts[c.id] || 0;
-              const badge =
-                c.gender === "male"
-                  ? `<span class="text-[10px] font-bold bg-sky-100 text-[#1E5F74] px-2 py-0.5 rounded-full">남자</span>`
-                  : `<span class="text-[10px] font-bold bg-amber-100 text-[#B45309] px-2 py-0.5 rounded-full">여자</span>`;
-              const safeName = (c.name || "").replace(/'/g, "\\'");
-              return `
-                <div class="flex items-center justify-between bg-[#FAF8F5] border border-[#E8E2D9] rounded-xl p-2.5 gap-2">
-                  <div class="flex items-center gap-2.5 min-w-0">
-                    <img src="${c.photoBase64}" alt="${c.name}" class="w-10 h-12 object-cover rounded-lg flex-shrink-0 border border-gray-200" />
-                    <div class="min-w-0">
-                      <div class="flex items-center gap-1.5">
-                        ${badge}
-                        <span class="text-xs font-extrabold text-gray-900 truncate">${c.name}</span>
-                      </div>
-                      <div class="text-[11px] font-bold text-[#1E5F74] mt-0.5">현재 득표: ${cnt}표</div>
-                    </div>
-                  </div>
-                  <button type="button" onclick="deleteCandidate('${c.id}', '${safeName}')" class="flex-shrink-0 bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-bold px-2.5 py-1.5 rounded-lg">
-                    삭제
-                  </button>
-                </div>
-              `;
-            })
-            .join("");
-        }
-      }
-
-      // 2027 희망 여행지 보딩패스 리스트 렌더링 (운영자 전용: 아이디/이름 클릭 시 팝업)
-      renderAdminMainBoard();
-      const wishBadge = document.getElementById("adminWishCountBadge");
-      const wishListEl = document.getElementById("adminWishList");
-      if (wishBadge) {
-        wishBadge.textContent = `총 ${appState.wishes.length}명`;
-      }
-      if (wishListEl) {
-        if (appState.wishes.length === 0) {
-          wishListEl.innerHTML = `<p class="text-xs text-gray-400 text-center py-4">아직 발권된 2027 희망 여행지 보딩패스가 없습니다.</p>`;
-        } else {
-          const sortedWishes = [...appState.wishes].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-          wishListEl.innerHTML = sortedWishes
-            .map((w, idx) => {
-              const seatInfo = parseWishSeatInfo(w, idx);
-              return `
-                <button
-                  type="button"
-                  onclick="openBoardingPassModal('${w.id}')"
-                  class="w-full flex items-center justify-between bg-[#FAF8F5] hover:bg-sky-50 active:scale-[0.99] transition border border-[#E8E2D9] hover:border-[#2E86AB] rounded-xl px-3.5 py-3 text-left gap-2"
-                >
-                  <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="w-7 h-7 rounded-lg bg-[#1E5F74] text-white text-xs font-black flex items-center justify-center flex-shrink-0">
-                      ${idx + 1}
-                    </span>
-                    <div class="min-w-0">
-                      <div class="text-sm font-extrabold text-gray-900 truncate">${w.userIdInput}</div>
-                      <div class="text-[11px] font-semibold text-gray-500 truncate">
-                        서울 ✈ <span class="text-[#D97706] font-bold">${w.destination}</span> · ${seatInfo.rowText} ${seatInfo.seatCode}
-                      </div>
-                    </div>
-                  </div>
-                  <span class="flex-shrink-0 bg-white border border-[#2E86AB]/40 text-[#1E5F74] text-[11px] font-extrabold px-2.5 py-1.5 rounded-lg shadow-2xs">
-                    보딩패스 열기 🎫
-                  </span>
-                </button>
-              `;
-            })
-            .join("");
-        }
-      }
-
-      // 50개 도시 빙고 사회자 진행 상태 렌더링
-      const calledBadge = document.getElementById("adminCalledCountBadge");
-      const currentCityEl = document.getElementById("adminCurrentCalledCity");
-      const calledHistoryEl = document.getElementById("adminCalledHistoryList");
-      if (calledBadge) {
-        calledBadge.textContent = `${appState.calledCities.length} / 50`;
-      }
-      if (currentCityEl) {
-        currentCityEl.textContent =
-          appState.calledCities.length > 0
-            ? appState.calledCities[appState.calledCities.length - 1]
-            : "대기 중";
-      }
-      if (calledHistoryEl) {
-        calledHistoryEl.innerHTML = [...appState.calledCities]
-          .reverse()
-          .map(
-            (city, idx) =>
-              `<span class="text-[11px] font-bold px-2 py-0.5 rounded-lg ${
-                idx === 0 ? "bg-[#D97706] text-white" : "bg-gray-100 text-gray-700"
-              }">${city}</span>`
-          )
-          .join("");
+    function updateSyncBanner(isLive, labelText) {
+      const dot = document.getElementById("syncDot");
+      const text = document.getElementById("syncText");
+      if (!dot || !text) return;
+      if (isLive) {
+        dot.className = "w-2 h-2 rounded-full bg-emerald-400";
+        text.textContent = labelText || "실시간 송년회 서버 연결됨 (LIVE)";
+      } else {
+        dot.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse";
+        text.textContent = labelText || "로컬 모드로 실행 중 (오프라인)";
       }
     }
 
-    // ------------------------------------------------------------
-    // 8. Firebase 초기화 및 실시간 컬렉션 동기화
-    // ------------------------------------------------------------
-    async function initFirebase() {
+    async function initRealtimeSync() {
       try {
-        const localWishes = JSON.parse(localStorage.getItem("jigubyeol_local_wishes_2027") || "[]");
-        if (Array.isArray(localWishes) && localWishes.length > 0) {
-          appState.wishes = localWishes;
-        }
-      } catch (e) {}
+        const rawConfig =
+          typeof __firebase_config !== "undefined" && __firebase_config
+            ? JSON.parse(__firebase_config)
+            : CUSTOM_FIREBASE_CONFIG;
 
-      try {
-        const localBingoMc = JSON.parse(localStorage.getItem("jigubyeol_local_bingo_mc") || "null");
-        if (localBingoMc) {
-          appState.bingoStarted = Boolean(localBingoMc.bingoStarted);
-          appState.bingoFinished = Boolean(localBingoMc.bingoFinished);
-          appState.calledCities = Array.isArray(localBingoMc.calledCities) ? localBingoMc.calledCities : [];
-        }
-      } catch (e) {}
-
-      updateAdminBadgeUI();
-      updateUserCheckinUI();
-      renderSchedule();
-      renderCandidates();
-      initBingoBoard(false);
-      renderBingoWinners();
-      renderWorldCityLists();
-      renderMyLocalWishCard();
-      renderAdminPanel();
-
-      const syncDot = document.getElementById("syncDot");
-      const syncText = document.getElementById("syncText");
-
-      try {
-        let firebaseConfig = null;
-        if (CUSTOM_FIREBASE_CONFIG && CUSTOM_FIREBASE_CONFIG.apiKey && CUSTOM_FIREBASE_CONFIG.projectId) {
-          firebaseConfig = CUSTOM_FIREBASE_CONFIG;
-        } else if (typeof __firebase_config !== "undefined" && __firebase_config) {
-          firebaseConfig = JSON.parse(__firebase_config);
+        if (!rawConfig || !rawConfig.apiKey) {
+          updateSyncBanner(false, "Firebase 설정 대기 중 (로컬 모드)");
+          return;
         }
 
-        if (!firebaseConfig) {
-          throw new Error("Firebase config not found");
-        }
-
-        const app = initializeApp(firebaseConfig);
+        const app = initializeApp(rawConfig);
         const auth = getAuth(app);
         db = getFirestore(app);
 
@@ -3323,15 +3294,9 @@
         onAuthStateChanged(auth, (user) => {
           if (!user) return;
           currentUser = user;
+          updateSyncBanner(true, "실시간 송년회 서버 연결됨 (LIVE)");
 
-          if (syncDot) {
-            syncDot.classList.remove("bg-amber-400", "animate-pulse");
-            syncDot.classList.add("bg-emerald-400");
-          }
-          if (syncText) {
-            syncText.textContent = "실시간 송년회 서버 연결됨 (LIVE)";
-          }
-
+          // 1) 후보 목록 구독
           onSnapshot(
             collection(db, "artifacts", appId, "public", "data", "party_candidates"),
             (snap) => {
@@ -3339,42 +3304,46 @@
                 .map((d) => ({ id: d.id, ...d.data() }))
                 .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
               renderCandidates();
-              renderAdminPanel();
+              if (isAdminUnlocked) renderAdminPanel();
             },
             (err) => console.error("후보 구독 오류:", err)
           );
 
+          // 2) 투표 내역 구독
           onSnapshot(
             collection(db, "artifacts", appId, "public", "data", "party_votes"),
             (snap) => {
               appState.votes = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
               renderCandidates();
-              renderAdminPanel();
+              if (isAdminUnlocked) renderAdminPanel();
             },
             (err) => console.error("투표 구독 오류:", err)
           );
 
+          // 3) 2027 희망 여행지 보딩패스 구독
           onSnapshot(
             collection(db, "artifacts", appId, "public", "data", "party_wishes"),
             (snap) => {
-              appState.wishes = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-              localStorage.setItem("jigubyeol_local_wishes_2027", JSON.stringify(appState.wishes));
-              renderAdminPanel();
+              appState.wishes = snap.docs
+                .map((d) => ({ id: d.id, ...d.data() }))
+                .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+              renderAdminMainBoard();
+              if (isAdminUnlocked) renderAdminPanel();
             },
             (err) => console.error("보딩패스 구독 오류:", err)
           );
 
+          // 4) 실시간 빙고 달성자 구독
           onSnapshot(
             collection(db, "artifacts", appId, "public", "data", "party_bingo_winners"),
             (snap) => {
-              appState.bingoWinners = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-              if (appState.bingoWinners.length >= MAX_BINGO_WINNERS && !appState.bingoFinished) {
-                appState.bingoStarted = false;
-                appState.bingoFinished = true;
-                if (isAdminUnlocked) {
-                  persistBingoMcState();
-                }
-              }
+              knownWinnerDocIds = {};
+              snap.docs.forEach((d) => {
+                knownWinnerDocIds[d.id] = true;
+              });
+              appState.bingoWinners = snap.docs
+                .map((d) => ({ id: d.id, ...d.data() }))
+                .sort((a, b) => (a.achievedAt || 0) - (b.achievedAt || 0));
               renderBingoWinners();
               renderAdminBingoController();
               updateUserCheckinUI();
@@ -3382,23 +3351,26 @@
             (err) => console.error("빙고 달성자 구독 오류:", err)
           );
 
+          // 5) 행사 설정 구독
           onSnapshot(
             doc(db, "artifacts", appId, "public", "data", "party_settings", "config"),
             (docSnap) => {
               if (docSnap.exists()) {
                 const data = docSnap.data();
-                appState.settings.revealResults = Boolean(data.revealResults);
-                appState.settings.votingClosed = Boolean(data.votingClosed);
-                appState.settings.activeStep =
-                  typeof data.activeStep === "number" ? data.activeStep : 1;
+                appState.settings = {
+                  revealResults: Boolean(data.revealResults),
+                  votingClosed: Boolean(data.votingClosed),
+                  activeStep: typeof data.activeStep === "number" ? data.activeStep : 1
+                };
                 renderSchedule();
                 renderCandidates();
-                renderAdminPanel();
+                if (isAdminUnlocked) renderAdminPanel();
               }
             },
             (err) => console.error("설정 구독 오류:", err)
           );
 
+          // 6) 빙고 진행 상태(시작 여부·호명 도시) 구독
           onSnapshot(
             doc(db, "artifacts", appId, "public", "data", "party_settings", "bingo_mc"),
             (docSnap) => {
@@ -3407,28 +3379,46 @@
                 appState.bingoStarted = Boolean(data.bingoStarted);
                 appState.bingoFinished = Boolean(data.bingoFinished);
                 appState.calledCities = Array.isArray(data.calledCities) ? data.calledCities : [];
+                renderBingoWinners();
                 renderAdminBingoController();
                 updateUserCheckinUI();
-                renderAdminPanel();
                 syncBingoCalloutModalUI(false);
+                if (isAdminUnlocked) renderAdminPanel();
               }
             },
-            (err) => console.error("빙고 MC 구독 오류:", err)
+            (err) => console.error("빙고 진행 구독 오류:", err)
           );
         });
       } catch (err) {
-        console.warn("로컬 모드로 동작합니다:", err.message);
-        if (syncDot) {
-          syncDot.classList.remove("animate-pulse", "bg-emerald-400");
-          syncDot.classList.add("bg-amber-400");
-        }
-        if (syncText) {
-          syncText.textContent = "단독 기기 모드 (실시간 공유를 위해 DB 설정 필요)";
-        }
+        console.error("Firebase 초기화 오류:", err);
+        updateSyncBanner(false, "로컬 모드로 실행 중");
       }
     }
 
-    initFirebase();
+    // 로컬 백업 데이터 복원 (오프라인 대비)
+    try {
+      const localWishes = JSON.parse(localStorage.getItem("jigubyeol_local_wishes_2027") || "[]");
+      if (Array.isArray(localWishes) && localWishes.length > 0) {
+        appState.wishes = localWishes;
+      }
+      const localBingoMc = JSON.parse(localStorage.getItem("jigubyeol_local_bingo_mc") || "null");
+      if (localBingoMc) {
+        appState.bingoStarted = Boolean(localBingoMc.bingoStarted);
+        appState.bingoFinished = Boolean(localBingoMc.bingoFinished);
+        appState.calledCities = Array.isArray(localBingoMc.calledCities) ? localBingoMc.calledCities : [];
+      }
+    } catch (e) {}
+
+    // 초기 화면 렌더링 실행
+    updateUserCheckinUI();
+    renderSchedule();
+    renderCandidates();
+    initBingoBoard(false);
+    renderBingoWinners();
+    renderWorldCityLists();
+    renderMyLocalWishCard();
+    updateAdminBadgeUI();
+    initRealtimeSync();
   </script>
 </body>
 </html>
