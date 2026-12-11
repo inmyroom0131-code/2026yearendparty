@@ -15,20 +15,12 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    @keyframes festiveFloat {
-      0%, 100% { transform: translateY(0px) scale(1); opacity: 0.75; }
-      50% { transform: translateY(-4px) scale(1.12); opacity: 1; }
-    }
-    .festive-sparkle {
-      animation: festiveFloat 3.2s ease-in-out infinite;
-    }
-
     @keyframes popIn {
-      0% { transform: scale(0.85); opacity: 0; }
+      0% { transform: scale(0.88); opacity: 0; }
       100% { transform: scale(1); opacity: 1; }
     }
     .animate-pop {
-      animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: popIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     @keyframes pulseBorder {
@@ -39,13 +31,72 @@
       animation: pulseBorder 2s infinite;
     }
 
-    /* 보딩패스 절취선 스타일 */
-    .ticket-perforation {
+    /* 상단 골드 입체 타이틀 */
+    .gold-title-text {
+      background: linear-gradient(180deg, #fffbeb 0%, #fde68a 45%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.65));
+    }
+
+    /* 화이트·골드 리본 날짜 배지 */
+    .ribbon-badge {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #ffffff 0%, #fef3c7 100%);
+      border-top: 2px solid #d97706;
+      border-bottom: 2px solid #d97706;
+      color: #78350f;
+      padding: 2px 14px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+    }
+    .ribbon-badge::before,
+    .ribbon-badge::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      width: 10px;
+      height: calc(100% - 4px);
+      background: linear-gradient(180deg, #fbbf24 0%, #b45309 100%);
+      z-index: -1;
+    }
+    .ribbon-badge::before {
+      left: -8px;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 35% 50%);
+    }
+    .ribbon-badge::after {
+      right: -8px;
+      clip-path: polygon(0 0, 100% 0, 65% 50%, 100% 100%, 0 100%);
+    }
+
+    /* 보딩패스 절취선 스타일 (일반 카드용) */
+    .ticket-perforation-light {
       position: relative;
       border-top: 2px dashed #cbd5e1;
     }
-    .ticket-perforation::before,
-    .ticket-perforation::after {
+    .ticket-perforation-light::before,
+    .ticket-perforation-light::after {
+      content: '';
+      position: absolute;
+      top: -11px;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+    }
+    .ticket-perforation-light::before { left: -26px; }
+    .ticket-perforation-light::after { right: -26px; }
+
+    /* 보딩패스 절취선 스타일 (다크 모달용) */
+    .ticket-perforation-dark {
+      position: relative;
+      border-top: 2px dashed #cbd5e1;
+    }
+    .ticket-perforation-dark::before,
+    .ticket-perforation-dark::after {
       content: '';
       position: absolute;
       top: -12px;
@@ -54,8 +105,8 @@
       border-radius: 9999px;
       background-color: #0f172a;
     }
-    .ticket-perforation::before { left: -24px; }
-    .ticket-perforation::after { right: -24px; }
+    .ticket-perforation-dark::before { left: -24px; }
+    .ticket-perforation-dark::after { right: -24px; }
 
     /* 가로 스크롤 숨김 */
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -64,60 +115,88 @@
 </head>
 <body class="min-h-screen flex flex-col text-slate-800 pb-24">
 
-  <!-- 상단 고정 헤더 (크리스마스 붉은 배경 & 전면 지구별여행자 로고 + 후면 원형 TCAT 배치) -->
-  <header
-    class="sticky top-0 z-40 text-white shadow-xl relative overflow-hidden border-b-2 border-amber-300/80"
-    style="background: radial-gradient(circle at 82% 30%, rgba(251, 191, 36, 0.26) 0%, transparent 48%), linear-gradient(135deg, #7F1D1D 0%, #B91C1C 48%, #991B1B 78%, #581111 100%);"
-  >
-    <!-- 뒤쪽에 은은하게 배치된 동그란 TCAT 캐릭터 배경 & 크리스마스 눈꽃 장식 -->
-    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-      <div class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-amber-300/40 shadow-inner opacity-35">
-        <img
-          src="https://lh3.googleusercontent.com/gg-dl/AHiVA1k2y8x-P73-qW7R2T_9z3S1J9sP-F0iN2cE0fR6eX2zO1tC8dQ-895_4rL-82vG7cK-7288=s0"
-          alt=""
-          class="w-full h-full object-cover scale-105"
-          onerror="this.parentElement.style.display='none';"
-        />
-      </div>
-      <span class="festive-sparkle absolute top-2 left-[44%] text-amber-200/85 text-xs">❄</span>
-      <span class="festive-sparkle absolute top-3.5 right-[34%] text-amber-300 text-sm" style="animation-delay: 0.7s;">✦</span>
-      <span class="festive-sparkle absolute bottom-7 left-[56%] text-white/75 text-[11px]" style="animation-delay: 1.4s;">❄</span>
-    </div>
+  <!-- ==================== 상단 고정 헤더 (크리스마스 보케 캔버스 + 좌우 원형 로고) ==================== -->
+  <header id="partyHeader" class="sticky top-0 z-40 text-white shadow-xl relative overflow-hidden border-b-2 border-amber-300/80 bg-[#5b0d14]">
+    <!-- 크리스마스 보케 & 솔잎·골드 별 배경 캔버스 -->
+    <canvas id="christmasHeaderCanvas" class="pointer-events-none absolute inset-0 w-full h-full block" aria-hidden="true"></canvas>
 
-    <div class="max-w-lg mx-auto px-4 py-3.5 flex items-center justify-between gap-2.5 relative z-10">
-      <!-- 좌측: 앞쪽에 크게 배치된 지구별여행자 공식 로고 + 한 줄 타이틀 & 날짜 -->
-      <div class="flex items-center gap-3 min-w-0 flex-1">
-        <div class="w-14 h-14 sm:w-[72px] sm:h-[72px] rounded-2xl bg-white p-1.5 shadow-lg border-2 border-amber-300 flex-shrink-0 flex items-center justify-center">
-          <img
-            src="https://lh3.googleusercontent.com/gg-dl/AHiVA1lvWs7QZLGzli5RGWrBObdlxab5gGjfbi_I2sGHrclAUmIx2hTtPGFpOzmZufEoxw3HgnYWhiO6gGATGMgsV3NtYE2V-DkN7djvCUqodUXcucqm_lhJsvSOEhX-C6S7UVPK094E3LT-vsdsAN1CXRlpjxOe8063xa7YIvpU5XLSbeuiaA=s0"
-            alt="지구별여행자 로고"
-            class="w-full h-full object-contain"
-          />
+    <!-- 3단 헤더 콘텐츠 (좌: 지구별 로고 / 중: 골드 타이틀 & 리본 날짜 / 우: TCAT 로고) -->
+    <div class="max-w-lg mx-auto px-3 sm:px-4 py-3 sm:py-3.5 flex items-center justify-between gap-2 relative z-10">
+      <!-- 좌측: 지구별여행자 원형 공식 로고 (./logo.png) -->
+      <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full border-2 border-amber-300 shadow-lg bg-white overflow-hidden flex-shrink-0 flex items-center justify-center">
+        <img
+          src="./logo.png"
+          alt="지구별여행자 로고"
+          class="w-full h-full object-cover"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <!-- ./logo.png 폴백 SVG -->
+        <div style="display:none;" class="w-full h-full items-center justify-center bg-white p-1">
+          <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="44" fill="#5da3a6" stroke="#1e5c68" stroke-width="4" />
+            <path d="M26 30 C35 20, 48 22, 46 36 C44 46, 30 48, 24 40 Z" fill="#fdfbf0" stroke="#1e5c68" stroke-width="2.5" />
+            <path d="M54 22 C70 20, 82 32, 76 46 C68 54, 56 46, 54 34 Z" fill="#fdfbf0" stroke="#1e5c68" stroke-width="2.5" />
+            <path d="M46 54 C60 52, 72 62, 66 78 C58 84, 46 78, 44 66 Z" fill="#fdfbf0" stroke="#1e5c68" stroke-width="2.5" />
+            <path d="M24 54 C34 56, 38 68, 32 78 C24 76, 18 64, 24 54 Z" fill="#fdfbf0" stroke="#1e5c68" stroke-width="2.5" />
+          </svg>
         </div>
-        <div class="min-w-0 flex-1">
-          <h1 class="text-[17px] sm:text-xl font-black tracking-tight leading-snug text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)] whitespace-nowrap">
-            2026 지구별여행자 송년회
-          </h1>
-          <div class="mt-1.5 inline-flex items-center gap-1.5 bg-black/30 border border-amber-300/60 rounded-lg px-2.5 py-0.5">
-            <span class="text-xs sm:text-sm font-black text-amber-300 tracking-tight">
-              📅 2026. 12. 19 (토)
-            </span>
-          </div>
+      </div>
+
+      <!-- 중앙: 한 줄 골드 입체 타이틀 & 리본 날짜 -->
+      <div class="flex-1 min-w-0 flex flex-col items-center text-center">
+        <h1 class="gold-title-text whitespace-nowrap text-[16px] sm:text-xl font-black tracking-tight leading-tight">
+          2026 지구별여행자 송년회
+        </h1>
+        <div class="mt-1.5 relative z-10">
+          <span class="ribbon-badge rounded-sm text-[11px] sm:text-xs font-black tracking-tight">
+            📅 2026. 12. 19 (토)
+          </span>
+        </div>
+      </div>
+
+      <!-- 우측 끝: TCAT 원형 로고 (./tcat.png) -->
+      <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full border-2 border-amber-300 shadow-lg bg-white overflow-hidden flex-shrink-0 flex items-center justify-center">
+        <img
+          src="./tcat.png"
+          alt="TCAT 로고"
+          class="w-full h-full object-cover"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <!-- ./tcat.png 폴백 SVG -->
+        <div style="display:none;" class="w-full h-full items-center justify-center bg-white p-0.5">
+          <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="54" r="28" fill="#fb923c" />
+            <polygon points="28,36 22,16 42,26" fill="#f97316" />
+            <polygon points="72,36 78,16 58,26" fill="#f97316" />
+            <path d="M34 26 C36 12, 64 12, 66 26 Z" fill="#2563eb" />
+            <rect x="30" y="24" width="40" height="5" rx="2.5" fill="#1d4ed8" />
+            <circle cx="39" cy="49" r="9.5" fill="#ffffff" stroke="#2563eb" stroke-width="3.5" />
+            <circle cx="61" cy="49" r="9.5" fill="#ffffff" stroke="#2563eb" stroke-width="3.5" />
+            <line x1="48.5" y1="49" x2="51.5" y2="49" stroke="#2563eb" stroke-width="3.5" />
+            <circle cx="39" cy="49" r="4.5" fill="#1e293b" />
+            <circle cx="61" cy="49" r="4.5" fill="#1e293b" />
+            <circle cx="40.5" cy="47.5" r="1.5" fill="#ffffff" />
+            <circle cx="62.5" cy="47.5" r="1.5" fill="#ffffff" />
+            <polygon points="47,57 53,57 50,60" fill="#ea580c" />
+            <path d="M44 62 Q50 68 56 62" fill="none" stroke="#9a3412" stroke-width="2.2" stroke-linecap="round" />
+            <rect x="39" y="75" width="22" height="14" rx="3" fill="#2563eb" />
+            <circle cx="50" cy="82" r="4.5" fill="#0f172a" stroke="#93c5fd" stroke-width="1.5" />
+          </svg>
         </div>
       </div>
     </div>
 
     <!-- 실시간 연결 상태 배너 -->
-    <div class="bg-black/35 px-4 py-1 text-[11px] text-amber-100 flex items-center justify-between max-w-lg mx-auto relative z-10">
-      <div class="flex items-center gap-1.5">
-        <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-        <span id="syncStatusText">송년회 실시간 서버 연결 중...</span>
+    <div class="bg-black/40 px-4 py-1 text-[11px] text-amber-100 flex items-center justify-between max-w-lg mx-auto relative z-10">
+      <div class="flex items-center gap-1.5 min-w-0">
+        <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse flex-shrink-0"></span>
+        <span id="syncStatusText" class="truncate">송년회 실시간 서버 연결 중...</span>
       </div>
-      <span id="liveStepBadge" class="font-bold text-amber-300">행사 준비 중</span>
+      <span id="liveStepBadge" class="font-bold text-amber-300 flex-shrink-0 ml-2">행사 준비 중</span>
     </div>
   </header>
 
-  <!-- 메인 컨테이너 -->
+  <!-- ==================== 메인 컨테이너 ==================== -->
   <main class="flex-1 max-w-lg w-full mx-auto px-4 pt-4 space-y-4 overflow-x-hidden">
 
     <!-- 상단 필수 체크인 카드: 이름 또는 아이디 입력 -->
@@ -184,7 +263,7 @@
       <div id="adminMainWishContent" class="space-y-3"></div>
     </section>
 
-    <!-- ==================== TAB 1: 행사 순서 ==================== -->
+    <!-- ==================== TAB 1: HOME (행사 순서) ==================== -->
     <section id="tab-schedule" class="space-y-4">
       <!-- 빠른 실행 카드 -->
       <div class="grid grid-cols-3 gap-2">
@@ -251,7 +330,7 @@
 
     <!-- ==================== TAB 3: 여행 빙고게임 ==================== -->
     <section id="tab-bingo" class="hidden space-y-4">
-      <!-- 운영자 전용 빙고 진행 패널 (운영자 모드 ON 시에만 노출) -->
+      <!-- 운영자 전용 빙고 진행 패널 -->
       <div id="adminBingoController" class="hidden bg-slate-900 text-white rounded-2xl p-4 shadow-lg border-2 border-amber-400 space-y-3">
         <div class="flex items-center justify-between">
           <div>
@@ -307,7 +386,7 @@
           <span id="bingoBannerText">⏳ 운영자가 빙고 게임을 시작하기 전까지 빙고판을 자유롭게 바꿀 수 있습니다.</span>
         </div>
 
-        <!-- 현재 호명된 여행지 안내 바 (참여자용) -->
+        <!-- 현재 호명된 여행지 안내 바 (참여자 & 운영자 공통) -->
         <div class="bg-red-50 border border-red-200 rounded-xl p-3 space-y-2.5">
           <div class="flex items-center justify-between">
             <div>
@@ -320,7 +399,7 @@
             </div>
           </div>
 
-          <!-- 지금까지 호명된 여행지 누적 박스 (운영자 및 일반 참여자 모두 표시) -->
+          <!-- 지금까지 호명된 여행지 누적 박스 -->
           <div class="pt-2 border-t border-red-200/80">
             <div class="flex items-center justify-between mb-1.5">
               <span class="text-[11px] font-black text-slate-700">📌 호명 완료된 여행지 목록</span>
@@ -332,7 +411,7 @@
           </div>
         </div>
 
-        <!-- 빙고판 컨트롤 버튼 (게임 시작 후 자동 잠금) -->
+        <!-- 빙고판 컨트롤 버튼 -->
         <div class="grid grid-cols-2 gap-2">
           <button id="btnShuffleBingo" type="button" onclick="randomizeBingoBoard()" class="bg-slate-800 hover:bg-slate-700 active:scale-95 text-white text-xs font-black py-2.5 px-3 rounded-xl transition">
             🎲 자동 생성 (새 빙고판)
@@ -342,7 +421,7 @@
           </button>
         </div>
 
-        <!-- 직접 입력 도우미 (편집 모드일 때만 표시) -->
+        <!-- 직접 입력 도우미 -->
         <div id="bingoEditHelper" class="hidden bg-sky-50 border border-sky-200 rounded-xl p-3 space-y-2">
           <p class="text-xs font-bold text-sky-900">바꾸고 싶은 칸을 먼저 터치한 뒤 아래 50개 도시 중 하나를 선택하세요.</p>
           <div id="editCityChips" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto"></div>
@@ -364,7 +443,7 @@
 
     <!-- ==================== TAB 4: 2027 내가 가고 싶은 여행지는? ==================== -->
     <section id="tab-wish2027" class="hidden space-y-4">
-      <!-- 운영자 전용 통계 & 명단 보드 (운영자 모드 ON 시 상단 노출) -->
+      <!-- 운영자 전용 통계 & 명단 보드 -->
       <div id="adminWishTabBoard" class="hidden bg-slate-900 text-white rounded-2xl p-4 shadow-lg border border-amber-400/50 space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="text-sm font-black text-amber-300">📊 2027 희망 여행지 결과 통계 &amp; 탑승권</h3>
@@ -375,48 +454,20 @@
 
       <!-- 탑승권 발권 카드 -->
       <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200 space-y-4">
-        <div class="flex items-center justify-between">
-          <div>
-            <span class="text-[10px] font-black bg-sky-100 text-sky-700 px-2 py-0.5 rounded-full">JIGUBYEOL AIR 2027</span>
-            <h2 class="text-base font-black text-slate-900 mt-1">✈️ 2027 내가 가고 싶은 여행지는?</h2>
-            <p class="text-xs text-slate-500">서울에서 출발해 2027년에 꼭 떠나고 싶은 도시를 적어주세요!</p>
-          </div>
+        <div>
+          <span class="text-[10px] font-black bg-sky-100 text-sky-700 px-2 py-0.5 rounded-full">EARTH TRAVELER AIRLINES · JGB 2027</span>
+          <h2 class="text-base font-black text-slate-900 mt-1">✈️ 2027 내가 가고 싶은 여행지는?</h2>
+          <p class="text-xs text-slate-500">서울(ICN)에서 출발해 2027년에 꼭 떠나고 싶은 도시와 한마디를 적어주세요!</p>
         </div>
 
-        <!-- 실시간 미니 항공권 프리뷰 -->
-        <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-red-950 text-white rounded-2xl p-4 shadow-md border border-slate-700 relative overflow-hidden">
-          <div class="flex items-center justify-between text-[11px] text-amber-300 font-black mb-3">
-            <span>🌍 지구별 AIR · BOARDING PASS</span>
-            <span>FLIGHT JGB 2027</span>
-          </div>
-          <div class="flex items-center justify-between gap-2 my-2">
-            <div>
-              <div class="text-[10px] text-slate-400 font-bold">FROM · 출발지</div>
-              <div class="text-xl font-black tracking-tight">서울</div>
-              <div class="text-[10px] text-slate-400">SEOUL (ICN)</div>
-            </div>
-            <div class="flex-1 flex flex-col items-center">
-              <span class="text-amber-300 text-lg">✈️</span>
-              <div class="w-full border-t border-dashed border-slate-500 my-1"></div>
-              <span class="text-[10px] text-slate-300 font-bold">2027 WISH TRIP</span>
-            </div>
-            <div class="text-right">
-              <div class="text-[10px] text-slate-400 font-bold">TO · 도착지</div>
-              <div id="previewDestText" class="text-xl font-black text-amber-300 tracking-tight">어디든!</div>
-              <div class="text-[10px] text-slate-400">DREAM DESTINATION</div>
-            </div>
-          </div>
-          <div class="mt-3 pt-2.5 border-t border-slate-700/80 flex items-center justify-between text-xs">
-            <span class="text-slate-400">PASSENGER: <strong id="previewPassengerName" class="text-white">상단에서 이름 입력 필요</strong></span>
-            <span class="text-amber-300 font-black">FIRST CLASS</span>
-          </div>
-        </div>
+        <!-- 실시간 공식 보딩패스 프리뷰 / 발권 카드 -->
+        <div id="liveBoardingPassPreview"></div>
 
-        <!-- 도착지 입력 폼 -->
+        <!-- 도착지 & 한마디 입력 폼 -->
         <form id="wish2027Form" class="space-y-3">
           <div>
             <label class="block text-xs font-black text-slate-700 mb-1">출발지 (고정)</label>
-            <input type="text" value="서울 (SEOUL)" disabled class="w-full bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-500" />
+            <input type="text" value="서울 (SEOUL · ICN)" disabled class="w-full bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-500" />
           </div>
           <div>
             <label for="wishDestInput" class="block text-xs font-black text-slate-700 mb-1">2027년 가고 싶은 도착지 (한글 입력)</label>
@@ -425,19 +476,29 @@
               type="text"
               maxlength="24"
               placeholder="예: 스위스 인터라켄, 아이슬란드, 교토, 파리"
-              class="w-full bg-slate-50 border border-slate-300 focus:border-red-600 focus:bg-white rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-900 outline-none"
+              class="w-full bg-slate-50 border border-slate-300 focus:border-blue-600 focus:bg-white rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-900 outline-none"
+            />
+          </div>
+          <div>
+            <label for="wishReasonInput" class="block text-xs font-black text-slate-700 mb-1">가고 싶은 이유 / 한마디 (선택)</label>
+            <input
+              id="wishReasonInput"
+              type="text"
+              maxlength="50"
+              placeholder="예: 오로라 보면서 새해 소원 빌기!"
+              class="w-full bg-slate-50 border border-slate-300 focus:border-blue-600 focus:bg-white rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-900 outline-none"
             />
           </div>
           <button
             id="btnSubmitWishPass"
             type="submit"
-            class="w-full bg-red-700 hover:bg-red-800 active:scale-95 text-white font-black text-sm py-3 rounded-xl shadow-md transition"
+            class="w-full bg-gradient-to-r from-sky-700 via-blue-700 to-indigo-800 hover:brightness-110 active:scale-95 text-white font-black text-sm py-3 rounded-xl shadow-md transition"
           >
             🎫 2027 희망 여행지 보딩패스 발권하기
           </button>
         </form>
 
-        <!-- 내 발권 완료 상태 표시 (다른 사람 내역은 일반 사용자에게 비공개) -->
+        <!-- 내 발권 완료 상태 메시지 -->
         <div id="myWishStatusBox" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 text-xs text-emerald-950">
           <p class="font-black leading-relaxed">
             🎫 탑승객 <span id="mySavedWishName" class="text-blue-700"></span>님의 2027 희망 여행지 <span id="mySavedWishDest" class="text-red-700"></span> 탑승권이 발권되었습니다. 이제 여행을 떠날 준비를 하세요!
@@ -464,7 +525,7 @@
 
   </main>
 
-  <!-- 하단 고정 내비게이션 바 -->
+  <!-- ==================== 하단 고정 내비게이션 바 ==================== -->
   <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 shadow-lg">
     <div class="max-w-lg mx-auto grid grid-cols-4">
       <button type="button" data-tab="schedule" onclick="switchTab('schedule')" class="nav-btn py-2.5 flex flex-col items-center justify-center gap-0.5 text-red-700 font-black">
@@ -519,7 +580,7 @@
           <div id="adminScheduleControlList" class="grid grid-cols-2 gap-1.5"></div>
         </div>
 
-        <!-- 2. 베스트드레서 후보 등록 & 현황 -->
+        <!-- 2. 베스트드레서 후보 등록 & 투표 마감 -->
         <div class="space-y-3 pt-4 border-t border-slate-200">
           <div class="flex items-center justify-between gap-2">
             <h4 class="text-xs font-black text-slate-900 uppercase tracking-wider">2. 베스트드레서 후보 &amp; 투표 마감</h4>
@@ -547,7 +608,7 @@
           <div id="adminCandidateList" class="space-y-2"></div>
         </div>
 
-        <!-- 3. 2027 희망 여행지 보딩패스 확인 (아이디 클릭 시 팝업) -->
+        <!-- 3. 2027 희망 여행지 보딩패스 확인 -->
         <div class="space-y-2 pt-4 border-t border-slate-200">
           <div class="flex items-center justify-between gap-2">
             <h4 class="text-xs font-black text-slate-900 uppercase tracking-wider">3. 2027 희망 여행지 보딩패스 확인</h4>
@@ -584,11 +645,11 @@
     </div>
   </div>
 
-  <!-- ==================== 모달 2: 실제 보딩패스 크게 보기 팝업 (운영자 전용) ==================== -->
+  <!-- ==================== 모달 2: 공식 보딩패스 크게 보기 팝업 (운영자 전용) ==================== -->
   <div id="boardingPassModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="w-full max-w-md space-y-3 animate-pop">
       <div class="flex items-center justify-between text-white px-1">
-        <span class="text-xs font-black text-amber-300">🎫 JIGUBYEOL AIR · OFFICIAL BOARDING PASS</span>
+        <span class="text-xs font-black text-amber-300">🎫 EARTH TRAVELER AIRLINES · OFFICIAL BOARDING PASS</span>
         <button type="button" onclick="closeBoardingPassModal()" class="bg-white/15 hover:bg-white/25 rounded-full w-8 h-8 flex items-center justify-center text-sm font-black">✕</button>
       </div>
 
@@ -671,10 +732,143 @@
   </div>
 
   <!-- 토스트 알림 -->
-  <div id="toastBox" class="fixed top-20 inset-x-0 z-50 flex justify-center pointer-events-none px-4">
-    <div id="toastMsg" class="hidden bg-slate-900/95 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl border border-white/15"></div>
+  <div id="toastBox" class="fixed top-24 inset-x-0 z-50 flex justify-center pointer-events-none px-4">
+    <div id="toastMsg" class="hidden bg-slate-900/95 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl border border-white/15 text-center"></div>
   </div>
 
+  <!-- ==================== 상단 크리스마스 보케 & 솔잎 캔버스 렌더링 ==================== -->
+  <script>
+    function drawChristmasHeaderBanner() {
+      const canvas = document.getElementById('christmasHeaderCanvas');
+      const header = document.getElementById('partyHeader');
+      if (!canvas || !header) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = header.clientWidth || window.innerWidth;
+      const h = header.clientHeight || 110;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // 1. 짙은 버건디·크리스마스 레드 베이스 그라데이션
+      const bgGrad = ctx.createLinearGradient(0, 0, w, h);
+      bgGrad.addColorStop(0, '#3a060b');
+      bgGrad.addColorStop(0.35, '#88111a');
+      bgGrad.addColorStop(0.7, '#a51822');
+      bgGrad.addColorStop(1, '#47090f');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // 따뜻한 중앙 조명 글로우
+      const centerGlow = ctx.createRadialGradient(w * 0.52, h * 0.4, 8, w * 0.52, h * 0.4, w * 0.55);
+      centerGlow.addColorStop(0, 'rgba(251, 191, 36, 0.28)');
+      centerGlow.addColorStop(0.5, 'rgba(220, 38, 38, 0.16)');
+      centerGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = centerGlow;
+      ctx.fillRect(0, 0, w, h);
+
+      // 결정론적 의사 난수 (리사이즈 시 깜빡임 방지)
+      let seed = 20261219;
+      function rand() {
+        seed = (seed * 1664525 + 1013904223) % 4294967296;
+        return seed / 4294967296;
+      }
+
+      // 2. 좌측 전나무 솔잎 브랜치
+      ctx.save();
+      for (let b = 0; b < 5; b++) {
+        const bx = -10 + b * 24;
+        const by = -6 + (b % 2) * 18;
+        for (let n = 0; n < 24; n++) {
+          const angle = 0.25 + (n / 24) * 1.45;
+          const len = 20 + rand() * 26;
+          ctx.strokeStyle = n % 2 === 0 ? 'rgba(15, 76, 46, 0.85)' : 'rgba(22, 101, 52, 0.72)';
+          ctx.lineWidth = 2.1;
+          ctx.beginPath();
+          ctx.moveTo(bx, by);
+          ctx.lineTo(bx + Math.cos(angle) * len, by + Math.sin(angle) * len);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+
+      // 3. 좌측 하단 글리터 골드 별 오너먼트
+      function drawStar(cx, cy, spikes, outerR, innerR) {
+        let rot = (Math.PI / 2) * 3;
+        const step = Math.PI / spikes;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - outerR);
+        for (let i = 0; i < spikes; i++) {
+          ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+          rot += step;
+          ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+          rot += step;
+        }
+        ctx.closePath();
+        const starGrad = ctx.createRadialGradient(cx, cy, 2, cx, cy, outerR);
+        starGrad.addColorStop(0, '#fef08a');
+        starGrad.addColorStop(0.6, '#d97706');
+        starGrad.addColorStop(1, '#78350f');
+        ctx.fillStyle = starGrad;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(254, 240, 138, 0.85)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      }
+      drawStar(16, h * 0.78, 5, 16, 7);
+
+      // 4. 광택 있는 빨간 크리스마스 열매 오너먼트
+      const berries = [
+        [24, 16, 4.5], [36, 12, 5.2], [44, 22, 4],
+        [w * 0.25, h * 0.88, 5], [w * 0.28, h * 0.92, 4.2], [w * 0.31, h * 0.86, 4.8]
+      ];
+      berries.forEach(([bx, by, br]) => {
+        const g = ctx.createRadialGradient(bx - br * 0.3, by - br * 0.3, 0.5, bx, by, br);
+        g.addColorStop(0, '#fca5a5');
+        g.addColorStop(0.45, '#dc2626');
+        g.addColorStop(1, '#450a0a');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(bx, by, br, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // 5. 따뜻한 황금빛 아웃포커싱 보케 원
+      for (let i = 0; i < 38; i++) {
+        const x = rand() * w;
+        const y = rand() * h;
+        const r = 4 + rand() * 18;
+        const alpha = 0.06 + rand() * 0.22;
+        const bokehGrad = ctx.createRadialGradient(x, y, 0, x, y, r);
+        const warmColor = i % 3 === 0 ? '254, 240, 138' : (i % 3 === 1 ? '251, 191, 36' : '254, 215, 170');
+        bokehGrad.addColorStop(0, `rgba(${warmColor}, ${alpha})`);
+        bokehGrad.addColorStop(0.7, `rgba(${warmColor}, ${alpha * 0.45})`);
+        bokehGrad.addColorStop(1, `rgba(${warmColor}, 0)`);
+        ctx.fillStyle = bokehGrad;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 6. 미세 골드 반짝이 파티클
+      for (let i = 0; i < 55; i++) {
+        const x = rand() * w;
+        const y = rand() * h;
+        const r = 0.7 + rand() * 1.6;
+        ctx.fillStyle = `rgba(255, 251, 235, ${0.25 + rand() * 0.65})`;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    window.addEventListener('load', drawChristmasHeaderBanner);
+    window.addEventListener('resize', drawChristmasHeaderBanner);
+  </script>
+
+  <!-- ==================== 메인 앱 로직 & Firebase 실시간 동기화 ==================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -690,11 +884,22 @@
       appId: "1:556072339460:web:a02e59ca0b654920264d51"
     };
 
-    const firebaseConfig = (typeof __firebase_config !== 'undefined' && __firebase_config)
-      ? JSON.parse(__firebase_config)
-      : CUSTOM_FIREBASE_CONFIG;
+    let firebaseConfig = CUSTOM_FIREBASE_CONFIG;
+    try {
+      if (typeof window !== 'undefined' && window.__firebase_config) {
+        firebaseConfig = JSON.parse(window.__firebase_config);
+      }
+    } catch (e) {
+      firebaseConfig = CUSTOM_FIREBASE_CONFIG;
+    }
 
-    const appId = (typeof __app_id !== 'undefined' && __app_id) ? __app_id : 'jigubyeol-2026-party';
+    const appId = (typeof window !== 'undefined' && window.__app_id)
+      ? window.__app_id
+      : 'jigubyeol-2026-party';
+
+    const initialAuthToken = (typeof window !== 'undefined' && window.__initial_auth_token)
+      ? window.__initial_auth_token
+      : null;
 
     let db = null;
     let auth = null;
@@ -705,16 +910,16 @@
     const ADMIN_PIN = '6730';
 
     const SCHEDULE_DATA = [
-      { id: 1, time: '18:00', title: '입장 및 체크인 · 베스트드레서 촬영', subtitle: '포토존 기념촬영 및 이름(아이디) 등록', details: '입장 후 상단에 이름/아이디를 등록하고 베스트드레서 사진을 촬영합니다.' },
-      { id: 2, time: '18:30', title: '개회사 및 모임장 인사말', subtitle: '2026 지구별여행자 송년회 공식 오픈', details: '올 한 해 함께한 지구별여행자 회원들을 환영하는 오프닝 인사입니다.' },
-      { id: 3, time: '18:45', title: '2026년 여행 결산 & 우수회원 시상', subtitle: '한 해 동안 누빈 54회 여정 리캡 및 시상식', details: '최다 주최·참석 우수회원 시상 및 연간 여행 통계 발표가 진행됩니다.' },
-      { id: 4, time: '19:15', title: '저녁 식사 및 건배 제의', subtitle: '자유로운 네트워킹과 만찬 타임', details: '맛있는 식사와 함께 올 한 해 가장 기억에 남는 여행 이야기를 나눕니다.' },
-      { id: 5, time: '20:00', title: '레크리에이션 ① 여행 퀴즈 & 미니게임', subtitle: '테이블별 단합 여행 상식 퀴즈', details: '세계 여행지와 랜드마크를 맞히는 유쾌한 팀 대항 퀴즈입니다.' },
-      { id: 6, time: '20:30', title: '레크리에이션 ② 전세계 50개 도시 빙고', subtitle: '선착순 5명! 실시간 모바일 빙고 대결', details: '사회자가 호명하는 도시를 체크해 3줄 빙고를 먼저 완성해 보세요.' },
-      { id: 7, time: '21:00', title: '2027 내가 가고 싶은 여행지 토크', subtitle: '새해 버킷리스트 보딩패스 발권 및 공유', details: '2027년에 떠나고 싶은 희망 여행지를 보딩패스로 발권합니다.' },
-      { id: 8, time: '21:20', title: '베스트드레서 결과 발표 & 럭키드로우', subtitle: '남녀 베스트드레서 시상 및 경품 추첨', details: '회원 여러분의 실시간 투표로 뽑힌 베스트드레서를 발표합니다.' },
-      { id: 9, time: '21:45', title: '단체 기념촬영 & 폐회사', subtitle: '2026 송년회 단체 사진 촬영', details: '모두 함께 모여 2026년의 마지막 추억을 사진으로 남깁니다.' },
-      { id: 10, time: '22:00', title: '행사 종료 및 귀가 안내', subtitle: '2027년에도 함께 떠나는 지구별여행자', details: '안전하게 귀가하시고 2027년 새로운 여정에서 다시 만나요!' }
+      { id: 1, time: '18:00', title: '입장 및 체크인 · 베스트드레서 촬영', subtitle: '포토존 기념촬영 및 이름(아이디) 등록' },
+      { id: 2, time: '18:30', title: '개회사 및 모임장 인사말', subtitle: '2026 지구별여행자 송년회 공식 오픈' },
+      { id: 3, time: '18:45', title: '2026년 여행 결산 & 우수회원 시상', subtitle: '한 해 동안 누빈 54회 여정 리캡 및 시상식' },
+      { id: 4, time: '19:15', title: '저녁 식사 및 건배 제의', subtitle: '자유로운 네트워킹과 만찬 타임' },
+      { id: 5, time: '20:00', title: '레크리에이션 ① 여행 퀴즈 & 미니게임', subtitle: '테이블별 단합 여행 상식 퀴즈' },
+      { id: 6, time: '20:30', title: '레크리에이션 ② 전세계 50개 도시 빙고', subtitle: '선착순 5명! 실시간 모바일 빙고 대결' },
+      { id: 7, time: '21:00', title: '2027 내가 가고 싶은 여행지 토크', subtitle: '새해 버킷리스트 보딩패스 발권 및 공유' },
+      { id: 8, time: '21:20', title: '베스트드레서 결과 발표 & 럭키드로우', subtitle: '남녀 베스트드레서 시상 및 경품 추첨' },
+      { id: 9, time: '21:45', title: '단체 기념촬영 & 폐회사', subtitle: '2026 송년회 단체 사진 촬영' },
+      { id: 10, time: '22:00', title: '행사 종료 및 귀가 안내', subtitle: '2027년에도 함께 떠나는 지구별여행자' }
     ];
 
     const WORLD_CITIES = [
@@ -750,15 +955,15 @@
     let appState = {
       liveStep: 1,
       voteClosed: false,
-      candidates: [], // { id, gender, name, desc, photo, votes: [deviceId...] }
+      candidates: [],
       bingo: {
         started: false,
         ended: false,
         currentCity: '',
         calledCities: [],
-        winners: [] // { deviceId, name, lines, time }
+        winners: []
       },
-      wishPasses: [] // { deviceId, name, destination, createdAt, seatRow, seatCol }
+      wishPasses: []
     };
 
     let uiState = {
@@ -767,7 +972,7 @@
       isAdmin: false,
       memberName: localStorage.getItem(STORAGE_KEY_USER) || '',
       bingoBoard: [],
-      bingoMarks: [], // index array (0..24)
+      bingoMarks: [],
       bingoEditMode: false,
       selectedEditCell: null,
       currentPassIndex: 0
@@ -810,8 +1015,8 @@
         db = getFirestore(app);
         auth = getAuth(app);
 
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+        if (initialAuthToken) {
+          const cred = await signInWithCustomToken(auth, initialAuthToken);
           currentUser = cred.user;
         } else {
           const cred = await signInAnonymously(auth);
@@ -823,7 +1028,7 @@
         onSnapshot(
           stateDocRef,
           (snap) => {
-            dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+            dot.className = 'w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0';
             statusText.textContent = '실시간 송년회 서버 연결됨 (LIVE)';
 
             if (snap.exists()) {
@@ -840,7 +1045,6 @@
               };
               appState.wishPasses = Array.isArray(data.wishPasses) ? data.wishPasses : [];
 
-              // 운영자가 게임을 초기화한 경우 로컬 마크도 초기화
               if (!appState.bingo.started && appState.bingo.calledCities.length === 0 && uiState.bingoMarks.length > 1) {
                 uiState.bingoMarks = [12];
                 saveLocalBingo();
@@ -850,14 +1054,14 @@
           },
           (err) => {
             console.error('Firestore snapshot error:', err);
-            dot.className = 'w-2 h-2 rounded-full bg-rose-400';
+            dot.className = 'w-2 h-2 rounded-full bg-rose-400 flex-shrink-0';
             statusText.textContent = '오프라인 모드 (로컬 저장 동작 중)';
             renderAll();
           }
         );
       } catch (error) {
         console.error('Firebase init error:', error);
-        dot.className = 'w-2 h-2 rounded-full bg-rose-400';
+        dot.className = 'w-2 h-2 rounded-full bg-rose-400 flex-shrink-0';
         statusText.textContent = '연결 대기 중 (Firebase 익명로그인 확인)';
         renderAll();
       }
@@ -880,7 +1084,6 @@
       const doneArea = document.getElementById('checkinDoneArea');
       const nameSpan = document.getElementById('checkedInUserName');
       const card = document.getElementById('memberCheckinCard');
-      const previewName = document.getElementById('previewPassengerName');
 
       if (uiState.memberName) {
         formArea.classList.add('hidden');
@@ -888,26 +1091,24 @@
         nameSpan.textContent = uiState.memberName;
         card.classList.remove('border-red-200');
         card.classList.add('border-emerald-300');
-        if (previewName) previewName.textContent = uiState.memberName;
       } else {
         formArea.classList.remove('hidden');
         doneArea.classList.add('hidden');
         card.classList.add('border-red-200');
         card.classList.remove('border-emerald-300');
-        if (previewName) previewName.textContent = '상단에서 이름 입력 필요';
       }
     }
 
     function requireMemberName() {
       if (uiState.memberName) return true;
       showToast('먼저 맨 위 카드에 당신의 이름이나 아이디를 적어주세요!');
-      const input = document.getElementById('globalMemberInput');
-      const formArea = document.getElementById('checkinFormArea');
-      const doneArea = document.getElementById('checkinDoneArea');
-      formArea.classList.remove('hidden');
-      doneArea.classList.add('hidden');
+      document.getElementById('checkinFormArea').classList.remove('hidden');
+      document.getElementById('checkinDoneArea').classList.add('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      setTimeout(() => input && input.focus(), 250);
+      setTimeout(() => {
+        const input = document.getElementById('globalMemberInput');
+        if (input) input.focus();
+      }, 250);
       return false;
     }
 
@@ -957,7 +1158,7 @@
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
     };
 
     // ==================== 8. 행사 순서 렌더링 ====================
@@ -1024,7 +1225,6 @@
       const isClosed = Boolean(appState.voteClosed);
       const canSeeScores = isClosed || uiState.isAdmin;
 
-      // 상단 상태 배지 & 안내 문구 & 마감 결과 배너 업데이트
       const badge = document.getElementById('voteStatusBadge');
       const guide = document.getElementById('voteGuideText');
       const resultBanner = document.getElementById('voteResultBanner');
@@ -1064,7 +1264,6 @@
       }
 
       const rawList = uiState.voteCategory === 'male' ? males : females;
-      // 마감 시 득표순 정렬, 진행 중에는 등록순 유지
       const list = isClosed
         ? [...rawList].sort((a, b) => (b.votes?.length || 0) - (a.votes?.length || 0))
         : rawList;
@@ -1147,7 +1346,6 @@
       const target = appState.candidates.find((c) => c.id === candidateId);
       if (!target) return;
 
-      // 같은 성별 부문에서 기존 표 제거 (1인 1표)
       appState.candidates.forEach((c) => {
         if (c.gender === target.gender && Array.isArray(c.votes)) {
           c.votes = c.votes.filter((id) => id !== deviceId);
@@ -1192,7 +1390,6 @@
     function renderBingoTab() {
       const { started, ended, currentCity, calledCities, winners } = appState.bingo;
 
-      // 운영자 컨트롤러 표시 여부
       const adminCtrl = document.getElementById('adminBingoController');
       adminCtrl.classList.toggle('hidden', !uiState.isAdmin);
 
@@ -1213,7 +1410,6 @@
         }
       }
 
-      // 참여자 안내 배너 & 버튼 잠금 처리
       const banner = document.getElementById('bingoGameStateBanner');
       const bannerText = document.getElementById('bingoBannerText');
       const btnShuffle = document.getElementById('btnShuffleBingo');
@@ -1249,7 +1445,6 @@
       document.getElementById('participantCurrentCity').textContent = currentCity || (started ? '첫 도시 추첨 대기' : '게임 시작 대기 중');
       document.getElementById('participantCalledCount').textContent = calledCities.length;
 
-      // 호명 완료된 여행지 누적 박스 렌더링 (운영자 & 일반 참여자 공통 노출)
       const historyBox = document.getElementById('calledCitiesHistoryBox');
       if (historyBox) {
         if (calledCities.length === 0) {
@@ -1273,7 +1468,6 @@
       const myLines = countBingoLines(uiState.bingoMarks);
       document.getElementById('myBingoLinesBadge').textContent = `${myLines}줄 완성`;
 
-      // 5x5 그리드 렌더링
       const grid = document.getElementById('bingoGrid');
       const calledSet = new Set(calledCities);
       const markSet = new Set(uiState.bingoMarks);
@@ -1307,7 +1501,6 @@
         `;
       }).join('');
 
-      // 달성자 명단 렌더링
       document.getElementById('bingoWinnerCountBadge').textContent = `${winners.length} / 5명 달성`;
       const winnersListEl = document.getElementById('bingoWinnersList');
       if (winners.length === 0) {
@@ -1325,7 +1518,6 @@
         `).join('');
       }
 
-      // 전광판 모달이 열려 있다면 실시간 동기화
       syncBingoCalloutModalUI();
     }
 
@@ -1390,14 +1582,12 @@
     window.onBingoCellClick = async function (idx) {
       if (idx === 12) return;
 
-      // 편집 모드
       if (uiState.bingoEditMode && !appState.bingo.started) {
         uiState.selectedEditCell = idx;
         renderBingoTab();
         return;
       }
 
-      // 참여자 이름 체크
       if (!requireMemberName()) return;
 
       if (!appState.bingo.started) {
@@ -1427,7 +1617,6 @@
       const lines = countBingoLines(uiState.bingoMarks);
       renderBingoTab();
 
-      // 3줄 이상 빙고 달성 시 자동 등록 (선착순 5명)
       if (lines >= 3) {
         const alreadyWon = appState.bingo.winners.some((w) => w.deviceId === deviceId);
         if (!alreadyWon && appState.bingo.winners.length < 5) {
@@ -1447,7 +1636,6 @@
       }
     };
 
-    // 운영자 빙고 제어 함수
     window.startBingoGameByAdmin = async function () {
       if (!uiState.isAdmin) return;
       appState.bingo.started = true;
@@ -1552,17 +1740,153 @@
       await persistAppState();
     };
 
-    // ==================== 11. 2027 내가 가고 싶은 여행지 & 운영자 보딩패스 팝업 ====================
-    document.getElementById('wishDestInput').addEventListener('input', (e) => {
-      const val = e.target.value.trim();
-      document.getElementById('previewDestText').textContent = val || '어디든!';
-    });
+    // ==================== 11. 2027 내가 가고 싶은 여행지 & 보딩패스 양식 ====================
+    function buildBoardingPassCardHTML(pass, index, isDarkModal = false) {
+      const passengerName = pass.name || uiState.memberName || '상단에서 이름 입력 필요';
+      const destination = pass.destination || '어디든!';
+      const reason = pass.reason || '';
+      const rowLabel = pass.seatRow || `${String(Math.floor(index / 6) + 1).padStart(2, '0')}열`;
+      const seatLabel = pass.seatCol || `${String(Math.floor(index / 6) + 1).padStart(2, '0')}${['A', 'B', 'C', 'D', 'E', 'F'][index % 6]}`;
+      const serial = `JGB-2027-${String(index + 1).padStart(3, '0')}`;
+      const perfClass = isDarkModal ? 'ticket-perforation-dark' : 'ticket-perforation-light';
+
+      const bars = Array.from({ length: 44 }, (_, i) => {
+        const w = (i * 7 + index * 3) % 3 === 0 ? 'w-[3px]' : (i % 2 === 0 ? 'w-[2px]' : 'w-[1px]');
+        return `<span class="inline-block h-10 bg-slate-900 ${w}"></span>`;
+      }).join('');
+
+      return `
+        <div class="bg-white rounded-3xl overflow-hidden shadow-lg border border-slate-200 text-slate-900">
+          <!-- 상단 항공사 헤더 (EARTH TRAVELER AIRLINES) -->
+          <div class="bg-gradient-to-r from-sky-800 via-blue-800 to-indigo-900 text-white px-4 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-full border-2 border-amber-300 bg-white overflow-hidden flex-shrink-0 flex items-center justify-center shadow">
+                <img
+                  src="./logo.png"
+                  alt="지구별여행자 로고"
+                  class="w-full h-full object-cover"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div style="display:none;" class="w-full h-full items-center justify-center bg-white p-0.5">
+                  <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="44" fill="#5da3a6" stroke="#1e5c68" stroke-width="4" />
+                    <path d="M26 30 C35 20, 48 22, 46 36 C44 46, 30 48, 24 40 Z" fill="#fdfbf0" stroke="#1e5c68" stroke-width="2.5" />
+                    <path d="M54 22 C70 20, 82 32, 76 46 C68 54, 56 46, 54 34 Z" fill="#fdfbf0" stroke="#1e5c68" stroke-width="2.5" />
+                  </svg>
+                </div>
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs sm:text-sm font-black tracking-tight leading-none truncate">EARTH TRAVELER AIRLINES</div>
+                <div class="text-[10px] text-amber-300 font-bold tracking-widest mt-0.5">FIRST CLASS · BOARDING PASS</div>
+              </div>
+            </div>
+            <span class="text-[10px] bg-amber-400 text-slate-950 font-black px-2 py-0.5 rounded flex-shrink-0">JGB 2027</span>
+          </div>
+
+          <!-- 노선 & 정보 본체 -->
+          <div class="p-4 sm:p-5 space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[10px] font-bold text-slate-400">FROM · 출발</div>
+                <div class="text-2xl font-black text-slate-900 mt-0.5">서울</div>
+                <div class="text-[11px] font-bold text-slate-500">ICN · SEOUL</div>
+              </div>
+              <div class="flex-1 flex flex-col items-center px-2">
+                <span class="text-blue-700 text-xl">✈️</span>
+                <div class="w-full border-t-2 border-dotted border-slate-300 my-1"></div>
+                <span class="text-[10px] font-black text-blue-700">2027 WISH FLIGHT</span>
+              </div>
+              <div class="text-right">
+                <div class="text-[10px] font-bold text-slate-400">TO · 도착지</div>
+                <div class="text-2xl font-black text-blue-700 mt-0.5 break-keep">${escapeHTML(destination)}</div>
+                <div class="text-[11px] font-bold text-slate-500">DREAM TRIP</div>
+              </div>
+            </div>
+
+            <!-- 탑승객 / 편명 / 열 / 좌석 -->
+            <div class="grid grid-cols-4 gap-2 bg-slate-50 rounded-2xl p-3 border border-slate-200">
+              <div class="col-span-2">
+                <div class="text-[10px] font-bold text-slate-400">PASSENGER · 탑승객</div>
+                <div class="text-sm font-black text-slate-900 truncate mt-0.5">${escapeHTML(passengerName)}</div>
+              </div>
+              <div>
+                <div class="text-[10px] font-bold text-slate-400">ROW · 열</div>
+                <div class="text-sm font-black text-blue-700 mt-0.5">${escapeHTML(rowLabel)}</div>
+              </div>
+              <div>
+                <div class="text-[10px] font-bold text-slate-400">SEAT · 좌석</div>
+                <div class="text-sm font-black text-slate-900 mt-0.5">${escapeHTML(seatLabel)}</div>
+              </div>
+              <div>
+                <div class="text-[10px] font-bold text-slate-400">DATE</div>
+                <div class="text-xs font-black text-slate-800 mt-0.5">2027.ANY</div>
+              </div>
+              <div>
+                <div class="text-[10px] font-bold text-slate-400">GATE</div>
+                <div class="text-xs font-black text-slate-800 mt-0.5">G27</div>
+              </div>
+              <div class="col-span-2">
+                <div class="text-[10px] font-bold text-slate-400">ISSUED AT</div>
+                <div class="text-xs font-black text-slate-800 mt-0.5">2026 송년회 (${pass.createdAt || 'LIVE'})</div>
+              </div>
+            </div>
+
+            ${reason ? `
+              <div class="bg-sky-50 border border-sky-200 rounded-xl px-3 py-2 text-xs text-sky-950">
+                <span class="text-[10px] font-black text-sky-700 block mb-0.5">💬 2027 여행 한마디</span>
+                <p class="font-bold leading-snug">${escapeHTML(reason)}</p>
+              </div>
+            ` : ''}
+
+            <!-- 절취선 & 바코드 스텁 -->
+            <div class="${perfClass} pt-3.5">
+              <div class="flex items-center justify-between text-[10px] font-bold text-slate-500 mb-2">
+                <span>지구별여행자 공식 탑승권</span>
+                <span>${serial}</span>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-2 flex flex-col items-center">
+                <div class="flex items-center justify-center gap-[2px] overflow-hidden w-full">
+                  ${bars}
+                </div>
+                <div class="text-[10px] font-mono font-bold tracking-[0.25em] text-slate-600 mt-1">${serial}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLiveBoardingPassPreview() {
+      const container = document.getElementById('liveBoardingPassPreview');
+      if (!container) return;
+
+      const myPassIdx = appState.wishPasses.findIndex((p) => p.deviceId === deviceId);
+      const myPass = myPassIdx >= 0 ? appState.wishPasses[myPassIdx] : null;
+      const inputDest = document.getElementById('wishDestInput')?.value.trim() || '';
+      const inputReason = document.getElementById('wishReasonInput')?.value.trim() || '';
+
+      const previewPass = {
+        name: uiState.memberName || (myPass?.name || ''),
+        destination: inputDest || (myPass?.destination || '어디든!'),
+        reason: inputReason || (myPass?.reason || ''),
+        seatRow: myPass?.seatRow || '01열',
+        seatCol: myPass?.seatCol || '01A',
+        createdAt: myPass?.createdAt || 'PREVIEW'
+      };
+
+      container.innerHTML = buildBoardingPassCardHTML(previewPass, myPassIdx >= 0 ? myPassIdx : appState.wishPasses.length, false);
+    }
+
+    document.getElementById('wishDestInput').addEventListener('input', renderLiveBoardingPassPreview);
+    document.getElementById('wishReasonInput').addEventListener('input', renderLiveBoardingPassPreview);
 
     document.getElementById('wish2027Form').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!requireMemberName()) return;
 
       const dest = document.getElementById('wishDestInput').value.trim();
+      const reason = document.getElementById('wishReasonInput').value.trim();
+
       if (!dest) {
         showToast('2027년에 가고 싶은 도착지를 한글로 입력해 주세요!');
         document.getElementById('wishDestInput').focus();
@@ -1578,6 +1902,7 @@
         deviceId,
         name: uiState.memberName,
         destination: dest,
+        reason,
         seatRow: `${rowNum}열`,
         seatCol: `${rowNum}${colChar}`,
         createdAt: new Date().toTimeString().slice(0, 5)
@@ -1603,6 +1928,7 @@
       } else {
         statusBox.classList.add('hidden');
       }
+      renderLiveBoardingPassPreview();
     }
 
     function buildAdminWishStatsAndListHTML() {
@@ -1611,7 +1937,6 @@
         return `<p class="text-xs text-slate-400 text-center py-3">아직 발권된 2027 희망 여행지 보딩패스가 없습니다.</p>`;
       }
 
-      // 여행지별 통계 집계
       const countMap = {};
       passes.forEach((p) => {
         const key = p.destination.trim();
@@ -1681,110 +2006,11 @@
       return statsHTML + listHTML;
     }
 
-    function buildAuthenticBoardingPassHTML(pass, index) {
-      const rowLabel = pass.seatRow || `${String(Math.floor(index / 6) + 1).padStart(2, '0')}열`;
-      const seatLabel = pass.seatCol || `${String(Math.floor(index / 6) + 1).padStart(2, '0')}${['A', 'B', 'C', 'D', 'E', 'F'][index % 6]}`;
-      const serial = `JGB-2027-${String(index + 1).padStart(3, '0')}`;
-
-      // 고밀도 바코드 바 생성
-      const bars = Array.from({ length: 46 }, (_, i) => {
-        const w = (i * 7 + index * 3) % 3 === 0 ? 'w-[3px]' : (i % 2 === 0 ? 'w-[2px]' : 'w-[1px]');
-        return `<span class="inline-block h-11 bg-slate-900 ${w}"></span>`;
-      }).join('');
-
-      return `
-        <div class="bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200 text-slate-900">
-          <!-- 상단 항공사 헤더 (지구별 AIR) -->
-          <div class="bg-gradient-to-r from-red-800 via-red-700 to-slate-900 text-white px-5 py-3.5 flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-              <div class="w-9 h-9 rounded-xl bg-white p-1 flex items-center justify-center shadow">
-                <img
-                  src="https://lh3.googleusercontent.com/gg-dl/AHiVA1lvWs7QZLGzli5RGWrBObdlxab5gGjfbi_I2sGHrclAUmIx2hTtPGFpOzmZufEoxw3HgnYWhiO6gGATGMgsV3NtYE2V-DkN7djvCUqodUXcucqm_lhJsvSOEhX-C6S7UVPK094E3LT-vsdsAN1CXRlpjxOe8063xa7YIvpU5XLSbeuiaA=s0"
-                  alt="지구별 AIR"
-                  class="w-full h-full object-contain"
-                />
-              </div>
-              <div>
-                <div class="text-sm font-black tracking-tight leading-none">지구별 AIR</div>
-                <div class="text-[10px] text-amber-300 font-bold tracking-widest mt-0.5">FIRST CLASS · BOARDING PASS</div>
-              </div>
-            </div>
-            <div class="text-right">
-              <span class="text-[10px] bg-amber-400 text-slate-950 font-black px-2 py-0.5 rounded">FLIGHT JGB 2027</span>
-            </div>
-          </div>
-
-          <!-- 노선 구간 -->
-          <div class="p-5 space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <div class="text-[10px] font-bold text-slate-400">ORIGIN · 출발지</div>
-                <div class="text-2xl font-black text-slate-900 mt-0.5">서울</div>
-                <div class="text-[11px] font-bold text-slate-500">ICN · SEOUL</div>
-              </div>
-              <div class="flex-1 flex flex-col items-center px-2">
-                <span class="text-red-700 text-xl">✈️</span>
-                <div class="w-full border-t-2 border-dotted border-slate-300 my-1"></div>
-                <span class="text-[10px] font-black text-red-700">NON-STOP DREAM</span>
-              </div>
-              <div class="text-right">
-                <div class="text-[10px] font-bold text-slate-400">DESTINATION · 도착지</div>
-                <div class="text-2xl font-black text-red-700 mt-0.5 break-keep">${escapeHTML(pass.destination)}</div>
-                <div class="text-[11px] font-bold text-slate-500">2027 WISH</div>
-              </div>
-            </div>
-
-            <!-- 탑승객 / 열 / 좌석번호 / 게이트 -->
-            <div class="grid grid-cols-4 gap-2 bg-slate-50 rounded-2xl p-3 border border-slate-200">
-              <div class="col-span-2">
-                <div class="text-[10px] font-bold text-slate-400">PASSENGER · 탑승객</div>
-                <div class="text-sm font-black text-slate-900 truncate mt-0.5">${escapeHTML(pass.name)}</div>
-              </div>
-              <div>
-                <div class="text-[10px] font-bold text-slate-400">ROW · 열</div>
-                <div class="text-sm font-black text-red-700 mt-0.5">${escapeHTML(rowLabel)}</div>
-              </div>
-              <div>
-                <div class="text-[10px] font-bold text-slate-400">SEAT · 좌석</div>
-                <div class="text-sm font-black text-slate-900 mt-0.5">${escapeHTML(seatLabel)}</div>
-              </div>
-              <div>
-                <div class="text-[10px] font-bold text-slate-400">DATE</div>
-                <div class="text-xs font-black text-slate-800 mt-0.5">2027.ANY</div>
-              </div>
-              <div>
-                <div class="text-[10px] font-bold text-slate-400">GATE</div>
-                <div class="text-xs font-black text-slate-800 mt-0.5">G27</div>
-              </div>
-              <div class="col-span-2">
-                <div class="text-[10px] font-bold text-slate-400">ISSUED AT</div>
-                <div class="text-xs font-black text-slate-800 mt-0.5">2026 송년회 (${pass.createdAt || 'LIVE'})</div>
-              </div>
-            </div>
-
-            <!-- 절취선 & 하단 바코드 스텁 -->
-            <div class="ticket-perforation pt-4">
-              <div class="flex items-center justify-between text-[10px] font-bold text-slate-500 mb-2">
-                <span>지구별여행자 공식 탑승권</span>
-                <span>${serial}</span>
-              </div>
-              <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 flex flex-col items-center">
-                <div class="flex items-center justify-center gap-[2px] overflow-hidden w-full">
-                  ${bars}
-                </div>
-                <div class="text-[10px] font-mono font-bold tracking-[0.25em] text-slate-600 mt-1.5">${serial}</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
     window.openBoardingPassModal = function (index) {
       if (!uiState.isAdmin || appState.wishPasses.length === 0) return;
       uiState.currentPassIndex = Math.max(0, Math.min(index, appState.wishPasses.length - 1));
       const pass = appState.wishPasses[uiState.currentPassIndex];
-      document.getElementById('boardingPassModalCard').innerHTML = buildAuthenticBoardingPassHTML(pass, uiState.currentPassIndex);
+      document.getElementById('boardingPassModalCard').innerHTML = buildBoardingPassCardHTML(pass, uiState.currentPassIndex, true);
       document.getElementById('boardingPassModal').classList.remove('hidden');
     };
 
@@ -1859,7 +2085,6 @@
     function renderAdminPanel() {
       if (!uiState.isAdmin) return;
 
-      // 1. 실시간 행사 순서 버튼
       const schedCtrl = document.getElementById('adminScheduleControlList');
       schedCtrl.innerHTML = SCHEDULE_DATA.map((item) => {
         const active = item.id === appState.liveStep;
@@ -1878,7 +2103,6 @@
         `;
       }).join('');
 
-      // 2. 베스트드레서 후보 목록 & 투표 마감 버튼 상태
       const toggleVoteBtn = document.getElementById('btnToggleVoteClosed');
       if (toggleVoteBtn) {
         if (appState.voteClosed) {
@@ -1911,7 +2135,6 @@
         }).join('');
       }
 
-      // 3. 2027 희망 여행지 탑승객 명단
       const modalWishList = document.getElementById('adminModalWishList');
       if (appState.wishPasses.length === 0) {
         modalWishList.innerHTML = `<p class="text-xs text-slate-400 text-center py-2">아직 등록된 보딩패스가 없습니다.</p>`;
@@ -1936,7 +2159,6 @@
       await persistAppState();
     };
 
-    // 이미지 압축 헬퍼 (Firestore 1MB 제한 대응)
     function compressImageToDataURL(file, maxWidth = 480, quality = 0.72) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -2019,7 +2241,6 @@
       await persistAppState();
     };
 
-    // 보딩패스 일괄삭제 & 전체 기능 초기화 (인라인 확인 UI 연동)
     let pendingAdminAction = null;
 
     window.confirmAdminAction = function (actionType) {
@@ -2100,7 +2321,6 @@
       }
     }
 
-    // 앱 시작
     initLocalBingo();
     renderAll();
     initRealtimeSync();
