@@ -127,29 +127,29 @@
   </header>
 
   <!-- 메인 컨테이너 -->
-  <main class="flex-1 max-w-lg w-full mx-auto px-4 pt-4 space-y-4">
+  <main class="flex-1 max-w-lg w-full mx-auto px-4 pt-4 space-y-4 overflow-x-hidden">
 
     <!-- 상단 필수 체크인 카드: 이름 또는 아이디 입력 -->
-    <section id="memberCheckinCard" class="bg-white rounded-2xl p-4 shadow-sm border-2 border-red-200 transition-all">
+    <section id="memberCheckinCard" class="bg-white rounded-2xl p-4 shadow-sm border-2 border-red-200 transition-all overflow-hidden">
       <!-- 미등록 상태 폼 -->
       <div id="checkinFormArea">
-        <div class="flex items-center gap-2 mb-1.5">
+        <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
           <span class="text-base">🪪</span>
           <h2 class="text-sm font-black text-slate-900">당신의 이름이나 아이디를 적어주세요</h2>
           <span class="text-[10px] font-bold bg-red-100 text-red-700 px-2 py-0.5 rounded-full">필수 참여 등록</span>
         </div>
         <p class="text-xs text-slate-500 mb-2.5">입력하신 이름(아이디)으로 <strong>여행 빙고게임</strong>과 <strong>2027 희망 여행지 보딩패스</strong>에 참여할 수 있습니다.</p>
-        <form id="memberCheckinForm" class="flex gap-2">
+        <form id="memberCheckinForm" class="flex items-center gap-2 w-full">
           <input
             id="globalMemberInput"
             type="text"
             maxlength="20"
             placeholder="예: 홍길동 또는 여행조아"
-            class="flex-1 bg-slate-50 border border-slate-300 focus:border-red-600 focus:bg-white rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-900 outline-none"
+            class="flex-1 min-w-0 w-full bg-slate-50 border border-slate-300 focus:border-red-600 focus:bg-white rounded-xl px-3 py-2.5 text-sm font-bold text-slate-900 outline-none"
           />
           <button
             type="submit"
-            class="bg-red-700 hover:bg-red-800 active:scale-95 text-white font-black text-sm px-4 py-2.5 rounded-xl shadow-sm transition flex-shrink-0"
+            class="bg-red-700 hover:bg-red-800 active:scale-95 text-white font-black text-sm px-4 py-2.5 rounded-xl shadow-sm transition flex-shrink-0 whitespace-nowrap"
           >
             확인
           </button>
