@@ -472,6 +472,15 @@
           </div>
         </div>
 
+        <!-- 선착순 5명 당첨 완료 · 게임 종료 안내 배너 -->
+        <div id="bingoFinishedBanner" class="hidden mt-3 pt-3 border-t border-gray-100">
+          <div class="bg-gradient-to-r from-amber-100 to-orange-100 border-2 border-[#D97706] rounded-xl p-3 text-center">
+            <p class="text-xs sm:text-sm font-black text-[#B45309]">
+              🏁 축하합니다! 선착순 5명 빙고 당첨 완료로 빙고 게임이 종료되었습니다!
+            </p>
+          </div>
+        </div>
+
         <!-- 게임 진행 중 실시간 호명 여행지 안내 배너 (참석자용) -->
         <div id="attendeeCalledCityBanner" class="hidden mt-3 pt-3 border-t border-gray-100">
           <div class="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-300 rounded-xl p-3 space-y-2">
@@ -538,22 +547,22 @@
           <span class="mt-2.5 inline-block bg-[#1E5F74] text-white text-xs font-extrabold px-4 py-2 rounded-xl shadow-sm">
             지금 이름/아이디 입력하기 ↑
           </span>
-        </div>
-      </div>
-
-      <!-- 실시간 빙고 달성자 명예의 전당 (선착순 자동 표시) -->
+      <!-- 실시간 빙고 달성자 명예의 전당 (선착순 5명 자동 표시) -->
       <div class="bg-white rounded-2xl border-2 border-amber-300/80 shadow-sm p-4 space-y-2.5">
         <div class="flex items-center justify-between">
           <h3 class="text-sm font-extrabold text-gray-900 flex items-center gap-1.5">
-            <span>🏆 실시간 빙고 달성자 (선착순)</span>
+            <span>🏆 실시간 빙고 달성자 (선착순 5명)</span>
           </h3>
           <span id="bingoWinnerCountBadge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">
-            달성 0명
+            당첨 0 / 5명
           </span>
+        </div>
+        <div id="attendeeBingoCongratsBanner" class="hidden bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 text-gray-950 rounded-xl px-3 py-2 text-center shadow-xs">
+          <p class="text-xs sm:text-sm font-black tracking-tight">🎉 축하! 빙고입니다! 🎉</p>
         </div>
         <div id="bingoWinnersList" class="space-y-2">
           <p class="text-xs text-gray-400 text-center py-3">
-            아직 빙고 달성자가 없습니다. 가장 먼저 빙고를 완성해 보세요!
+            아직 빙고 달성자가 없습니다. 가장 먼저 빙고를 완성해 보세요! (총 5명 당첨 시 종료)
           </p>
         </div>
       </div>
@@ -971,8 +980,8 @@
   <!-- ========================================== -->
   <!-- 운영자 화면 공유용: 현재 빙고 여행지 전광판 모달 -->
   <!-- ========================================== -->
-  <div id="bingoCalloutModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-gradient-to-br from-[#164A5B] via-[#1E5F74] to-[#2E86AB] text-white rounded-3xl border-4 border-amber-400 max-w-md w-full p-6 sm:p-7 shadow-2xl text-center space-y-4">
+  <div id="bingoCalloutModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-gradient-to-br from-[#164A5B] via-[#1E5F74] to-[#2E86AB] text-white rounded-3xl border-4 border-amber-400 max-w-lg w-full p-5 sm:p-6 shadow-2xl text-center space-y-3.5 my-auto">
       <div class="flex items-center justify-between gap-2">
         <div class="inline-flex items-center gap-1.5 bg-amber-400 text-gray-950 text-xs font-black px-3 py-1 rounded-full">
           <span>📣 2026 지구별여행자 빙고게임</span>
@@ -986,13 +995,26 @@
         빙고 게임 호명 대기 중
       </div>
 
-      <div class="bg-white/10 border border-white/25 rounded-2xl py-9 px-4 shadow-inner">
-        <div id="calloutModalCityText" class="text-5xl sm:text-6xl font-black text-amber-300 tracking-tight break-keep transition-transform duration-200">
+      <div class="bg-white/10 border border-white/25 rounded-2xl py-6 sm:py-7 px-4 shadow-inner">
+        <div id="calloutModalCityText" class="text-4xl sm:text-6xl font-black text-amber-300 tracking-tight break-keep transition-transform duration-200">
           대기 중
         </div>
       </div>
 
-      <p class="text-xs text-sky-100">
+      <!-- 빙고 달성자 발생 시 전광판에 실시간 표출되는 축하 & 순위 보드 -->
+      <div id="calloutModalWinnersBox" class="hidden bg-white text-gray-900 rounded-2xl border-2 border-amber-400 p-3.5 shadow-lg text-left space-y-2.5">
+        <div class="bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 text-gray-950 rounded-xl px-3 py-2 text-center shadow-xs">
+          <div id="calloutModalCongratsTitle" class="text-base sm:text-lg font-black tracking-tight">
+            🎊 축하! 빙고입니다! 🎊
+          </div>
+          <div id="calloutModalCongratsSub" class="text-[11px] font-extrabold text-gray-900/90 mt-0.5">
+            선착순 5명 당첨 시 게임이 종료됩니다
+          </div>
+        </div>
+        <div id="calloutModalWinnersList" class="space-y-1.5 max-h-48 overflow-y-auto pr-0.5"></div>
+      </div>
+
+      <p id="calloutModalGuideSub" class="text-xs text-sky-100">
         본인의 빙고판에서 위 여행지를 찾아 여권 스탬프를 찍어주세요!
       </p>
 
@@ -1006,7 +1028,7 @@
 
       <!-- 운영자 전용: 전광판 화면에서 바로 다음 여행지 연속 뽑기 -->
       <div id="calloutModalAdminControls" class="hidden pt-1 space-y-2">
-        <button type="button" id="btnCalloutNextRandomCity" onclick="drawRandomBingoCity()" class="w-full py-4 px-4 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 active:scale-[0.98] transition text-gray-950 text-base sm:text-lg font-black shadow-lg flex items-center justify-center gap-2">
+        <button type="button" id="btnCalloutNextRandomCity" onclick="drawRandomBingoCity()" class="w-full py-3.5 sm:py-4 px-4 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 active:scale-[0.98] transition text-gray-950 text-base sm:text-lg font-black shadow-lg flex items-center justify-center gap-2">
           <span>🎲 다음 여행지 (랜덤 뽑기)</span>
         </button>
         <div class="grid grid-cols-2 gap-2">
@@ -1136,12 +1158,15 @@
     }
 
     // 앱 실시간 데이터 상태
+    const MAX_BINGO_WINNERS = 5;
+
     let appState = {
       candidates: [],   // { id, gender, name, desc, photoBase64, createdAt }
       votes: [],        // { id, deviceId, gender, candidateId }
       wishes: [],       // { id, deviceId, userIdInput, origin, destination, seatNo, createdAt }
       bingoWinners: [], // { id, deviceId, nickname, lines, achievedAt }
       bingoStarted: false, // 운영자가 빙고 게임 시작 버튼을 눌렀는지 여부
+      bingoFinished: false, // 선착순 5명 당첨으로 빙고 게임 종료 여부
       calledCities: [], // 호명된 도시 목록
       settings: {
         revealResults: false,
@@ -1151,6 +1176,7 @@
     };
 
     let isAdminUnlocked = sessionStorage.getItem("jigubyeol_admin_ok") === "1";
+    let lastKnownWinnerCount = 0;
     let compressedPhotoBase64 = "";
     let currentUser = null;
     let db = null;
@@ -1545,17 +1571,24 @@
       const bingoActiveUserLabel = document.getElementById("bingoActiveUserLabel");
       const bingoOverlay = document.getElementById("bingoBoardLockOverlay");
       const waitingBanner = document.getElementById("bingoWaitingStartBanner");
+      const finishedBanner = document.getElementById("bingoFinishedBanner");
       const attendeeCalledBanner = document.getElementById("attendeeCalledCityBanner");
+
+      const sortedWinners = [...appState.bingoWinners].sort((a, b) => (a.achievedAt || 0) - (b.achievedAt || 0));
+      const isFinished = appState.bingoFinished || sortedWinners.length >= MAX_BINGO_WINNERS;
 
       if (bingoLockNotice) bingoLockNotice.classList.toggle("hidden", hasName);
       if (bingoParticipantBar) bingoParticipantBar.classList.toggle("hidden", !hasName);
       if (bingoActiveUserLabel) bingoActiveUserLabel.textContent = name;
       if (bingoOverlay) bingoOverlay.classList.toggle("hidden", hasName);
       if (waitingBanner) {
-        waitingBanner.classList.toggle("hidden", !hasName || appState.bingoStarted || isAdminUnlocked);
+        waitingBanner.classList.toggle("hidden", !hasName || appState.bingoStarted || isFinished || isAdminUnlocked);
+      }
+      if (finishedBanner) {
+        finishedBanner.classList.toggle("hidden", !isFinished);
       }
       if (attendeeCalledBanner) {
-        attendeeCalledBanner.classList.toggle("hidden", !hasName || !appState.bingoStarted);
+        attendeeCalledBanner.classList.toggle("hidden", !hasName || !appState.bingoStarted || isFinished);
         const latestEl = document.getElementById("attendeeLatestCityText");
         const chipsEl = document.getElementById("attendeeCalledHistoryChips");
         if (latestEl) {
@@ -1668,8 +1701,17 @@
     }
 
     async function syncBingoWinnerRecord(nickname, lines, existingAchievedAt = null) {
-      const existing = appState.bingoWinners.find((w) => w.deviceId === deviceId);
-      const achievedAt = existingAchievedAt || (existing ? existing.achievedAt : Date.now());
+      const sortedExisting = [...appState.bingoWinners].sort((a, b) => (a.achievedAt || 0) - (b.achievedAt || 0));
+      const topWinners = sortedExisting.slice(0, MAX_BINGO_WINNERS);
+      const alreadyWinner = topWinners.find((w) => w.deviceId === deviceId);
+
+      // 이미 5명 당첨이 완료된 경우 신규 등록 차단
+      if (!alreadyWinner && (appState.bingoFinished || topWinners.length >= MAX_BINGO_WINNERS)) {
+        showToast("🏁 아쉽지만 선착순 5명 당첨이 완료되어 빙고 게임이 종료되었습니다!");
+        return false;
+      }
+
+      const achievedAt = existingAchievedAt || (alreadyWinner ? alreadyWinner.achievedAt : Date.now());
       const payload = {
         deviceId,
         nickname,
@@ -1685,8 +1727,15 @@
           appState.bingoWinners.push({ id: deviceId, ...payload });
         }
         appState.bingoWinners.sort((a, b) => (a.achievedAt || 0) - (b.achievedAt || 0));
+        if (appState.bingoWinners.length >= MAX_BINGO_WINNERS) {
+          appState.bingoStarted = false;
+          appState.bingoFinished = true;
+          await persistBingoMcState();
+          renderAdminBingoController();
+          updateUserCheckinUI();
+        }
         renderBingoWinners();
-        return;
+        return true;
       }
 
       try {
@@ -1694,12 +1743,22 @@
           doc(db, "artifacts", appId, "public", "data", "party_bingo_winners", deviceId),
           payload
         );
+        const predictedCount = alreadyWinner ? topWinners.length : topWinners.length + 1;
+        if (predictedCount >= MAX_BINGO_WINNERS && !appState.bingoFinished) {
+          appState.bingoStarted = false;
+          appState.bingoFinished = true;
+          await persistBingoMcState();
+          renderAdminBingoController();
+          updateUserCheckinUI();
+        }
+        return true;
       } catch (err) {
         console.error("빙고 달성자 등록 오류:", err);
+        return false;
       }
     }
 
-    function handleBingoAchievement(lines) {
+    async function handleBingoAchievement(lines) {
       const nickname = getRegisteredUserName();
 
       if (!nickname) {
@@ -1710,11 +1769,13 @@
         return;
       }
 
-      syncBingoWinnerRecord(nickname, lines);
-      showToast(`🎊 [${nickname}] 님 ${lines}줄 빙고 달성! 하단 명단에 자동 등록되었습니다!`);
+      const saved = await syncBingoWinnerRecord(nickname, lines);
+      if (saved) {
+        showToast(`🎊 축하! 빙고입니다! [${nickname}] 님이 당첨자 명단에 등록되었습니다!`);
+      }
     }
 
-    document.getElementById("btnConfirmWinnerId").addEventListener("click", () => {
+    document.getElementById("btnConfirmWinnerId").addEventListener("click", async () => {
       const inputEl = document.getElementById("bingoModalWinnerIdInput");
       const nick = inputEl.value.trim();
       if (!nick) {
@@ -1727,8 +1788,10 @@
       document.getElementById("bingoWinnerIdModal").classList.add("hidden");
 
       const lines = Math.max(1, bingoState.pendingLines || calculateBingoLines());
-      syncBingoWinnerRecord(nick, lines);
-      showToast(`🎊 [${nick}] 님 ${lines}줄 빙고 달성! 하단 명단에 자동 등록되었습니다!`);
+      const saved = await syncBingoWinnerRecord(nick, lines);
+      if (saved) {
+        showToast(`🎊 축하! 빙고입니다! [${nick}] 님이 당첨자 명단에 등록되었습니다!`);
+      }
     });
 
     document.getElementById("bingoModalWinnerIdInput").addEventListener("keydown", (e) => {
@@ -1738,42 +1801,68 @@
     function renderBingoWinners() {
       const listEl = document.getElementById("bingoWinnersList");
       const badgeEl = document.getElementById("bingoWinnerCountBadge");
+      const congratsBannerEl = document.getElementById("attendeeBingoCongratsBanner");
       if (!listEl || !badgeEl) return;
 
-      const sorted = [...appState.bingoWinners].sort((a, b) => (a.achievedAt || 0) - (b.achievedAt || 0));
-      badgeEl.textContent = `달성 ${sorted.length}명`;
+      const sorted = [...appState.bingoWinners]
+        .sort((a, b) => (a.achievedAt || 0) - (b.achievedAt || 0))
+        .slice(0, MAX_BINGO_WINNERS);
+      const isFinished = appState.bingoFinished || sorted.length >= MAX_BINGO_WINNERS;
+
+      badgeEl.textContent = isFinished
+        ? `당첨 ${sorted.length} / ${MAX_BINGO_WINNERS}명 (종료)`
+        : `당첨 ${sorted.length} / ${MAX_BINGO_WINNERS}명`;
+
+      if (congratsBannerEl) {
+        congratsBannerEl.classList.toggle("hidden", sorted.length === 0);
+        if (sorted.length > 0) {
+          const latestWinner = sorted[sorted.length - 1];
+          congratsBannerEl.innerHTML = isFinished
+            ? `<p class="text-xs sm:text-sm font-black tracking-tight">🎊 축하! 빙고입니다! 선착순 5명 당첨 완료 (게임 종료) 🎊</p>`
+            : `<p class="text-xs sm:text-sm font-black tracking-tight">🎉 축하! 빙고입니다! (${sorted.length}위: ${latestWinner.nickname}) 🎉</p>`;
+        }
+      }
+
+      if (sorted.length > lastKnownWinnerCount && isAdminUnlocked) {
+        const calloutModal = document.getElementById("bingoCalloutModal");
+        if (calloutModal && !calloutModal.classList.contains("hidden")) {
+          launchConfetti();
+        }
+      }
+      lastKnownWinnerCount = sorted.length;
 
       if (sorted.length === 0) {
         listEl.innerHTML = `
           <p class="text-xs text-gray-400 text-center py-3">
-            아직 빙고 달성자가 없습니다. 가장 먼저 빙고를 완성해 보세요!
+            아직 빙고 달성자가 없습니다. 가장 먼저 빙고를 완성해 보세요! (총 5명 당첨 시 종료)
           </p>
         `;
-        return;
+      } else {
+        listEl.innerHTML = sorted.map((w, idx) => {
+          const rank = idx + 1;
+          const medal = rank === 1 ? "🥇 1위" : rank === 2 ? "🥈 2위" : rank === 3 ? "🥉 3위" : `${rank}위`;
+          const rowStyle = rank === 1
+            ? "bg-amber-50 border-amber-300"
+            : "bg-[#FAF8F5] border-[#E8E2D9]";
+          const timeStr = w.achievedAt
+            ? new Date(w.achievedAt).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", second: "2-digit" })
+            : "";
+          return `
+            <div class="flex items-center justify-between rounded-xl border ${rowStyle} px-3 py-2.5 gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-xs font-black ${rank === 1 ? 'text-[#B45309]' : 'text-[#1E5F74]'} flex-shrink-0">${medal}</span>
+                <span class="text-sm font-extrabold text-gray-900 truncate">${w.nickname}</span>
+              </div>
+              <div class="flex items-center gap-1.5 flex-shrink-0">
+                <span class="text-[11px] font-extrabold bg-[#1E5F74] text-white px-2 py-0.5 rounded-full">${w.lines || 1}줄 빙고</span>
+                ${timeStr ? `<span class="text-[10px] font-mono text-gray-400">${timeStr}</span>` : ""}
+              </div>
+            </div>
+          `;
+        }).join("");
       }
 
-      listEl.innerHTML = sorted.map((w, idx) => {
-        const rank = idx + 1;
-        const medal = rank === 1 ? "🥇 1위" : rank === 2 ? "🥈 2위" : rank === 3 ? "🥉 3위" : `${rank}위`;
-        const rowStyle = rank === 1
-          ? "bg-amber-50 border-amber-300"
-          : "bg-[#FAF8F5] border-[#E8E2D9]";
-        const timeStr = w.achievedAt
-          ? new Date(w.achievedAt).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", second: "2-digit" })
-          : "";
-        return `
-          <div class="flex items-center justify-between rounded-xl border ${rowStyle} px-3 py-2.5 gap-2">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="text-xs font-black ${rank === 1 ? 'text-[#B45309]' : 'text-[#1E5F74]'} flex-shrink-0">${medal}</span>
-              <span class="text-sm font-extrabold text-gray-900 truncate">${w.nickname}</span>
-            </div>
-            <div class="flex items-center gap-1.5 flex-shrink-0">
-              <span class="text-[11px] font-extrabold bg-[#1E5F74] text-white px-2 py-0.5 rounded-full">${w.lines || 1}줄 빙고</span>
-              ${timeStr ? `<span class="text-[10px] font-mono text-gray-400">${timeStr}</span>` : ""}
-            </div>
-          </div>
-        `;
-      }).join("");
+      syncBingoCalloutModalUI(false);
     }
 
     function renderBingo() {
@@ -1844,6 +1933,12 @@
       }
       const cell = bingoState.cells[idx];
       if (!cell || cell.isFree) return;
+
+      const sortedWinners = [...appState.bingoWinners].sort((a, b) => (a.achievedAt || 0) - (b.achievedAt || 0));
+      if (appState.bingoFinished || sortedWinners.length >= MAX_BINGO_WINNERS) {
+        showToast("🏁 선착순 5명 당첨이 완료되어 빙고 게임이 종료되었습니다!");
+        return;
+      }
 
       if (!appState.bingoStarted) {
         showToast("⏳ 운영자가 빙고 게임을 시작하면 선택할 수 있습니다!");
@@ -2459,25 +2554,89 @@
       const adminControlsEl = document.getElementById("calloutModalAdminControls");
       const defaultCloseBtn = document.getElementById("calloutModalDefaultCloseBtn");
       const nextBtn = document.getElementById("btnCalloutNextRandomCity");
+      const winnersBoxEl = document.getElementById("calloutModalWinnersBox");
+      const winnersListEl = document.getElementById("calloutModalWinnersList");
+      const congratsTitleEl = document.getElementById("calloutModalCongratsTitle");
+      const congratsSubEl = document.getElementById("calloutModalCongratsSub");
+      const guideSubEl = document.getElementById("calloutModalGuideSub");
+
+      const sortedWinners = [...appState.bingoWinners]
+        .sort((a, b) => (a.achievedAt || 0) - (b.achievedAt || 0))
+        .slice(0, MAX_BINGO_WINNERS);
+      const isFinished = appState.bingoFinished || sortedWinners.length >= MAX_BINGO_WINNERS;
 
       if (orderEl) {
-        orderEl.textContent =
-          appState.calledCities.length > 0
-            ? `제 ${appState.calledCities.length}번째 호명 여행지`
-            : "빙고 게임 호명 대기 중";
+        orderEl.textContent = isFinished
+          ? "🏁 선착순 5명 빙고 당첨 완료 · 게임 종료"
+          : appState.calledCities.length > 0
+          ? `제 ${appState.calledCities.length}번째 호명 여행지`
+          : "빙고 게임 호명 대기 중";
       }
       if (countBadgeEl) {
-        countBadgeEl.textContent = `${appState.calledCities.length} / ${WORLD_CITIES.length}`;
+        countBadgeEl.textContent = `당첨 ${sortedWinners.length}/${MAX_BINGO_WINNERS}명 · ${appState.calledCities.length}/50`;
       }
       if (cityEl) {
-        cityEl.textContent = latest;
-        if (animatePop) {
+        cityEl.textContent = isFinished ? "게임 종료" : latest;
+        if (animatePop && !isFinished) {
           cityEl.classList.remove("scale-110");
           void cityEl.offsetWidth;
           cityEl.classList.add("scale-110");
           setTimeout(() => cityEl.classList.remove("scale-110"), 220);
         }
       }
+      if (guideSubEl) {
+        guideSubEl.textContent = isFinished
+          ? "선착순 5명의 빙고 당첨자가 모두 탄생하여 게임이 종료되었습니다!"
+          : "본인의 빙고판에서 위 여행지를 찾아 여권 스탬프를 찍어주세요!";
+      }
+
+      if (winnersBoxEl && winnersListEl) {
+        if (sortedWinners.length === 0) {
+          winnersBoxEl.classList.add("hidden");
+        } else {
+          winnersBoxEl.classList.remove("hidden");
+          if (congratsTitleEl) {
+            congratsTitleEl.textContent = isFinished
+              ? "🎊 축하! 빙고입니다! (5명 당첨 게임 종료) 🎊"
+              : "🎊 축하! 빙고입니다! 🎊";
+          }
+          if (congratsSubEl) {
+            congratsSubEl.textContent = isFinished
+              ? "영예의 빙고 당첨자 5명이 모두 확정되었습니다!"
+              : `현재 ${sortedWinners.length}명 당첨 (총 ${MAX_BINGO_WINNERS}명 당첨 시 게임 종료)`;
+          }
+          winnersListEl.innerHTML = sortedWinners
+            .map((w, idx) => {
+              const rank = idx + 1;
+              const medal = rank === 1 ? "🥇 1위" : rank === 2 ? "🥈 2위" : rank === 3 ? "🥉 3위" : `${rank}위`;
+              const rowClass =
+                rank === 1
+                  ? "bg-amber-50 border-amber-300"
+                  : "bg-[#FAF8F5] border-[#E8E2D9]";
+              const timeStr = w.achievedAt
+                ? new Date(w.achievedAt).toLocaleTimeString("ko-KR", {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit"
+                  })
+                : "";
+              return `
+                <div class="flex items-center justify-between rounded-xl border ${rowClass} px-3 py-2 gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="text-xs sm:text-sm font-black ${rank === 1 ? "text-[#B45309]" : "text-[#1E5F74]"} flex-shrink-0">${medal}</span>
+                    <span class="text-sm sm:text-base font-black text-gray-900 truncate">${w.nickname}</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 flex-shrink-0">
+                    <span class="text-[11px] font-extrabold bg-[#1E5F74] text-white px-2 py-0.5 rounded-full">${w.lines || 1}줄 빙고</span>
+                    ${timeStr ? `<span class="text-[10px] font-mono text-gray-400">${timeStr}</span>` : ""}
+                  </div>
+                </div>
+              `;
+            })
+            .join("");
+        }
+      }
+
       if (historyEl) {
         if (appState.calledCities.length === 0) {
           historyEl.innerHTML = `<span class="text-sky-200/70 text-[11px]">아래 '다음 여행지' 버튼을 눌러 첫 여행지를 뽑아주세요.</span>`;
@@ -2499,15 +2658,27 @@
       }
       if (nextBtn) {
         const remainingCount = WORLD_CITIES.filter((c) => !appState.calledCities.includes(c)).length;
-        if (remainingCount === 0) {
+        if (isFinished) {
+          nextBtn.disabled = true;
+          nextBtn.className = "w-full py-3.5 sm:py-4 px-4 rounded-2xl bg-gray-400 text-gray-900 text-base font-black shadow-inner cursor-not-allowed flex items-center justify-center gap-2";
+          nextBtn.innerHTML = `<span>🏁 5명 당첨 완료 · 게임 종료</span>`;
+        } else if (remainingCount === 0) {
+          nextBtn.disabled = true;
+          nextBtn.className = "w-full py-3.5 sm:py-4 px-4 rounded-2xl bg-gray-400 text-gray-900 text-base font-black shadow-inner cursor-not-allowed flex items-center justify-center gap-2";
           nextBtn.innerHTML = `<span>🏁 50개 여행지 호명 완료</span>`;
         } else {
+          nextBtn.disabled = false;
+          nextBtn.className = "w-full py-3.5 sm:py-4 px-4 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 active:scale-[0.98] transition text-gray-950 text-base sm:text-lg font-black shadow-lg flex items-center justify-center gap-2";
           nextBtn.innerHTML = `<span>🎲 다음 여행지 (남은 ${remainingCount}곳)</span>`;
         }
       }
     }
 
     window.openBingoCalloutModal = function() {
+      if (!isAdminUnlocked) {
+        showToast("운영자 전용 전광판입니다.");
+        return;
+      }
       syncBingoCalloutModalUI(false);
       document.getElementById("bingoCalloutModal").classList.remove("hidden");
     };
@@ -2540,6 +2711,7 @@
         "jigubyeol_local_bingo_mc",
         JSON.stringify({
           bingoStarted: appState.bingoStarted,
+          bingoFinished: appState.bingoFinished,
           calledCities: appState.calledCities
         })
       );
@@ -2547,6 +2719,7 @@
         try {
           await setDoc(doc(db, "artifacts", appId, "public", "data", "party_settings", "bingo_mc"), {
             bingoStarted: appState.bingoStarted,
+            bingoFinished: appState.bingoFinished,
             calledCities: appState.calledCities,
             updatedAt: Date.now()
           });
@@ -2558,7 +2731,12 @@
 
     window.startBingoGameByAdmin = async function() {
       if (!isAdminUnlocked) return;
+      if (appState.bingoFinished || appState.bingoWinners.length >= MAX_BINGO_WINNERS) {
+        showToast("이미 5명 당첨이 완료된 상태입니다. 새 게임을 하시려면 '게임 초기화'를 눌러주세요.");
+        return;
+      }
       appState.bingoStarted = true;
+      appState.bingoFinished = false;
       renderAdminBingoController();
       updateUserCheckinUI();
       renderAdminPanel();
@@ -2580,6 +2758,10 @@
 
     window.selectAdminBingoCity = async function(cityName) {
       if (!isAdminUnlocked) return;
+      if (appState.bingoFinished || appState.bingoWinners.length >= MAX_BINGO_WINNERS) {
+        showToast("🏁 이미 선착순 5명 당첨이 완료되어 빙고 게임이 종료되었습니다!");
+        return;
+      }
       const cleanCity = (cityName || "").trim();
       if (!cleanCity) return;
 
@@ -2630,6 +2812,10 @@
 
     window.drawRandomBingoCity = async function() {
       if (!isAdminUnlocked) return;
+      if (appState.bingoFinished || appState.bingoWinners.length >= MAX_BINGO_WINNERS) {
+        showToast("🏁 선착순 5명 당첨 완료로 빙고 게임이 종료되었습니다!");
+        return;
+      }
       const remaining = WORLD_CITIES.filter((c) => !appState.calledCities.includes(c));
       if (remaining.length === 0) {
         showToast("50개 도시가 모두 호명되었습니다!");
@@ -2643,8 +2829,10 @@
       if (!isAdminUnlocked) return;
       const prevWinners = [...appState.bingoWinners];
       appState.bingoStarted = false;
+      appState.bingoFinished = false;
       appState.calledCities = [];
       appState.bingoWinners = [];
+      lastKnownWinnerCount = 0;
       renderAdminBingoController();
       updateUserCheckinUI();
       renderAdminPanel();
@@ -2676,7 +2864,17 @@
 
       const startBox = document.getElementById("adminBingoStartBox");
       if (startBox) {
-        if (!appState.bingoStarted) {
+        const isFinished = appState.bingoFinished || appState.bingoWinners.length >= MAX_BINGO_WINNERS;
+        if (isFinished) {
+          startBox.innerHTML = `
+            <div class="flex items-center justify-between bg-amber-50 border border-amber-300 rounded-xl px-3.5 py-2.5 gap-2">
+              <span class="text-xs sm:text-sm font-extrabold text-amber-900">🏁 선착순 5명 빙고 당첨 완료 · 게임 종료됨</span>
+              <button type="button" onclick="resetBingoGameByAdmin()" class="flex-shrink-0 bg-[#1E5F74] text-white text-[11px] font-extrabold px-2.5 py-1 rounded-lg">
+                🔄 새 게임 초기화
+              </button>
+            </div>
+          `;
+        } else if (!appState.bingoStarted) {
           startBox.innerHTML = `
             <button type="button" onclick="startBingoGameByAdmin()" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:opacity-95 active:scale-[0.99] transition text-white text-sm font-extrabold shadow-md flex items-center justify-center gap-2">
               <span>🚀 빙고 게임 시작하기 (참석자 전체 오픈)</span>
@@ -3082,6 +3280,7 @@
         const localBingoMc = JSON.parse(localStorage.getItem("jigubyeol_local_bingo_mc") || "null");
         if (localBingoMc) {
           appState.bingoStarted = Boolean(localBingoMc.bingoStarted);
+          appState.bingoFinished = Boolean(localBingoMc.bingoFinished);
           appState.calledCities = Array.isArray(localBingoMc.calledCities) ? localBingoMc.calledCities : [];
         }
       } catch (e) {}
@@ -3169,7 +3368,16 @@
             collection(db, "artifacts", appId, "public", "data", "party_bingo_winners"),
             (snap) => {
               appState.bingoWinners = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+              if (appState.bingoWinners.length >= MAX_BINGO_WINNERS && !appState.bingoFinished) {
+                appState.bingoStarted = false;
+                appState.bingoFinished = true;
+                if (isAdminUnlocked) {
+                  persistBingoMcState();
+                }
+              }
               renderBingoWinners();
+              renderAdminBingoController();
+              updateUserCheckinUI();
             },
             (err) => console.error("빙고 달성자 구독 오류:", err)
           );
@@ -3197,6 +3405,7 @@
               if (docSnap.exists()) {
                 const data = docSnap.data();
                 appState.bingoStarted = Boolean(data.bingoStarted);
+                appState.bingoFinished = Boolean(data.bingoFinished);
                 appState.calledCities = Array.isArray(data.calledCities) ? data.calledCities : [];
                 renderAdminBingoController();
                 updateUserCheckinUI();
