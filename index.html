@@ -207,7 +207,7 @@
           <h2 class="text-sm font-black text-slate-900">당신의 이름이나 아이디를 적어주세요</h2>
           <span class="text-[10px] font-bold bg-red-100 text-red-700 px-2 py-0.5 rounded-full">필수 참여 등록</span>
         </div>
-        <p class="text-xs text-slate-500 mb-2.5">입력하신 이름(아이디)으로 <strong>여행 빙고게임</strong>과 <strong>2027 희망 여행지 보딩패스</strong>에 참여할 수 있습니다.</p>
+        <p class="text-xs text-slate-500 mb-2.5">입력하신 이름(아이디)으로 <strong>여행 빙고</strong>, <strong>연타게임</strong>, <strong>2027 보딩패스</strong>에 참여할 수 있습니다.</p>
         <form id="memberCheckinForm" class="flex items-center gap-2 w-full">
           <input
             id="globalMemberInput"
@@ -264,8 +264,8 @@
 
     <!-- ==================== TAB 1: HOME (행사 순서) ==================== -->
     <section id="tab-schedule" class="space-y-4">
-      <!-- 빠른 실행 카드 -->
-      <div class="grid grid-cols-3 gap-2">
+      <!-- 빠른 실행 카드 (4칸 반응형) -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
         <button type="button" onclick="switchTab('vote')" class="bg-white hover:bg-rose-50 active:scale-95 transition rounded-2xl p-3 shadow-xs border border-slate-200 text-center">
           <div class="text-xl mb-1">👑</div>
           <div class="text-xs font-black text-slate-800">베스트드레서</div>
@@ -275,6 +275,11 @@
           <div class="text-xl mb-1">🎯</div>
           <div class="text-xs font-black text-slate-800">여행 빙고게임</div>
           <div class="text-[10px] text-emerald-600 font-bold mt-0.5">시작하기 →</div>
+        </button>
+        <button type="button" onclick="switchTab('tapgame')" class="bg-white hover:bg-amber-50 active:scale-95 transition rounded-2xl p-3 shadow-xs border border-slate-200 text-center">
+          <div class="text-xl mb-1">⚡</div>
+          <div class="text-xs font-black text-slate-800">연타게임</div>
+          <div class="text-[10px] text-amber-600 font-bold mt-0.5">도전하기 →</div>
         </button>
         <button type="button" onclick="switchTab('wish2027')" class="bg-white hover:bg-sky-50 active:scale-95 transition rounded-2xl p-3 shadow-xs border border-slate-200 text-center">
           <div class="text-xl mb-1">✈️</div>
@@ -440,6 +445,94 @@
       </div>
     </section>
 
+    <!-- ==================== TAB 3-2: 휴대폰 연타게임 ==================== -->
+    <section id="tab-tapgame" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-black bg-red-100 text-red-700 px-2 py-0.5 rounded-full">REAL-TIME TAP BATTLE</span>
+            <h2 class="text-base font-black text-slate-900 mt-1">⚡ 지구별 로고 연타게임</h2>
+            <p class="text-xs text-slate-500">10초 카운트다운 뒤 15초 동안 지구별여행자 로고를 연타하세요!</p>
+          </div>
+          <span id="tapGameBadge" class="text-[11px] font-black bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full flex-shrink-0">대기 중</span>
+        </div>
+
+        <!-- 단계 1: 10초 카운트다운 화면 -->
+        <div id="tapCountdownStage" class="hidden rounded-2xl bg-gradient-to-br from-slate-900 via-red-950 to-slate-900 text-white p-6 text-center space-y-2 border-2 border-amber-400/70 shadow-lg">
+          <div class="text-xs font-black tracking-wider text-amber-300 uppercase">GET READY · 시작 카운트다운</div>
+          <div id="tapCountdownNumber" class="text-6xl font-black text-amber-300 tabular-nums py-1 drop-shadow">10</div>
+          <p class="text-xs text-amber-100 font-bold">0이 되면 중앙에 지구별 로고가 등장합니다! 손가락을 준비하세요!</p>
+        </div>
+
+        <!-- 단계 2: 15초 연타 스테이지 -->
+        <div id="tapActiveStage" class="hidden rounded-2xl bg-gradient-to-b from-red-50 to-amber-50/70 border-2 border-red-400 p-4 text-center space-y-3 shadow-inner">
+          <div class="flex items-center justify-between text-xs font-black">
+            <span class="bg-red-700 text-white px-2.5 py-1 rounded-full tabular-nums">⏱️ 남은 시간: <span id="tapRemainingSec">15.0</span>초</span>
+            <span class="text-slate-700 truncate ml-2">참여자: <span id="tapPlayerNameLabel" class="text-blue-600">미등록</span></span>
+          </div>
+
+          <div class="bg-amber-400 text-slate-950 font-black text-sm py-2 px-3 rounded-xl shadow-xs">
+            🔥 로고를 연타해주세요! 🔥
+          </div>
+
+          <!-- 중앙 지구별여행자 로고 연타 버튼 -->
+          <div class="flex flex-col items-center justify-center py-1">
+            <button
+              id="btnTapEarthLogo"
+              type="button"
+              onpointerdown="handleEarthTap(event)"
+              class="w-36 h-36 sm:w-40 sm:h-40 rounded-full bg-white border-4 border-red-600 shadow-xl flex items-center justify-center p-2 transition-transform duration-75 active:scale-90 select-none touch-manipulation cursor-pointer"
+              aria-label="지구별여행자 로고 연타하기"
+            >
+              <img
+                src="./logo.png"
+                alt="지구별여행자 로고"
+                class="w-full h-full object-cover rounded-full pointer-events-none select-none"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div style="display:none;" class="w-full h-full items-center justify-center bg-white rounded-full p-2 pointer-events-none">
+                <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="50" cy="50" r="44" fill="#5da3a6" stroke="#1e5c68" stroke-width="4" />
+                  <path d="M26 30 C35 20, 48 22, 46 36 C44 46, 30 48, 24 40 Z" fill="#fdfbf0" stroke="#1e5c68" stroke-width="2.5" />
+                  <path d="M54 22 C70 20, 82 32, 76 46 C68 54, 56 46, 54 34 Z" fill="#fdfbf0" stroke="#1e5c68" stroke-width="2.5" />
+                  <path d="M46 54 C60 52, 72 62, 66 78 C58 84, 46 78, 44 66 Z" fill="#fdfbf0" stroke="#1e5c68" stroke-width="2.5" />
+                  <path d="M24 54 C34 56, 38 68, 32 78 C24 76, 18 64, 24 54 Z" fill="#fdfbf0" stroke="#1e5c68" stroke-width="2.5" />
+                </svg>
+              </div>
+            </button>
+          </div>
+
+          <!-- 내 휴대폰 실시간 연타 숫자 표시 -->
+          <div class="bg-white rounded-2xl p-3 border border-red-200 shadow-xs">
+            <div class="text-[11px] font-bold text-slate-500">내 휴대폰 연타 횟수</div>
+            <div id="myLiveTapCount" class="text-4xl font-black text-red-700 tabular-nums mt-0.5">0<span class="text-base font-bold text-slate-600 ml-1">회</span></div>
+          </div>
+        </div>
+
+        <!-- 대기 / 종료 안내 박스 -->
+        <div id="tapIdleStage" class="rounded-2xl bg-slate-50 border border-dashed border-slate-300 p-5 text-center space-y-2">
+          <div class="text-3xl">👆🌍</div>
+          <div id="tapIdleHeading" class="text-sm font-black text-slate-900">운영자가 연타게임을 시작하면 10초 카운트다운이 시작됩니다!</div>
+          <p class="text-xs text-slate-500">상단 체크인에 등록한 이름(아이디)으로 자동 기록되며, 15초 종료 후 1~5위 순위가 공개됩니다.</p>
+          <div class="pt-1">
+            <span class="text-xs font-bold text-slate-600">내 기록: </span>
+            <span id="myLastTapSummary" class="text-xs font-black text-blue-600">아직 기록 없음</span>
+          </div>
+        </div>
+
+        <!-- 연타게임 순위 영역 (1~5위) -->
+        <div id="tapRankingSection" class="pt-3 border-t border-slate-200 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 id="tapRankingTitle" class="text-sm font-black text-slate-900">🏆 연타게임 순위</h3>
+            <span id="tapParticipantsCountBadge" class="text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-0.5 rounded-full">참가 0명</span>
+          </div>
+          <div id="tapRankingList" class="space-y-2">
+            <p class="text-xs text-slate-400 text-center py-3">아직 집계된 연타게임 기록이 없습니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== TAB 4: 2027 내가 가고 싶은 여행지는? ==================== -->
     <section id="tab-wish2027" class="hidden space-y-4">
       <!-- 운영자 전용 통계 & 명단 보드 -->
@@ -524,24 +617,28 @@
 
   </main>
 
-  <!-- ==================== 하단 고정 내비게이션 바 ==================== -->
+  <!-- ==================== 하단 고정 내비게이션 바 (5칸: 여행 빙고 옆에 연타게임 배치) ==================== -->
   <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 shadow-lg">
-    <div class="max-w-lg mx-auto grid grid-cols-4">
+    <div class="max-w-lg mx-auto grid grid-cols-5">
       <button type="button" data-tab="schedule" onclick="switchTab('schedule')" class="nav-btn py-2.5 flex flex-col items-center justify-center gap-0.5 text-red-700 font-black">
         <span class="text-base">🏠</span>
-        <span class="text-[11px]">HOME</span>
+        <span class="text-[10px]">HOME</span>
       </button>
       <button type="button" data-tab="vote" onclick="switchTab('vote')" class="nav-btn py-2.5 flex flex-col items-center justify-center gap-0.5 text-slate-500 font-bold">
         <span class="text-base">👑</span>
-        <span class="text-[11px]">베스트드레서</span>
+        <span class="text-[10px]">베스트드레서</span>
       </button>
       <button type="button" data-tab="bingo" onclick="switchTab('bingo')" class="nav-btn py-2.5 flex flex-col items-center justify-center gap-0.5 text-slate-500 font-bold">
         <span class="text-base">🎯</span>
-        <span class="text-[11px]">여행 빙고</span>
+        <span class="text-[10px]">여행 빙고</span>
+      </button>
+      <button type="button" data-tab="tapgame" onclick="switchTab('tapgame')" class="nav-btn py-2.5 flex flex-col items-center justify-center gap-0.5 text-slate-500 font-bold">
+        <span class="text-base">⚡</span>
+        <span class="text-[10px]">연타게임</span>
       </button>
       <button type="button" data-tab="wish2027" onclick="switchTab('wish2027')" class="nav-btn py-2.5 flex flex-col items-center justify-center gap-0.5 text-slate-500 font-bold">
         <span class="text-base">✈️</span>
-        <span class="text-[11px]">2027 여행지</span>
+        <span class="text-[10px]">2027 여행지</span>
       </button>
     </div>
   </nav>
@@ -607,10 +704,27 @@
           <div id="adminCandidateList" class="space-y-2"></div>
         </div>
 
-        <!-- 3. 2027 희망 여행지 보딩패스 확인 -->
+        <!-- 3. 지구별 로고 연타게임 스타트 & 초기화 -->
+        <div class="space-y-2.5 pt-4 border-t border-slate-200">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-xs font-black text-slate-900 uppercase tracking-wider">3. ⚡ 지구별 로고 연타게임 제어</h4>
+            <span id="adminTapStatusLabel" class="text-[11px] font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full">대기 중</span>
+          </div>
+          <p class="text-[11px] text-slate-500">스타트를 누르면 10초 카운트다운 후 15초 동안 로고 연타가 진행되며 종료 시 1~5위가 공개됩니다.</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btnStartTapGameAdmin" type="button" onclick="startTapGameByAdmin()" class="bg-red-700 hover:bg-red-800 active:scale-95 text-white font-black text-xs py-2.5 px-3 rounded-xl shadow transition">
+              🚀 연타게임 스타트
+            </button>
+            <button type="button" onclick="resetTapGameByAdmin()" class="bg-slate-200 hover:bg-slate-300 active:scale-95 text-slate-800 font-black text-xs py-2.5 px-3 rounded-xl transition">
+              🔄 연타게임 초기화
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. 2027 희망 여행지 보딩패스 확인 -->
         <div class="space-y-2 pt-4 border-t border-slate-200">
           <div class="flex items-center justify-between gap-2">
-            <h4 class="text-xs font-black text-slate-900 uppercase tracking-wider">3. 2027 희망 여행지 보딩패스 확인</h4>
+            <h4 class="text-xs font-black text-slate-900 uppercase tracking-wider">4. 2027 희망 여행지 보딩패스 확인</h4>
             <button type="button" onclick="confirmAdminAction('wishPasses')" class="text-[11px] font-black text-rose-600 hover:bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-lg transition">
               🗑️ 보딩패스 일괄삭제
             </button>
@@ -619,10 +733,10 @@
           <div id="adminModalWishList" class="space-y-2"></div>
         </div>
 
-        <!-- 4. 전체 기능 초기화 -->
+        <!-- 5. 전체 기능 초기화 -->
         <div class="space-y-2 pt-4 border-t border-slate-200">
-          <h4 class="text-xs font-black text-rose-700 uppercase tracking-wider">4. 송년회 전체 기능 초기화</h4>
-          <p class="text-[11px] text-slate-500">행사 순서(1부), 베스트드레서 후보·투표, 빙고게임, 2027 보딩패스 데이터를 모두 초기 상태로 되돌립니다.</p>
+          <h4 class="text-xs font-black text-rose-700 uppercase tracking-wider">5. 송년회 전체 기능 초기화</h4>
+          <p class="text-[11px] text-slate-500">행사 순서(1부), 베스트드레서 후보·투표, 빙고게임, 연타게임, 2027 보딩패스 데이터를 모두 초기 상태로 되돌립니다.</p>
           <button type="button" onclick="confirmAdminAction('all')" class="w-full bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-black text-xs py-3 rounded-xl shadow transition">
             ⚠️ 전체 기능 초기화 (모든 데이터 삭제)
           </button>
@@ -872,7 +986,7 @@
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // ==================== 1. Firebase 설정 (yearandparty 프로젝트 연동) ====================
+    // ==================== 1. Firebase 설정 (yearandparty 기본 + Canvas 환경 우선) ====================
     const CUSTOM_FIREBASE_CONFIG = {
       apiKey: "AIzaSyB6PLVlo2DnJB3GDXq7bko5q5MzM24OhYY",
       authDomain: "yearandparty.firebaseapp.com",
@@ -913,7 +1027,7 @@
       { id: 2, time: '18:30', title: '개회사 및 모임장 인사말', subtitle: '2026 지구별여행자 송년회 공식 오픈' },
       { id: 3, time: '18:45', title: '2026년 여행 결산 & 우수회원 시상', subtitle: '한 해 동안 누빈 54회 여정 리캡 및 시상식' },
       { id: 4, time: '19:15', title: '저녁 식사 및 건배 제의', subtitle: '자유로운 네트워킹과 만찬 타임' },
-      { id: 5, time: '20:00', title: '레크리에이션 ① 여행 퀴즈 & 미니게임', subtitle: '테이블별 단합 여행 상식 퀴즈' },
+      { id: 5, time: '20:00', title: '레크리에이션 ① 여행 퀴즈 & 연타게임', subtitle: '테이블별 여행 상식 퀴즈 및 휴대폰 연타 대결' },
       { id: 6, time: '20:30', title: '레크리에이션 ② 전세계 50개 나라 빙고', subtitle: '선착순 5명! 실시간 모바일 빙고 대결' },
       { id: 7, time: '21:00', title: '2027 내가 가고 싶은 여행지 토크', subtitle: '새해 버킷리스트 보딩패스 발권 및 공유' },
       { id: 8, time: '21:20', title: '베스트드레서 결과 발표 & 럭키드로우', subtitle: '남녀 베스트드레서 시상 및 경품 추첨' },
@@ -962,6 +1076,14 @@
         calledCountries: [],
         winners: []
       },
+      tapGame: {
+        roundId: 0,
+        status: 'idle', // 'idle' | 'countdown' | 'playing' | 'finished'
+        startAt: 0,
+        playStartAt: 0,
+        playEndAt: 0,
+        scores: {} // { [deviceId]: { deviceId, name, count, updatedAt } }
+      },
       wishPasses: []
     };
 
@@ -974,7 +1096,10 @@
       bingoMarks: [],
       bingoEditMode: false,
       selectedEditCell: null,
-      currentPassIndex: 0
+      currentPassIndex: 0,
+      myTapCount: 0,
+      myTapRoundId: 0,
+      lastSubmittedTapCount: 0
     };
 
     // ==================== 4. 초기 로컬 빙고판 생성 ====================
@@ -1055,6 +1180,30 @@
               };
               appState.wishPasses = Array.isArray(data.wishPasses) ? data.wishPasses : [];
 
+              // 연타게임 상태 동기화 (빙고 초기화와 독립적으로 관리)
+              const rawTap = data.tapGame || {};
+              appState.tapGame = {
+                roundId: Number(rawTap.roundId || 0),
+                status: rawTap.status || 'idle',
+                startAt: Number(rawTap.startAt || 0),
+                playStartAt: Number(rawTap.playStartAt || 0),
+                playEndAt: Number(rawTap.playEndAt || 0),
+                scores: (rawTap.scores && typeof rawTap.scores === 'object') ? rawTap.scores : {}
+              };
+
+              if (appState.tapGame.roundId !== uiState.myTapRoundId) {
+                uiState.myTapRoundId = appState.tapGame.roundId;
+                uiState.myTapCount = 0;
+                uiState.lastSubmittedTapCount = 0;
+              } else if (
+                appState.tapGame.status === 'idle' &&
+                Object.keys(appState.tapGame.scores).length === 0
+              ) {
+                uiState.myTapCount = 0;
+                uiState.lastSubmittedTapCount = 0;
+              }
+
+              // 빙고만 초기화되었을 때는 빙고 마크만 리셋 (연타게임은 건드리지 않음)
               if (!appState.bingo.started && appState.bingo.calledCountries.length === 0 && uiState.bingoMarks.length > 1) {
                 uiState.bingoMarks = [12];
                 saveLocalBingo();
@@ -1133,6 +1282,7 @@
       localStorage.setItem(STORAGE_KEY_USER, val);
       renderCheckinUI();
       renderWish2027Tab();
+      renderTapGameTab();
       showToast(`환영합니다, ${val} 님! 체크인이 완료되었습니다.`);
     });
 
@@ -1147,7 +1297,7 @@
     // ==================== 7. 탭 전환 & 토스트 ====================
     window.switchTab = function (tabName) {
       uiState.activeTab = tabName;
-      ['schedule', 'vote', 'bingo', 'wish2027'].forEach((t) => {
+      ['schedule', 'vote', 'bingo', 'tapgame', 'wish2027'].forEach((t) => {
         const sec = document.getElementById('tab-' + t);
         if (sec) sec.classList.toggle('hidden', t !== tabName);
       });
@@ -1159,6 +1309,10 @@
         btn.classList.toggle('text-slate-500', !isTarget);
         btn.classList.toggle('font-bold', !isTarget);
       });
+
+      if (tabName === 'tapgame') {
+        renderTapGameTab();
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
@@ -1784,6 +1938,281 @@
       await persistAppState();
     };
 
+    // ==================== 10-2. 지구별 로고 연타게임 (10초 카운트다운 → 15초 연타 → 1~5위 순위) ====================
+    let tapTickerInterval = null;
+    let tapSyncDebounceTimer = null;
+    let tapAutoFinishTriggeredRound = 0;
+
+    function computeTapGamePhase(now = Date.now()) {
+      const tg = appState.tapGame || {};
+      if (!tg.roundId || tg.status === 'idle') {
+        return { phase: 'idle', countdownLeft: 10, remainingSec: '15.0' };
+      }
+      if (tg.status === 'finished') {
+        return { phase: 'finished', countdownLeft: 0, remainingSec: '0.0' };
+      }
+      const countdownEnd = tg.playStartAt || (tg.startAt + 10000);
+      const playEnd = tg.playEndAt || (countdownEnd + 15000);
+
+      if (now < countdownEnd) {
+        const left = Math.max(1, Math.ceil((countdownEnd - now) / 1000));
+        return { phase: 'countdown', countdownLeft: left, remainingSec: '15.0' };
+      }
+      if (now < playEnd) {
+        const rem = Math.max(0, (playEnd - now) / 1000).toFixed(1);
+        return { phase: 'playing', countdownLeft: 0, remainingSec: rem };
+      }
+      return { phase: 'finished', countdownLeft: 0, remainingSec: '0.0' };
+    }
+
+    function getSortedTapLeaderboard() {
+      const scoresObj = appState.tapGame?.scores || {};
+      return Object.values(scoresObj)
+        .filter((item) => item && item.name)
+        .sort((a, b) => {
+          if ((b.count || 0) !== (a.count || 0)) return (b.count || 0) - (a.count || 0);
+          return (a.updatedAt || 0) - (b.updatedAt || 0);
+        });
+    }
+
+    async function flushMyTapScoreToServer(forceFinish = false) {
+      const roundId = appState.tapGame?.roundId || 0;
+      if (!roundId) return;
+
+      if (uiState.memberName) {
+        const currentCount = Math.max(uiState.myTapCount, uiState.lastSubmittedTapCount);
+        uiState.lastSubmittedTapCount = currentCount;
+
+        if (!appState.tapGame.scores || typeof appState.tapGame.scores !== 'object') {
+          appState.tapGame.scores = {};
+        }
+        appState.tapGame.scores[deviceId] = {
+          deviceId,
+          name: uiState.memberName,
+          count: currentCount,
+          updatedAt: Date.now()
+        };
+      }
+
+      if (forceFinish && appState.tapGame.status !== 'idle') {
+        appState.tapGame.status = 'finished';
+      }
+
+      if (!db || !currentUser || !stateDocRef) return;
+      try {
+        await setDoc(stateDocRef, { tapGame: appState.tapGame }, { merge: true });
+      } catch (e) {
+        console.error('Tap score sync error:', e);
+      }
+    }
+
+    function scheduleTapScoreSync() {
+      clearTimeout(tapSyncDebounceTimer);
+      tapSyncDebounceTimer = setTimeout(() => {
+        flushMyTapScoreToServer(false);
+      }, 200);
+    }
+
+    window.handleEarthTap = function (ev) {
+      if (ev && ev.cancelable) ev.preventDefault();
+      const { phase } = computeTapGamePhase(Date.now());
+      if (phase !== 'playing') {
+        if (phase === 'countdown') {
+          showToast('카운트다운이 0이 된 뒤 연타가 시작됩니다!');
+        }
+        return;
+      }
+      if (!requireMemberName()) return;
+
+      uiState.myTapCount += 1;
+      const countEl = document.getElementById('myLiveTapCount');
+      if (countEl) {
+        countEl.innerHTML = `${uiState.myTapCount}<span class="text-base font-bold text-slate-600 ml-1">회</span>`;
+      }
+
+      const btn = document.getElementById('btnTapEarthLogo');
+      if (btn) {
+        btn.classList.remove('scale-90');
+        void btn.offsetWidth;
+        btn.classList.add('scale-90');
+        setTimeout(() => btn.classList.remove('scale-90'), 65);
+      }
+
+      scheduleTapScoreSync();
+    };
+
+    function renderTapGameTab() {
+      const { phase, countdownLeft, remainingSec } = computeTapGamePhase(Date.now());
+      const badge = document.getElementById('tapGameBadge');
+      const idleBox = document.getElementById('tapIdleStage');
+      const idleHeading = document.getElementById('tapIdleHeading');
+      const cdBox = document.getElementById('tapCountdownStage');
+      const activeBox = document.getElementById('tapActiveStage');
+      const rankingTitle = document.getElementById('tapRankingTitle');
+
+      if (!idleBox || !cdBox || !activeBox) return;
+
+      idleBox.classList.toggle('hidden', phase === 'countdown' || phase === 'playing');
+      cdBox.classList.toggle('hidden', phase !== 'countdown');
+      activeBox.classList.toggle('hidden', phase !== 'playing');
+
+      if (phase === 'countdown') {
+        if (badge) {
+          badge.textContent = `⏳ 카운트다운 ${countdownLeft}초`;
+          badge.className = 'text-[11px] font-black bg-amber-100 text-amber-900 border border-amber-300 px-2.5 py-1 rounded-full tabular-nums flex-shrink-0';
+        }
+        const cdNum = document.getElementById('tapCountdownNumber');
+        if (cdNum) cdNum.textContent = String(countdownLeft);
+      } else if (phase === 'playing') {
+        if (badge) {
+          badge.textContent = `🔥 연타 중 (${remainingSec}초)`;
+          badge.className = 'text-[11px] font-black bg-red-100 text-red-700 border border-red-300 px-2.5 py-1 rounded-full tabular-nums animate-pulse flex-shrink-0';
+        }
+        const remEl = document.getElementById('tapRemainingSec');
+        if (remEl) remEl.textContent = remainingSec;
+        const playerEl = document.getElementById('tapPlayerNameLabel');
+        if (playerEl) playerEl.textContent = uiState.memberName || '이름 미입력';
+        const countEl = document.getElementById('myLiveTapCount');
+        if (countEl) countEl.innerHTML = `${uiState.myTapCount}<span class="text-base font-bold text-slate-600 ml-1">회</span>`;
+      } else if (phase === 'finished') {
+        if (badge) {
+          badge.textContent = '🏁 종료 · 순위 공개';
+          badge.className = 'text-[11px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300 px-2.5 py-1 rounded-full flex-shrink-0';
+        }
+        if (idleHeading) {
+          idleHeading.textContent = '🎉 15초 연타게임이 종료되었습니다! 아래 최종 순위를 확인하세요!';
+        }
+      } else {
+        if (badge) {
+          badge.textContent = '대기 중';
+          badge.className = 'text-[11px] font-black bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full flex-shrink-0';
+        }
+        if (idleHeading) {
+          idleHeading.textContent = '운영자가 연타게임을 시작하면 10초 카운트다운이 시작됩니다!';
+        }
+      }
+
+      const myServerEntry = appState.tapGame?.scores?.[deviceId];
+      const bestMyScore = Math.max(uiState.myTapCount, Number(myServerEntry?.count || 0));
+      const lastSummaryEl = document.getElementById('myLastTapSummary');
+      if (lastSummaryEl) {
+        lastSummaryEl.textContent = bestMyScore > 0 ? `${bestMyScore}회 연타` : '아직 기록 없음';
+      }
+
+      const leaderboard = getSortedTapLeaderboard();
+      const countBadge = document.getElementById('tapParticipantsCountBadge');
+      if (countBadge) countBadge.textContent = `참가 ${leaderboard.length}명`;
+
+      if (rankingTitle) {
+        rankingTitle.textContent = phase === 'finished'
+          ? '🏆 연타게임 순위 (TOP 1~5)'
+          : '🏆 연타게임 순위 (실시간 집계)';
+      }
+
+      const listEl = document.getElementById('tapRankingList');
+      if (listEl) {
+        const top5 = leaderboard.slice(0, 5);
+        if (top5.length === 0) {
+          listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-3">아직 집계된 연타게임 기록이 없습니다.</p>`;
+        } else {
+          const medals = ['🥇', '🥈', '🥉', '4위', '5위'];
+          listEl.innerHTML = top5.map((row, idx) => {
+            const isMe = row.deviceId === deviceId;
+            return `
+              <div class="flex items-center justify-between rounded-xl px-3.5 py-2.5 border ${
+                idx === 0
+                  ? 'bg-amber-50 border-amber-300 shadow-2xs'
+                  : isMe
+                  ? 'bg-blue-50/70 border-blue-200'
+                  : 'bg-slate-50 border-slate-200'
+              }">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="text-sm font-black w-7 text-center flex-shrink-0">${medals[idx]}</span>
+                  <span class="text-xs sm:text-sm font-black ${isMe ? 'text-blue-700' : 'text-slate-900'} truncate">${escapeHTML(row.name)}</span>
+                  ${isMe ? '<span class="text-[10px] font-bold bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded flex-shrink-0">나</span>' : ''}
+                </div>
+                <span class="text-sm font-black text-red-700 tabular-nums flex-shrink-0">${Number(row.count || 0)}회</span>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      const adminTapLabel = document.getElementById('adminTapStatusLabel');
+      if (adminTapLabel) {
+        if (phase === 'countdown') adminTapLabel.textContent = `카운트다운 ${countdownLeft}초`;
+        else if (phase === 'playing') adminTapLabel.textContent = `연타 중 (${remainingSec}초)`;
+        else if (phase === 'finished') adminTapLabel.textContent = '종료 · 순위 공개';
+        else adminTapLabel.textContent = '대기 중';
+      }
+    }
+
+    window.startTapGameByAdmin = async function () {
+      if (!uiState.isAdmin) return;
+      const now = Date.now();
+      const newRoundId = (Number(appState.tapGame?.roundId) || 0) + 1;
+      tapAutoFinishTriggeredRound = 0;
+
+      uiState.myTapRoundId = newRoundId;
+      uiState.myTapCount = 0;
+      uiState.lastSubmittedTapCount = 0;
+
+      appState.tapGame = {
+        roundId: newRoundId,
+        status: 'countdown',
+        startAt: now,
+        playStartAt: now + 10000,
+        playEndAt: now + 25000,
+        scores: {}
+      };
+
+      closeAdminModal();
+      showToast('⚡ 연타게임이 시작되었습니다! 10초 카운트다운 후 15초 연타가 진행됩니다.');
+      await persistAppState();
+      switchTab('tapgame');
+    };
+
+    window.resetTapGameByAdmin = async function () {
+      if (!uiState.isAdmin) return;
+      tapAutoFinishTriggeredRound = 0;
+      uiState.myTapCount = 0;
+      uiState.myTapRoundId = 0;
+      uiState.lastSubmittedTapCount = 0;
+
+      appState.tapGame = {
+        roundId: 0,
+        status: 'idle',
+        startAt: 0,
+        playStartAt: 0,
+        playEndAt: 0,
+        scores: {}
+      };
+
+      showToast('연타게임 기록과 상태가 초기화되었습니다.');
+      await persistAppState();
+    };
+
+    function startTapGameTicker() {
+      if (tapTickerInterval) clearInterval(tapTickerInterval);
+      tapTickerInterval = setInterval(() => {
+        const tg = appState.tapGame;
+        if (!tg || !tg.roundId || tg.status === 'idle') return;
+
+        const now = Date.now();
+        const playEnd = tg.playEndAt || ((tg.playStartAt || tg.startAt + 10000) + 15000);
+
+        if (tg.status !== 'finished' && now >= playEnd && tapAutoFinishTriggeredRound !== tg.roundId) {
+          tapAutoFinishTriggeredRound = tg.roundId;
+          tg.status = 'finished';
+          flushMyTapScoreToServer(true);
+        }
+
+        if (uiState.activeTab === 'tapgame' || uiState.isAdmin) {
+          renderTapGameTab();
+        }
+      }, 100);
+    }
+
     // ==================== 11. 2027 내가 가고 싶은 여행지 & 보딩패스 양식 ====================
     function buildBoardingPassCardHTML(pass, index, isDarkModal = false) {
       const passengerName = pass.name || uiState.memberName || '상단에서 이름 입력 필요';
@@ -2175,6 +2604,8 @@
           </button>
         `).join('');
       }
+
+      renderTapGameTab();
     }
 
     window.setLiveScheduleStep = async function (stepId) {
@@ -2280,7 +2711,7 @@
         }
         msg.textContent = `등록된 2027 희망 여행지 보딩패스 ${appState.wishPasses.length}건을 모두 일괄 삭제하시겠습니까?`;
       } else if (actionType === 'all') {
-        msg.textContent = '정말로 행사 진행 단계, 베스트드레서 후보·투표, 빙고게임, 2027 보딩패스를 모두 초기화하시겠습니까?';
+        msg.textContent = '정말로 행사 진행 단계, 베스트드레서 후보·투표, 빙고게임, 연타게임, 2027 보딩패스를 모두 초기화하시겠습니까?';
       }
       box.classList.remove('hidden');
       box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -2302,6 +2733,7 @@
         showToast('2027 희망 여행지 보딩패스가 모두 일괄 삭제되었습니다.');
         await persistAppState();
       } else if (action === 'all') {
+        tapAutoFinishTriggeredRound = 0;
         appState = {
           liveStep: 1,
           voteClosed: false,
@@ -2313,9 +2745,20 @@
             calledCountries: [],
             winners: []
           },
+          tapGame: {
+            roundId: 0,
+            status: 'idle',
+            startAt: 0,
+            playStartAt: 0,
+            playEndAt: 0,
+            scores: {}
+          },
           wishPasses: []
         };
         uiState.bingoMarks = [12];
+        uiState.myTapCount = 0;
+        uiState.myTapRoundId = 0;
+        uiState.lastSubmittedTapCount = 0;
         saveLocalBingo();
         closeBoardingPassModal();
         closeBingoCalloutModal();
@@ -2339,6 +2782,7 @@
       renderSchedule();
       renderCandidates();
       renderBingoTab();
+      renderTapGameTab();
       renderWish2027Tab();
       renderAdminBoards();
       if (uiState.isAdmin && !document.getElementById('adminModal').classList.contains('hidden')) {
@@ -2348,6 +2792,7 @@
 
     // 앱 시작
     initLocalBingo();
+    startTapGameTicker();
     renderAll();
     initRealtimeSync();
   </script>
