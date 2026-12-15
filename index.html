@@ -704,10 +704,32 @@
           <div id="adminCandidateList" class="space-y-2"></div>
         </div>
 
-        <!-- 3. 지구별 로고 연타게임 스타트 & 초기화 -->
+        <!-- 3. 여행 빙고게임 제어 (시작 / 크게 띄우기 / 초기화) -->
         <div class="space-y-2.5 pt-4 border-t border-slate-200">
           <div class="flex items-center justify-between gap-2">
-            <h4 class="text-xs font-black text-slate-900 uppercase tracking-wider">3. ⚡ 지구별 로고 연타게임 제어</h4>
+            <h4 class="text-xs font-black text-slate-900 uppercase tracking-wider">3. 🎯 여행 빙고게임 제어 (전세계 50개 나라)</h4>
+            <span id="adminModalBingoStatusLabel" class="text-[11px] font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full">대기 중</span>
+          </div>
+          <p class="text-[11px] text-slate-500">빙고 게임을 시작하면 참여자 빙고판이 잠기며, 크게 띄우기 전광판에서 랜덤 나라 추첨을 진행할 수 있습니다.</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btnStartBingoModal" type="button" onclick="startBingoGameByAdmin()" class="bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-black text-xs py-2.5 px-3 rounded-xl shadow transition">
+              🚀 빙고 게임 시작하기
+            </button>
+            <button type="button" onclick="closeAdminModal(); openBingoCalloutModal();" class="bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 font-black text-xs py-2.5 px-3 rounded-xl shadow transition">
+              🖥️ 크게 띄우기 (랜덤 진행)
+            </button>
+          </div>
+          <div class="flex justify-end">
+            <button type="button" onclick="resetBingoGameByAdmin()" class="text-[11px] font-bold text-rose-600 hover:text-rose-700 underline">
+              🔄 빙고 초기화
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. 지구별 로고 연타게임 스타트 & 초기화 -->
+        <div class="space-y-2.5 pt-4 border-t border-slate-200">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-xs font-black text-slate-900 uppercase tracking-wider">4. ⚡ 지구별 로고 연타게임 제어</h4>
             <span id="adminTapStatusLabel" class="text-[11px] font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full">대기 중</span>
           </div>
           <p class="text-[11px] text-slate-500">스타트를 누르면 10초 카운트다운 후 15초 동안 로고 연타가 진행되며 종료 시 1~5위가 공개됩니다.</p>
@@ -721,10 +743,10 @@
           </div>
         </div>
 
-        <!-- 4. 2027 희망 여행지 보딩패스 확인 -->
+        <!-- 5. 2027 희망 여행지 보딩패스 확인 -->
         <div class="space-y-2 pt-4 border-t border-slate-200">
           <div class="flex items-center justify-between gap-2">
-            <h4 class="text-xs font-black text-slate-900 uppercase tracking-wider">4. 2027 희망 여행지 보딩패스 확인</h4>
+            <h4 class="text-xs font-black text-slate-900 uppercase tracking-wider">5. 2027 희망 여행지 보딩패스 확인</h4>
             <button type="button" onclick="confirmAdminAction('wishPasses')" class="text-[11px] font-black text-rose-600 hover:bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-lg transition">
               🗑️ 보딩패스 일괄삭제
             </button>
@@ -733,9 +755,9 @@
           <div id="adminModalWishList" class="space-y-2"></div>
         </div>
 
-        <!-- 5. 전체 기능 초기화 -->
+        <!-- 6. 전체 기능 초기화 -->
         <div class="space-y-2 pt-4 border-t border-slate-200">
-          <h4 class="text-xs font-black text-rose-700 uppercase tracking-wider">5. 송년회 전체 기능 초기화</h4>
+          <h4 class="text-xs font-black text-rose-700 uppercase tracking-wider">6. 송년회 전체 기능 초기화</h4>
           <p class="text-[11px] text-slate-500">행사 순서(1부), 베스트드레서 후보·투표, 빙고게임, 연타게임, 2027 보딩패스 데이터를 모두 초기 상태로 되돌립니다.</p>
           <button type="button" onclick="confirmAdminAction('all')" class="w-full bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-black text-xs py-3 rounded-xl shadow transition">
             ⚠️ 전체 기능 초기화 (모든 데이터 삭제)
@@ -1594,15 +1616,24 @@
         document.getElementById('adminCalledCount').textContent = calledCountries.length;
         const pill = document.getElementById('adminBingoStatusPill');
         const startBtn = document.getElementById('btnStartBingoAdmin');
+        const modalStatusLabel = document.getElementById('adminModalBingoStatusLabel');
+        const modalStartBtn = document.getElementById('btnStartBingoModal');
+
         if (ended) {
           pill.textContent = '🏁 5명 당첨 종료';
           startBtn.textContent = '✅ 게임 종료됨';
+          if (modalStatusLabel) modalStatusLabel.textContent = '🏁 5명 당첨 종료';
+          if (modalStartBtn) modalStartBtn.textContent = '✅ 게임 종료됨';
         } else if (started) {
           pill.textContent = '🟢 게임 진행 중';
           startBtn.textContent = '🟢 빙고 게임 진행 중';
+          if (modalStatusLabel) modalStatusLabel.textContent = `🟢 진행 중 (${calledCountries.length}/50)`;
+          if (modalStartBtn) modalStartBtn.textContent = '🟢 빙고 게임 진행 중';
         } else {
           pill.textContent = '⏳ 대기 중';
           startBtn.textContent = '🚀 빙고 게임 시작하기';
+          if (modalStatusLabel) modalStatusLabel.textContent = '대기 중';
+          if (modalStartBtn) modalStartBtn.textContent = '🚀 빙고 게임 시작하기';
         }
       }
 
