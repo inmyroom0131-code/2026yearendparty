@@ -110,6 +110,24 @@
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* 선물 추첨 풀화면 & TOP 5 스페셜 VIP 연출 */
+    @keyframes vipGlowPulse {
+      0%, 100% { box-shadow: 0 0 25px rgba(251, 191, 36, 0.35), inset 0 0 20px rgba(251, 191, 36, 0.15); }
+      50% { box-shadow: 0 0 55px rgba(251, 191, 36, 0.75), inset 0 0 35px rgba(251, 191, 36, 0.3); }
+    }
+    .raffle-vip-card {
+      animation: vipGlowPulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes numberRevealPop {
+      0% { transform: scale(0.72); opacity: 0.5; }
+      60% { transform: scale(1.14); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .raffle-number-reveal {
+      animation: numberRevealPop 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col text-slate-800 pb-24">
@@ -743,10 +761,27 @@
           </div>
         </div>
 
-        <!-- 5. 2027 희망 여행지 보딩패스 확인 -->
+        <!-- 5. 🎁 2026 선물 추첨 (PC 풀화면) -->
+        <div class="space-y-2.5 pt-4 border-t border-slate-200">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-xs font-black text-slate-900 uppercase tracking-wider">5. 🎁 2026 선물 추첨 (PC 풀화면)</h4>
+            <span id="adminRaffleStatusLabel" class="text-[11px] font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">대기 중</span>
+          </div>
+          <p class="text-[11px] text-slate-500">PC 대화면 기준 풀화면으로 36개 선물을 역순 추첨하며, 5등~1등은 스페셜 VIP 연출과 팡파레 효과음이 실행됩니다.</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="openRaffleFullscreen()" class="bg-gradient-to-r from-amber-500 to-yellow-400 hover:brightness-105 active:scale-95 text-slate-950 font-black text-xs py-2.5 px-3 rounded-xl shadow transition">
+              🖥️ 선물 추첨 풀화면 열기
+            </button>
+            <button type="button" onclick="resetRaffleByAdmin()" class="bg-slate-200 hover:bg-slate-300 active:scale-95 text-slate-800 font-black text-xs py-2.5 px-3 rounded-xl transition">
+              🔄 선물 추첨 초기화
+            </button>
+          </div>
+        </div>
+
+        <!-- 6. 2027 희망 여행지 보딩패스 확인 -->
         <div class="space-y-2 pt-4 border-t border-slate-200">
           <div class="flex items-center justify-between gap-2">
-            <h4 class="text-xs font-black text-slate-900 uppercase tracking-wider">5. 2027 희망 여행지 보딩패스 확인</h4>
+            <h4 class="text-xs font-black text-slate-900 uppercase tracking-wider">6. 2027 희망 여행지 보딩패스 확인</h4>
             <button type="button" onclick="confirmAdminAction('wishPasses')" class="text-[11px] font-black text-rose-600 hover:bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-lg transition">
               🗑️ 보딩패스 일괄삭제
             </button>
@@ -755,10 +790,10 @@
           <div id="adminModalWishList" class="space-y-2"></div>
         </div>
 
-        <!-- 6. 전체 기능 초기화 -->
+        <!-- 7. 전체 기능 초기화 -->
         <div class="space-y-2 pt-4 border-t border-slate-200">
-          <h4 class="text-xs font-black text-rose-700 uppercase tracking-wider">6. 송년회 전체 기능 초기화</h4>
-          <p class="text-[11px] text-slate-500">행사 순서(1부), 베스트드레서 후보·투표, 빙고게임, 연타게임, 2027 보딩패스 데이터를 모두 초기 상태로 되돌립니다.</p>
+          <h4 class="text-xs font-black text-rose-700 uppercase tracking-wider">7. 송년회 전체 기능 초기화</h4>
+          <p class="text-[11px] text-slate-500">행사 순서(1부), 베스트드레서 후보·투표, 빙고게임, 연타게임, 선물 추첨, 2027 보딩패스 데이터를 모두 초기 상태로 되돌립니다.</p>
           <button type="button" onclick="confirmAdminAction('all')" class="w-full bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-black text-xs py-3 rounded-xl shadow transition">
             ⚠️ 전체 기능 초기화 (모든 데이터 삭제)
           </button>
@@ -889,6 +924,162 @@
           <p id="modalPreviewDesc" class="text-xs text-slate-500"></p>
         </div>
         <button type="button" onclick="closeImageModal()" class="bg-slate-900 text-white text-xs font-black px-4 py-2 rounded-xl">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 모달 5: 2026 지구별송년회 선물 추첨 (PC 풀화면 오버레이) ==================== -->
+  <div id="raffleFullscreenModal" class="hidden fixed inset-0 z-50 flex flex-col overflow-hidden text-white transition-colors duration-500 bg-gradient-to-br from-[#2b070c] via-[#5c0d18] to-[#1a0509]">
+    <!-- 폭죽 & 컨페티 전용 캔버스 -->
+    <canvas id="raffleConfettiCanvas" class="pointer-events-none fixed inset-0 w-full h-full z-20"></canvas>
+
+    <!-- 상단 바 -->
+    <div id="raffleTopBar" class="relative z-30 flex items-center justify-between gap-3 px-4 sm:px-8 py-4 bg-black/45 border-b border-amber-400/40 backdrop-blur-sm">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-amber-300 bg-white overflow-hidden flex-shrink-0 flex items-center justify-center shadow-lg">
+          <img src="./logo.png" alt="지구별 로고" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <span style="display:none;" class="text-lg">🌍</span>
+        </div>
+        <div class="min-w-0">
+          <h2 class="gold-title-text text-xl sm:text-3xl font-black tracking-tight truncate">
+            🎁 2026 지구별송년회 선물 추첨
+          </h2>
+          <p id="raffleSubHeaderText" class="text-xs sm:text-sm text-amber-200/90 font-bold">행운의 주인공을 뽑아보세요!</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+        <span id="raffleProgressBadge" class="hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-black bg-white/10 border border-amber-300/40 text-amber-200">
+          대기 중
+        </span>
+        <button id="btnToggleRaffleSound" type="button" onclick="toggleRaffleSound()" class="px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-white/10 hover:bg-white/20 border border-white/20 transition">
+          🔊 사운드 ON
+        </button>
+        <button type="button" onclick="closeRaffleFullscreen()" class="px-3.5 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-black bg-rose-600 hover:bg-rose-500 text-white shadow transition">
+          닫기 ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- 본문 컨테이너 -->
+    <div class="relative z-10 flex-1 overflow-y-auto p-4 sm:p-8 flex flex-col">
+      <!-- 1) 초기 설정 화면: 전체 추첨자 수 입력 -->
+      <div id="raffleSetupView" class="flex-1 flex items-center justify-center">
+        <div class="w-full max-w-xl bg-slate-950/75 border-2 border-amber-400/60 rounded-3xl p-6 sm:p-10 text-center space-y-6 shadow-2xl backdrop-blur-md">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-300 text-xs sm:text-sm font-black">
+            <span>🎟️ LUCKY DRAW SETUP</span>
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-2xl sm:text-4xl font-black text-white">전체 추첨자 수를 입력하세요</h3>
+            <p class="text-xs sm:text-base text-slate-300 leading-relaxed">
+              입력한 인원수(최대 36개 선물)의 가장 아래 번호부터 역순으로<br/>
+              <strong class="text-amber-300">6번 → 5등 → 4등 → 3등 → 2등 → 1등</strong> 순으로 추첨합니다.
+            </p>
+          </div>
+
+          <div class="max-w-xs mx-auto space-y-2">
+            <label for="raffleTotalInput" class="block text-xs sm:text-sm font-black text-amber-200">전체 추첨자 수 (1 ~ 100명)</label>
+            <input
+              id="raffleTotalInput"
+              type="number"
+              min="1"
+              max="100"
+              value="36"
+              class="w-full bg-slate-900 border-2 border-amber-400 focus:border-amber-300 rounded-2xl px-5 py-4 text-center text-4xl sm:text-5xl font-black text-amber-300 outline-none shadow-inner"
+            />
+          </div>
+
+          <button
+            type="button"
+            onclick="startRaffleSession()"
+            class="w-full bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 hover:brightness-110 active:scale-95 text-slate-950 font-black text-lg sm:text-2xl py-4 sm:py-5 rounded-2xl shadow-xl transition"
+          >
+            🚀 추첨 시작하기
+          </button>
+        </div>
+      </div>
+
+      <!-- 2) 추첨 진행 화면 (PC 2컬럼 / 모바일 1컬럼) -->
+      <div id="raffleStageView" class="hidden flex-1 max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- 좌측/중앙 메인 추첨 스테이지 (8컬럼) -->
+        <div id="raffleMainCard" class="lg:col-span-8 rounded-3xl p-6 sm:p-10 flex flex-col justify-between items-center text-center border-2 border-amber-300/50 bg-slate-950/65 shadow-2xl backdrop-blur-md relative overflow-hidden">
+          <!-- VIP 스페셜 배지 (5등~1등 전용) -->
+          <div id="raffleVipBanner" class="hidden mb-2 inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-gradient-to-r from-amber-500 via-yellow-300 to-amber-500 text-slate-950 font-black text-sm sm:text-base tracking-wider shadow-lg animate-pulse">
+            👑 SPECIAL TOP 5 · VIP 선물 추첨 👑
+          </div>
+
+          <!-- 상단: 순위 배지 & 초대형 상품명 -->
+          <div class="w-full space-y-3">
+            <div class="flex items-center justify-center gap-2">
+              <span id="raffleRankBadge" class="inline-block px-5 py-1.5 rounded-full text-lg sm:text-2xl font-black bg-red-700 text-white border border-amber-300/60 shadow">
+                36번 선물
+              </span>
+            </div>
+            <h3 id="rafflePrizeName" class="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight break-keep drop-shadow-[0_4px_12px_rgba(0,0,0,0.65)]">
+              캐리어태그
+            </h3>
+          </div>
+
+          <!-- 중앙: 초대형 추첨 번호 슬롯 -->
+          <div id="raffleNumberBox" class="my-6 sm:my-8 w-full max-w-xl rounded-3xl bg-black/60 border-2 border-amber-400/50 py-8 sm:py-12 px-6 flex flex-col items-center justify-center shadow-inner">
+            <span id="raffleNumberLabel" class="text-xs sm:text-base font-black text-amber-200/90 tracking-widest uppercase mb-2">
+              LUCKY WINNER NUMBER
+            </span>
+            <div id="raffleNumberDisplay" class="text-8xl sm:text-9xl lg:text-[10.5rem] font-black leading-none tabular-nums text-amber-300 drop-shadow-[0_6px_18px_rgba(251,191,36,0.45)]">
+              ?
+            </div>
+          </div>
+
+          <!-- 하단: 추첨하기 / 다음 선물 보기 버튼 -->
+          <div class="w-full max-w-xl grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+            <button
+              id="btnRaffleDraw"
+              type="button"
+              onclick="triggerRaffleDraw()"
+              class="w-full bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 hover:brightness-110 active:scale-95 text-slate-950 font-black text-xl sm:text-2xl py-4 sm:py-5 rounded-2xl shadow-xl transition"
+            >
+              🎲 추첨하기
+            </button>
+            <button
+              id="btnRaffleNext"
+              type="button"
+              onclick="goToNextRafflePrize()"
+              disabled
+              class="w-full bg-slate-800 text-slate-500 font-black text-xl sm:text-2xl py-4 sm:py-5 rounded-2xl border border-slate-700 cursor-not-allowed transition"
+            >
+              다음 선물 보기 ▶
+            </button>
+          </div>
+        </div>
+
+        <!-- 우측: 당첨 히스토리 패널 (4컬럼) -->
+        <div class="lg:col-span-4 rounded-3xl p-5 sm:p-6 bg-slate-950/75 border border-white/15 flex flex-col max-h-[420px] lg:max-h-[calc(100vh-140px)] shadow-xl backdrop-blur-md">
+          <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/15">
+            <h4 class="text-base sm:text-lg font-black text-amber-300">📜 당첨 선물 히스토리</h4>
+            <span id="raffleHistoryCount" class="text-xs font-black bg-white/10 text-amber-200 px-2.5 py-1 rounded-full">0건 완료</span>
+          </div>
+          <div id="raffleHistoryList" class="flex-1 overflow-y-auto space-y-2 pr-1">
+            <p class="text-xs sm:text-sm text-slate-400 text-center py-8">추첨이 완료되면 여기에 당첨 번호와 선물이 기록됩니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3) 모든 선물 추첨 완료 화면 -->
+      <div id="raffleCompleteView" class="hidden flex-1 flex items-center justify-center">
+        <div class="w-full max-w-3xl bg-slate-950/85 border-2 border-amber-400 rounded-3xl p-6 sm:p-10 text-center space-y-6 shadow-2xl">
+          <div class="text-5xl sm:text-6xl">🎉🏆🎁</div>
+          <h3 class="gold-title-text text-3xl sm:text-5xl font-black">2026 선물 추첨이 모두 완료되었습니다!</h3>
+          <p class="text-sm sm:text-base text-amber-100 font-bold">당첨되신 모든 지구별여행자 회원분들 진심으로 축하드립니다!</p>
+          <div id="raffleFinalSummaryList" class="max-h-72 overflow-y-auto text-left space-y-2 bg-black/40 border border-amber-400/30 rounded-2xl p-4"></div>
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <button type="button" onclick="resetRaffleByAdmin()" class="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm sm:text-base transition">
+              🔄 새 추첨 시작하기
+            </button>
+            <button type="button" onclick="closeRaffleFullscreen()" class="px-6 py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-black text-sm sm:text-base transition">
+              닫기
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -1098,6 +1289,45 @@
       '캐나다', '멕시코', '페루', '브라질', '아르헨티나'
     ];
 
+    const RAFFLE_PRIZES = [
+      { rank: 1, label: '1등', name: '불라우풍트 스마트시계(10만원 상당)', isVip: true },
+      { rank: 2, label: '2등', name: '여행용 헤어드라이어기(4만원대)', isVip: true },
+      { rank: 3, label: '3등', name: 'AI 글라스', isVip: true },
+      { rank: 4, label: '4등', name: '여행용 빔 프로젝터', isVip: true },
+      { rank: 5, label: '5등', name: '블루투스 헤드폰', isVip: true },
+      { rank: 6, label: '6번', name: '보온병 세트', isVip: false },
+      { rank: 7, label: '7번', name: '여행용 목베게', isVip: false },
+      { rank: 8, label: '8번', name: '전동 와인 에어레이터', isVip: false },
+      { rank: 9, label: '9번', name: '블루투스 스피커', isVip: false },
+      { rank: 10, label: '10번', name: '여행용 이불', isVip: false },
+      { rank: 11, label: '11번', name: '여행용 와인 오프너', isVip: false },
+      { rank: 12, label: '12번', name: '여행용 와인 오프너', isVip: false },
+      { rank: 13, label: '13번', name: '겨울용 모자', isVip: false },
+      { rank: 14, label: '14번', name: '피자 커터', isVip: false },
+      { rank: 15, label: '15번', name: '실내용 조명', isVip: false },
+      { rank: 16, label: '16번', name: '겨울용 장갑', isVip: false },
+      { rank: 17, label: '17번', name: '애완동물 크리스마스 머플러', isVip: false },
+      { rank: 18, label: '18번', name: '여행용 목베개(옷보관 가능)', isVip: false },
+      { rank: 19, label: '19번', name: '충전식 코털정리기', isVip: false },
+      { rank: 20, label: '20번', name: '풍경', isVip: false },
+      { rank: 21, label: '21번', name: '여행용 에스프레소 필터', isVip: false },
+      { rank: 22, label: '22번', name: '여행용 에스프레소 필터', isVip: false },
+      { rank: 23, label: '23번', name: '여행용 빨래줄', isVip: false },
+      { rank: 24, label: '24번', name: '여행용 미니 조명', isVip: false },
+      { rank: 25, label: '25번', name: '실내용 조명', isVip: false },
+      { rank: 26, label: '26번', name: '여행용 배낭', isVip: false },
+      { rank: 27, label: '27번', name: '여행용 다기능스푼', isVip: false },
+      { rank: 28, label: '28번', name: '캐리어벨트', isVip: false },
+      { rank: 29, label: '29번', name: '멀티 충전기', isVip: false },
+      { rank: 30, label: '30번', name: '탁상용 멀티 시계', isVip: false },
+      { rank: 31, label: '31번', name: '여행용 손톱깎기 세트', isVip: false },
+      { rank: 32, label: '32번', name: '호신용 벨', isVip: false },
+      { rank: 33, label: '33번', name: '트래블 캐리어팩', isVip: false },
+      { rank: 34, label: '34번', name: '여행용 저울', isVip: false },
+      { rank: 35, label: '35번', name: '충전케이블', isVip: false },
+      { rank: 36, label: '36번', name: '캐리어태그', isVip: false }
+    ];
+
     // ==================== 3. 앱 상태 관리 ====================
     const STORAGE_KEY_USER = 'jgb_2026_member_name';
     const STORAGE_KEY_DEVICE = 'jgb_2026_device_id';
@@ -1133,6 +1363,16 @@
         playStartAt: 0,
         playEndAt: 0,
         scores: {} // { [deviceId]: { deviceId, name, count, updatedAt } }
+      },
+      raffle: {
+        started: false,
+        completed: false,
+        totalParticipants: 36,
+        prizeCount: 36,
+        currentRank: 36,
+        currentDrawnNumber: null,
+        drawnNumbers: [],
+        results: [] // { rank, label, prizeName, number, isVip }
       },
       wishPasses: []
     };
@@ -1239,6 +1479,19 @@
                 playStartAt: Number(rawTap.playStartAt || 0),
                 playEndAt: Number(rawTap.playEndAt || 0),
                 scores: (rawTap.scores && typeof rawTap.scores === 'object') ? rawTap.scores : {}
+              };
+
+              // 선물 추첨 상태 동기화
+              const rawRaffle = data.raffle || {};
+              appState.raffle = {
+                started: Boolean(rawRaffle.started),
+                completed: Boolean(rawRaffle.completed),
+                totalParticipants: Number(rawRaffle.totalParticipants || 36),
+                prizeCount: Number(rawRaffle.prizeCount || 36),
+                currentRank: Number(rawRaffle.currentRank || 36),
+                currentDrawnNumber: rawRaffle.currentDrawnNumber != null ? Number(rawRaffle.currentDrawnNumber) : null,
+                drawnNumbers: Array.isArray(rawRaffle.drawnNumbers) ? rawRaffle.drawnNumbers : [],
+                results: Array.isArray(rawRaffle.results) ? rawRaffle.results : []
               };
 
               if (appState.tapGame.roundId !== uiState.myTapRoundId) {
@@ -2721,6 +2974,442 @@
       }
 
       renderTapGameTab();
+      renderRaffleAdminStatus();
+    }
+
+    // ==================== 12-2. 운영자 전용 PC 풀화면 선물 추첨 엔진 ====================
+    let raffleSoundEnabled = true;
+    let raffleIsSpinning = false;
+    let raffleAudioCtx = null;
+    let raffleConfettiAnimId = null;
+    let raffleConfettiParticles = [];
+
+    function getRaffleAudioCtx() {
+      if (!raffleAudioCtx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) raffleAudioCtx = new AudioCtx();
+      }
+      if (raffleAudioCtx && raffleAudioCtx.state === 'suspended') {
+        raffleAudioCtx.resume().catch(() => {});
+      }
+      return raffleAudioCtx;
+    }
+
+    function playRaffleTickSound(isVip = false) {
+      if (!raffleSoundEnabled) return;
+      const ctx = getRaffleAudioCtx();
+      if (!ctx) return;
+      try {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = isVip ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(isVip ? 260 + Math.random() * 140 : 620 + Math.random() * 220, ctx.currentTime);
+        gain.gain.setValueAtTime(isVip ? 0.14 : 0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.055);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.06);
+      } catch (e) {}
+    }
+
+    function playRaffleFanfare(isVip = false) {
+      if (!raffleSoundEnabled) return;
+      const ctx = getRaffleAudioCtx();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        // 일반 팡파레 vs TOP 5 웅장한 VIP 팡파레
+        const notes = isVip
+          ? [
+              { f: 523.25, t: 0.0, d: 0.14 },
+              { f: 659.25, t: 0.13, d: 0.14 },
+              { f: 783.99, t: 0.26, d: 0.14 },
+              { f: 1046.5, t: 0.40, d: 0.55 },
+              { f: 783.99, t: 0.40, d: 0.55 },
+              { f: 659.25, t: 0.40, d: 0.55 },
+              { f: 1318.5, t: 0.62, d: 0.65 }
+            ]
+          : [
+              { f: 523.25, t: 0.0, d: 0.11 },
+              { f: 659.25, t: 0.11, d: 0.11 },
+              { f: 783.99, t: 0.22, d: 0.35 }
+            ];
+
+        notes.forEach((n) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = isVip ? 'sawtooth' : 'triangle';
+          osc.frequency.setValueAtTime(n.f, now + n.t);
+          gain.gain.setValueAtTime(0.001, now + n.t);
+          gain.gain.linearRampToValueAtTime(isVip ? 0.13 : 0.14, now + n.t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + n.t);
+          osc.stop(now + n.t + n.d + 0.03);
+        });
+      } catch (e) {}
+    }
+
+    function launchRaffleConfetti(isVip = false) {
+      const canvas = document.getElementById('raffleConfettiCanvas');
+      if (!canvas) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const ctx = canvas.getContext('2d');
+
+      const colors = isVip
+        ? ['#fef08a', '#fbbf24', '#f59e0b', '#ffffff', '#fde047', '#fb7185']
+        : ['#fbbf24', '#f87171', '#38bdf8', '#34d399', '#ffffff', '#c084fc'];
+
+      const count = isVip ? 160 : 85;
+      for (let i = 0; i < count; i++) {
+        raffleConfettiParticles.push({
+          x: canvas.width * (0.2 + Math.random() * 0.6),
+          y: canvas.height * (0.35 + Math.random() * 0.2),
+          vx: (Math.random() - 0.5) * (isVip ? 18 : 13),
+          vy: -Math.random() * (isVip ? 17 : 13) - 4,
+          size: 6 + Math.random() * (isVip ? 9 : 6),
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.28,
+          life: 1
+        });
+      }
+
+      if (raffleConfettiAnimId) cancelAnimationFrame(raffleConfettiAnimId);
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        raffleConfettiParticles = raffleConfettiParticles.filter((p) => p.life > 0.02);
+        raffleConfettiParticles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.34;
+          p.rot += p.vrot;
+          p.life -= 0.011;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        });
+        if (raffleConfettiParticles.length > 0) {
+          raffleConfettiAnimId = requestAnimationFrame(tick);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          raffleConfettiAnimId = null;
+        }
+      }
+      tick();
+    }
+
+    function renderRaffleAdminStatus() {
+      const label = document.getElementById('adminRaffleStatusLabel');
+      if (!label) return;
+      const r = appState.raffle;
+      if (r.completed) {
+        label.textContent = `완료 (${r.results.length}건)`;
+      } else if (r.started) {
+        label.textContent = `진행 중 (${r.results.length}/${r.prizeCount})`;
+      } else {
+        label.textContent = '대기 중';
+      }
+    }
+
+    window.toggleRaffleSound = function () {
+      raffleSoundEnabled = !raffleSoundEnabled;
+      const btn = document.getElementById('btnToggleRaffleSound');
+      if (btn) btn.textContent = raffleSoundEnabled ? '🔊 사운드 ON' : '🔇 사운드 OFF';
+    };
+
+    window.openRaffleFullscreen = function () {
+      if (!uiState.isAdmin) return;
+      closeAdminModal();
+      const modal = document.getElementById('raffleFullscreenModal');
+      modal.classList.remove('hidden');
+      renderRaffleUI();
+    };
+
+    window.closeRaffleFullscreen = function () {
+      raffleIsSpinning = false;
+      document.getElementById('raffleFullscreenModal').classList.add('hidden');
+    };
+
+    window.startRaffleSession = async function () {
+      if (!uiState.isAdmin) return;
+      const input = document.getElementById('raffleTotalInput');
+      const total = parseInt(input?.value, 10);
+      if (isNaN(total) || total < 1 || total > 100) {
+        showToast('전체 추첨자 수는 1명 ~ 100명 사이로 입력해 주세요.');
+        return;
+      }
+      const prizeCount = Math.min(total, RAFFLE_PRIZES.length);
+      appState.raffle = {
+        started: true,
+        completed: false,
+        totalParticipants: total,
+        prizeCount,
+        currentRank: prizeCount,
+        currentDrawnNumber: null,
+        drawnNumbers: [],
+        results: []
+      };
+      getRaffleAudioCtx();
+      renderRaffleUI();
+      await persistAppState();
+    };
+
+    window.triggerRaffleDraw = function () {
+      if (!uiState.isAdmin || raffleIsSpinning) return;
+      const r = appState.raffle;
+      if (!r.started || r.completed || r.currentDrawnNumber !== null) return;
+
+      const available = [];
+      for (let i = 1; i <= r.totalParticipants; i++) {
+        if (!r.drawnNumbers.includes(i)) available.push(i);
+      }
+      if (available.length === 0) {
+        showToast('더 이상 추첨할 번호가 없습니다.');
+        return;
+      }
+
+      const prizeObj = RAFFLE_PRIZES.find((p) => p.rank === r.currentRank) || RAFFLE_PRIZES[0];
+      const isVip = Boolean(prizeObj.isVip);
+      const finalWinner = available[Math.floor(Math.random() * available.length)];
+
+      raffleIsSpinning = true;
+      const drawBtn = document.getElementById('btnRaffleDraw');
+      const nextBtn = document.getElementById('btnRaffleNext');
+      const numEl = document.getElementById('raffleNumberDisplay');
+      if (drawBtn) {
+        drawBtn.disabled = true;
+        drawBtn.textContent = isVip ? '🥁 두근두근 VIP 추첨 중...' : '🎰 번호 추첨 중...';
+        drawBtn.className = 'w-full bg-slate-700 text-amber-200 font-black text-xl sm:text-2xl py-4 sm:py-5 rounded-2xl cursor-wait transition';
+      }
+      if (nextBtn) {
+        nextBtn.disabled = true;
+        nextBtn.className = 'w-full bg-slate-800 text-slate-500 font-black text-xl sm:text-2xl py-4 sm:py-5 rounded-2xl border border-slate-700 cursor-not-allowed transition';
+      }
+      if (numEl) numEl.classList.remove('raffle-number-reveal');
+
+      // 로또/슬롯머신처럼 빠르게 섞이다가 점점 감속
+      const totalSteps = isVip ? 34 : 22;
+      let step = 0;
+
+      function spinStep() {
+        step++;
+        const randomPreview = available[Math.floor(Math.random() * available.length)];
+        if (numEl) numEl.textContent = `${randomPreview}번`;
+        playRaffleTickSound(isVip);
+
+        if (step < totalSteps) {
+          const progress = step / totalSteps;
+          const delay = Math.round(35 + Math.pow(progress, 2.4) * (isVip ? 260 : 180));
+          setTimeout(spinStep, delay);
+        } else {
+          // 최종 당첨 번호 확정
+          raffleIsSpinning = false;
+          r.currentDrawnNumber = finalWinner;
+          r.drawnNumbers.push(finalWinner);
+          r.results.unshift({
+            rank: prizeObj.rank,
+            label: prizeObj.label,
+            prizeName: prizeObj.name,
+            number: finalWinner,
+            isVip
+          });
+
+          if (numEl) {
+            numEl.textContent = `${finalWinner}번`;
+            numEl.classList.remove('raffle-number-reveal');
+            void numEl.offsetWidth;
+            numEl.classList.add('raffle-number-reveal');
+          }
+
+          playRaffleFanfare(isVip);
+          launchRaffleConfetti(isVip);
+          renderRaffleUI();
+          persistAppState();
+        }
+      }
+
+      spinStep();
+    };
+
+    window.goToNextRafflePrize = async function () {
+      if (!uiState.isAdmin || raffleIsSpinning) return;
+      const r = appState.raffle;
+      if (!r.started || r.currentDrawnNumber === null) return;
+
+      if (r.currentRank <= 1) {
+        r.completed = true;
+        r.currentDrawnNumber = null;
+        playRaffleFanfare(true);
+        launchRaffleConfetti(true);
+      } else {
+        r.currentRank -= 1;
+        r.currentDrawnNumber = null;
+      }
+      renderRaffleUI();
+      await persistAppState();
+    };
+
+    window.resetRaffleByAdmin = async function () {
+      if (!uiState.isAdmin) return;
+      raffleIsSpinning = false;
+      appState.raffle = {
+        started: false,
+        completed: false,
+        totalParticipants: 36,
+        prizeCount: 36,
+        currentRank: 36,
+        currentDrawnNumber: null,
+        drawnNumbers: [],
+        results: []
+      };
+      const input = document.getElementById('raffleTotalInput');
+      if (input) input.value = '36';
+      renderRaffleUI();
+      showToast('선물 추첨이 초기 상태로 리셋되었습니다.');
+      await persistAppState();
+    };
+
+    function renderRaffleUI() {
+      renderRaffleAdminStatus();
+      const modal = document.getElementById('raffleFullscreenModal');
+      if (!modal || modal.classList.contains('hidden')) return;
+
+      const r = appState.raffle;
+      const setupView = document.getElementById('raffleSetupView');
+      const stageView = document.getElementById('raffleStageView');
+      const completeView = document.getElementById('raffleCompleteView');
+      const progressBadge = document.getElementById('raffleProgressBadge');
+      const mainCard = document.getElementById('raffleMainCard');
+      const vipBanner = document.getElementById('raffleVipBanner');
+      const rankBadge = document.getElementById('raffleRankBadge');
+      const prizeNameEl = document.getElementById('rafflePrizeName');
+      const numBox = document.getElementById('raffleNumberBox');
+      const numEl = document.getElementById('raffleNumberDisplay');
+      const drawBtn = document.getElementById('btnRaffleDraw');
+      const nextBtn = document.getElementById('btnRaffleNext');
+
+      if (!r.started) {
+        setupView.classList.remove('hidden');
+        stageView.classList.add('hidden');
+        completeView.classList.add('hidden');
+        modal.className = 'fixed inset-0 z-50 flex flex-col overflow-hidden text-white transition-colors duration-500 bg-gradient-to-br from-[#2b070c] via-[#5c0d18] to-[#1a0509]';
+        if (progressBadge) progressBadge.textContent = '추첨 대기 중';
+        return;
+      }
+
+      if (r.completed) {
+        setupView.classList.add('hidden');
+        stageView.classList.add('hidden');
+        completeView.classList.remove('hidden');
+        modal.className = 'fixed inset-0 z-50 flex flex-col overflow-hidden text-white transition-colors duration-500 bg-[radial-gradient(circle_at_top,_rgba(251,191,36,0.28),_#09090b_65%)]';
+        if (progressBadge) progressBadge.textContent = `전체 ${r.prizeCount}개 추첨 완료`;
+
+        const finalList = document.getElementById('raffleFinalSummaryList');
+        if (finalList) {
+          finalList.innerHTML = r.results.map((item) => `
+            <div class="flex items-center justify-between px-4 py-2.5 rounded-xl border ${
+              item.isVip ? 'bg-amber-400/15 border-amber-400/60' : 'bg-white/5 border-white/10'
+            }">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-black ${
+                  item.isVip ? 'bg-amber-400 text-slate-950' : 'bg-red-700 text-white'
+                }">${escapeHTML(item.label)}</span>
+                <span class="text-sm font-black text-white truncate">${escapeHTML(item.prizeName)}</span>
+              </div>
+              <span class="text-base font-black text-amber-300 flex-shrink-0 ml-3">${item.number}번</span>
+            </div>
+          `).join('');
+        }
+        return;
+      }
+
+      // 추첨 진행 화면
+      setupView.classList.add('hidden');
+      stageView.classList.remove('hidden');
+      completeView.classList.add('hidden');
+
+      const prizeObj = RAFFLE_PRIZES.find((p) => p.rank === r.currentRank) || RAFFLE_PRIZES[0];
+      const isVip = Boolean(prizeObj.isVip);
+
+      if (progressBadge) {
+        progressBadge.textContent = `진행: ${r.results.length} / ${r.prizeCount}개 (총 ${r.totalParticipants}명)`;
+      }
+
+      // TOP 5 VIP 테마 vs 일반 크리스마스 테마
+      if (isVip) {
+        modal.className = 'fixed inset-0 z-50 flex flex-col overflow-hidden text-white transition-colors duration-500 bg-[radial-gradient(ellipse_at_top,_rgba(251,191,36,0.32),_#0a0a0f_58%,_#000000_100%)]';
+        mainCard.className = 'lg:col-span-8 rounded-3xl p-6 sm:p-10 flex flex-col justify-between items-center text-center border-2 border-amber-400 bg-gradient-to-b from-slate-950/90 via-black/85 to-amber-950/40 shadow-2xl backdrop-blur-md relative overflow-hidden raffle-vip-card';
+        vipBanner.classList.remove('hidden');
+        rankBadge.className = 'inline-block px-6 py-2 rounded-full text-xl sm:text-3xl font-black bg-gradient-to-r from-amber-400 via-yellow-200 to-amber-400 text-slate-950 shadow-lg';
+        numBox.className = 'my-6 sm:my-8 w-full max-w-xl rounded-3xl bg-black/80 border-2 border-amber-400 py-8 sm:py-12 px-6 flex flex-col items-center justify-center shadow-[0_0_40px_rgba(251,191,36,0.25)]';
+      } else {
+        modal.className = 'fixed inset-0 z-50 flex flex-col overflow-hidden text-white transition-colors duration-500 bg-gradient-to-br from-[#2b070c] via-[#5c0d18] to-[#1a0509]';
+        mainCard.className = 'lg:col-span-8 rounded-3xl p-6 sm:p-10 flex flex-col justify-between items-center text-center border-2 border-amber-300/50 bg-slate-950/65 shadow-2xl backdrop-blur-md relative overflow-hidden';
+        vipBanner.classList.add('hidden');
+        rankBadge.className = 'inline-block px-5 py-1.5 rounded-full text-lg sm:text-2xl font-black bg-red-700 text-white border border-amber-300/60 shadow';
+        numBox.className = 'my-6 sm:my-8 w-full max-w-xl rounded-3xl bg-black/60 border-2 border-amber-400/50 py-8 sm:py-12 px-6 flex flex-col items-center justify-center shadow-inner';
+      }
+
+      rankBadge.textContent = isVip ? `👑 ${prizeObj.label} 스페셜 선물` : `${prizeObj.label} 선물`;
+      prizeNameEl.textContent = prizeObj.name;
+
+      if (!raffleIsSpinning) {
+        if (r.currentDrawnNumber !== null) {
+          numEl.textContent = `${r.currentDrawnNumber}번`;
+          drawBtn.disabled = true;
+          drawBtn.textContent = '✅ 당첨 확정!';
+          drawBtn.className = 'w-full bg-emerald-700/80 text-white font-black text-xl sm:text-2xl py-4 sm:py-5 rounded-2xl cursor-default transition';
+
+          nextBtn.disabled = false;
+          nextBtn.textContent = r.currentRank <= 1 ? '🏆 최종 결과 보기' : '다음 선물 보기 ▶';
+          nextBtn.className = 'w-full bg-gradient-to-r from-sky-500 to-blue-600 hover:brightness-110 active:scale-95 text-white font-black text-xl sm:text-2xl py-4 sm:py-5 rounded-2xl shadow-xl transition';
+        } else {
+          numEl.textContent = '?';
+          drawBtn.disabled = false;
+          drawBtn.textContent = isVip ? '👑 VIP 추첨하기' : '🎲 추첨하기';
+          drawBtn.className = 'w-full bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 hover:brightness-110 active:scale-95 text-slate-950 font-black text-xl sm:text-2xl py-4 sm:py-5 rounded-2xl shadow-xl transition';
+
+          nextBtn.disabled = true;
+          nextBtn.textContent = '다음 선물 보기 ▶';
+          nextBtn.className = 'w-full bg-slate-800 text-slate-500 font-black text-xl sm:text-2xl py-4 sm:py-5 rounded-2xl border border-slate-700 cursor-not-allowed transition';
+        }
+      }
+
+      // 히스토리 렌더링
+      const histCount = document.getElementById('raffleHistoryCount');
+      const histList = document.getElementById('raffleHistoryList');
+      if (histCount) histCount.textContent = `${r.results.length}건 완료`;
+      if (histList) {
+        if (r.results.length === 0) {
+          histList.innerHTML = `<p class="text-xs sm:text-sm text-slate-400 text-center py-8">추첨이 완료되면 여기에 당첨 번호와 선물이 기록됩니다.</p>`;
+        } else {
+          histList.innerHTML = r.results.map((item, idx) => `
+            <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border ${
+              idx === 0
+                ? 'bg-amber-400/20 border-amber-400'
+                : item.isVip
+                ? 'bg-amber-500/10 border-amber-400/40'
+                : 'bg-white/5 border-white/10'
+            }">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="px-2 py-0.5 rounded-md text-xs font-black flex-shrink-0 ${
+                  item.isVip ? 'bg-amber-400 text-slate-950' : 'bg-red-700 text-white'
+                }">${escapeHTML(item.label)}</span>
+                <span class="text-xs sm:text-sm font-bold text-white truncate">${escapeHTML(item.prizeName)}</span>
+              </div>
+              <span class="text-sm sm:text-base font-black text-amber-300 flex-shrink-0 ml-2">${item.number}번</span>
+            </div>
+          `).join('');
+        }
+      }
     }
 
     window.setLiveScheduleStep = async function (stepId) {
@@ -2826,7 +3515,7 @@
         }
         msg.textContent = `등록된 2027 희망 여행지 보딩패스 ${appState.wishPasses.length}건을 모두 일괄 삭제하시겠습니까?`;
       } else if (actionType === 'all') {
-        msg.textContent = '정말로 행사 진행 단계, 베스트드레서 후보·투표, 빙고게임, 연타게임, 2027 보딩패스를 모두 초기화하시겠습니까?';
+        msg.textContent = '정말로 행사 진행 단계, 베스트드레서 후보·투표, 빙고게임, 연타게임, 선물 추첨, 2027 보딩패스를 모두 초기화하시겠습니까?';
       }
       box.classList.remove('hidden');
       box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -2868,6 +3557,16 @@
             playEndAt: 0,
             scores: {}
           },
+          raffle: {
+            started: false,
+            completed: false,
+            totalParticipants: 36,
+            prizeCount: 36,
+            currentRank: 36,
+            currentDrawnNumber: null,
+            drawnNumbers: [],
+            results: []
+          },
           wishPasses: []
         };
         uiState.bingoMarks = [12];
@@ -2877,6 +3576,7 @@
         saveLocalBingo();
         closeBoardingPassModal();
         closeBingoCalloutModal();
+        closeRaffleFullscreen();
         showToast('송년회 전체 기능이 초기 상태로 리셋되었습니다.');
         await persistAppState();
       }
@@ -2900,6 +3600,7 @@
       renderTapGameTab();
       renderWish2027Tab();
       renderAdminBoards();
+      renderRaffleUI();
       if (uiState.isAdmin && !document.getElementById('adminModal').classList.contains('hidden')) {
         renderAdminPanel();
       }
