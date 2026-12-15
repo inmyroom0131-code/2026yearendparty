@@ -767,7 +767,7 @@
             <h4 class="text-xs font-black text-slate-900 uppercase tracking-wider">5. 🎁 2026 선물 추첨 (PC 풀화면)</h4>
             <span id="adminRaffleStatusLabel" class="text-[11px] font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">대기 중</span>
           </div>
-          <p class="text-[11px] text-slate-500">PC 대화면 기준 풀화면으로 36개 선물을 역순 추첨하며, 5등~1등은 스페셜 VIP 연출과 팡파레 효과음이 실행됩니다.</p>
+          <p class="text-[11px] text-slate-500">PC 대화면 기준 풀화면으로 36개 선물을 역순 추첨하며, 5등~1등은 스페셜 선물 연출과 드럼롤·팡파레 효과음이 실행됩니다.</p>
           <div class="grid grid-cols-2 gap-2">
             <button type="button" onclick="openRaffleFullscreen()" class="bg-gradient-to-r from-amber-500 to-yellow-400 hover:brightness-105 active:scale-95 text-slate-950 font-black text-xs py-2.5 px-3 rounded-xl shadow transition">
               🖥️ 선물 추첨 풀화면 열기
@@ -1003,9 +1003,9 @@
       <div id="raffleStageView" class="hidden flex-1 max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         <!-- 좌측/중앙 메인 추첨 스테이지 (8컬럼) -->
         <div id="raffleMainCard" class="lg:col-span-8 rounded-3xl p-6 sm:p-10 flex flex-col justify-between items-center text-center border-2 border-amber-300/50 bg-slate-950/65 shadow-2xl backdrop-blur-md relative overflow-hidden">
-          <!-- VIP 스페셜 배지 (5등~1등 전용) -->
+          <!-- 스페셜 선물 배지 (5등~1등 전용) -->
           <div id="raffleVipBanner" class="hidden mb-2 inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-gradient-to-r from-amber-500 via-yellow-300 to-amber-500 text-slate-950 font-black text-sm sm:text-base tracking-wider shadow-lg animate-pulse">
-            👑 SPECIAL TOP 5 · VIP 선물 추첨 👑
+            👑 TOP 5 · 스페셜 선물 추첨 👑
           </div>
 
           <!-- 상단: 순위 배지 & 초대형 상품명 -->
@@ -2983,6 +2983,8 @@
     let raffleAudioCtx = null;
     let raffleConfettiAnimId = null;
     let raffleConfettiParticles = [];
+    let raffleDrumrollTimer = null;
+    let raffleNoiseBuffer = null;
 
     function getRaffleAudioCtx() {
       if (!raffleAudioCtx) {
@@ -2993,6 +2995,91 @@
         raffleAudioCtx.resume().catch(() => {});
       }
       return raffleAudioCtx;
+    }
+
+    function getRaffleNoiseBuffer(ctx) {
+      if (raffleNoiseBuffer && raffleNoiseBuffer.sampleRate === ctx.sampleRate) {
+        return raffleNoiseBuffer;
+      }
+      const bufferSize = Math.floor(ctx.sampleRate * 0.12);
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+      raffleNoiseBuffer = buffer;
+      return buffer;
+    }
+
+    function playSnareHit(ctx, volume = 0.14) {
+      try {
+        const now = ctx.currentTime;
+        // 스네어 와이어 노이즈 레이어
+        const noise = ctx.createBufferSource();
+        noise.buffer = getRaffleNoiseBuffer(ctx);
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1400 + Math.random() * 350, now);
+        filter.Q.setValueAtTime(1.1, now);
+
+        const noiseGain = ctx.createGain();
+        noiseGain.gain.setValueAtTime(volume, now);
+        noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+
+        noise.connect(filter);
+        filter.connect(noiseGain);
+        noiseGain.connect(ctx.destination);
+        noise.start(now);
+        noise.stop(now + 0.08);
+
+        // 스네어 드럼 바디(저중음 타격감) 레이어
+        const osc = ctx.createOscillator();
+        const oscGain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(195 + Math.random() * 20, now);
+        osc.frequency.exponentialRampToValueAtTime(95, now + 0.055);
+        oscGain.gain.setValueAtTime(volume * 0.75, now);
+        oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+
+        osc.connect(oscGain);
+        oscGain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.065);
+      } catch (e) {}
+    }
+
+    function startRaffleDrumroll() {
+      stopRaffleDrumroll();
+      if (!raffleSoundEnabled) return;
+      const ctx = getRaffleAudioCtx();
+      if (!ctx) return;
+
+      const startTime = Date.now();
+      let beatCount = 0;
+
+      function scheduleNextHit() {
+        if (!raffleIsSpinning || !raffleSoundEnabled) {
+          stopRaffleDrumroll();
+          return;
+        }
+        const elapsed = Math.min(1, (Date.now() - startTime) / 3600);
+        // 시간이 지날수록 볼륨이 커지고(크레센도) 타격 간격이 촘촘해짐
+        const vol = 0.07 + elapsed * 0.22 + (beatCount % 2 === 0 ? 0.025 : 0);
+        playSnareHit(ctx, vol);
+        beatCount++;
+
+        const nextDelay = Math.max(42, Math.round(92 - elapsed * 46));
+        raffleDrumrollTimer = setTimeout(scheduleNextHit, nextDelay);
+      }
+
+      scheduleNextHit();
+    }
+
+    function stopRaffleDrumroll() {
+      if (raffleDrumrollTimer) {
+        clearTimeout(raffleDrumrollTimer);
+        raffleDrumrollTimer = null;
+      }
     }
 
     function playRaffleTickSound(isVip = false) {
@@ -3135,6 +3222,7 @@
 
     window.closeRaffleFullscreen = function () {
       raffleIsSpinning = false;
+      stopRaffleDrumroll();
       document.getElementById('raffleFullscreenModal').classList.add('hidden');
     };
 
@@ -3186,7 +3274,7 @@
       const numEl = document.getElementById('raffleNumberDisplay');
       if (drawBtn) {
         drawBtn.disabled = true;
-        drawBtn.textContent = isVip ? '🥁 두근두근 VIP 추첨 중...' : '🎰 번호 추첨 중...';
+        drawBtn.textContent = isVip ? '🥁 두근두근 스페셜 선물 추첨 중...' : '🎰 번호 추첨 중...';
         drawBtn.className = 'w-full bg-slate-700 text-amber-200 font-black text-xl sm:text-2xl py-4 sm:py-5 rounded-2xl cursor-wait transition';
       }
       if (nextBtn) {
@@ -3195,6 +3283,11 @@
       }
       if (numEl) numEl.classList.remove('raffle-number-reveal');
 
+      // 1등~5등 스페셜 선물 추첨 시 크레센도 드럼롤 시작
+      if (isVip) {
+        startRaffleDrumroll();
+      }
+
       // 로또/슬롯머신처럼 빠르게 섞이다가 점점 감속
       const totalSteps = isVip ? 34 : 22;
       let step = 0;
@@ -3202,8 +3295,10 @@
       function spinStep() {
         step++;
         const randomPreview = available[Math.floor(Math.random() * available.length)];
-        if (numEl) numEl.textContent = `${randomPreview}번`;
-        playRaffleTickSound(isVip);
+        if (numEl) numEl.textContent = `${randomPreview}`;
+        if (!isVip) {
+          playRaffleTickSound(false);
+        }
 
         if (step < totalSteps) {
           const progress = step / totalSteps;
@@ -3212,6 +3307,7 @@
         } else {
           // 최종 당첨 번호 확정
           raffleIsSpinning = false;
+          stopRaffleDrumroll();
           r.currentDrawnNumber = finalWinner;
           r.drawnNumbers.push(finalWinner);
           r.results.unshift({
@@ -3223,7 +3319,7 @@
           });
 
           if (numEl) {
-            numEl.textContent = `${finalWinner}번`;
+            numEl.textContent = `${finalWinner}`;
             numEl.classList.remove('raffle-number-reveal');
             void numEl.offsetWidth;
             numEl.classList.add('raffle-number-reveal');
@@ -3260,6 +3356,7 @@
     window.resetRaffleByAdmin = async function () {
       if (!uiState.isAdmin) return;
       raffleIsSpinning = false;
+      stopRaffleDrumroll();
       appState.raffle = {
         started: false,
         completed: false,
@@ -3324,7 +3421,7 @@
                 }">${escapeHTML(item.label)}</span>
                 <span class="text-sm font-black text-white truncate">${escapeHTML(item.prizeName)}</span>
               </div>
-              <span class="text-base font-black text-amber-300 flex-shrink-0 ml-3">${item.number}번</span>
+              <span class="text-base font-black text-amber-300 flex-shrink-0 ml-3">${item.number}</span>
             </div>
           `).join('');
         }
@@ -3363,7 +3460,7 @@
 
       if (!raffleIsSpinning) {
         if (r.currentDrawnNumber !== null) {
-          numEl.textContent = `${r.currentDrawnNumber}번`;
+          numEl.textContent = `${r.currentDrawnNumber}`;
           drawBtn.disabled = true;
           drawBtn.textContent = '✅ 당첨 확정!';
           drawBtn.className = 'w-full bg-emerald-700/80 text-white font-black text-xl sm:text-2xl py-4 sm:py-5 rounded-2xl cursor-default transition';
@@ -3374,7 +3471,7 @@
         } else {
           numEl.textContent = '?';
           drawBtn.disabled = false;
-          drawBtn.textContent = isVip ? '👑 VIP 추첨하기' : '🎲 추첨하기';
+          drawBtn.textContent = isVip ? '👑 스페셜 선물 추첨하기' : '🎲 추첨하기';
           drawBtn.className = 'w-full bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 hover:brightness-110 active:scale-95 text-slate-950 font-black text-xl sm:text-2xl py-4 sm:py-5 rounded-2xl shadow-xl transition';
 
           nextBtn.disabled = true;
@@ -3405,7 +3502,7 @@
                 }">${escapeHTML(item.label)}</span>
                 <span class="text-xs sm:text-sm font-bold text-white truncate">${escapeHTML(item.prizeName)}</span>
               </div>
-              <span class="text-sm sm:text-base font-black text-amber-300 flex-shrink-0 ml-2">${item.number}번</span>
+              <span class="text-sm sm:text-base font-black text-amber-300 flex-shrink-0 ml-2">${item.number}</span>
             </div>
           `).join('');
         }
