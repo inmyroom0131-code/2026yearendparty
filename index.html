@@ -295,7 +295,7 @@
             <h2 class="text-base font-black text-slate-900">📋 송년회 행사 순서</h2>
             <p class="text-xs text-slate-500">현재 진행 중인 순서가 실시간으로 강조됩니다</p>
           </div>
-          <span class="text-[11px] font-bold bg-red-50 text-red-700 px-2.5 py-1 rounded-full border border-red-200">총 10부</span>
+          <span class="text-[11px] font-bold bg-red-50 text-red-700 px-2.5 py-1 rounded-full border border-red-200">총 11부</span>
         </div>
         <div id="scheduleList" class="space-y-2.5"></div>
       </div>
@@ -804,50 +804,77 @@
   </div>
 
   <!-- ==================== 모달 3: 운영자 빙고 전광판 크게 띄우기 (랜덤 진행) ==================== -->
-  <div id="bingoCalloutModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-amber-400 rounded-3xl w-full max-w-md p-5 text-white shadow-2xl space-y-4 animate-pop max-h-[92vh] overflow-y-auto">
-      <div class="flex items-center justify-between">
-        <span class="text-xs font-black bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full">🌍 2026 지구별 빙고 라이브</span>
-        <button type="button" onclick="closeBingoCalloutModal()" class="text-slate-400 hover:text-white text-base font-black px-2">닫기 ✕</button>
+  <div id="bingoCalloutModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-amber-400 rounded-3xl w-full max-w-2xl p-5 sm:p-6 text-white shadow-2xl space-y-4 animate-pop max-h-[94vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-xs font-black bg-amber-400 text-slate-950 px-3 py-1 rounded-full">🌍 2026 지구별 빙고 라이브 전광판</span>
+          <span id="modalBingoStatusBadge" class="text-xs font-black bg-slate-800 border border-slate-600 text-slate-200 px-2.5 py-1 rounded-full">⏳ 대기 중</span>
+        </div>
+        <button type="button" onclick="closeBingoCalloutModal()" class="text-slate-300 hover:text-white bg-white/10 hover:bg-white/20 rounded-xl text-sm font-black px-3 py-1.5 transition">닫기 ✕</button>
       </div>
 
       <!-- 현재 추첨된 나라 전광판 -->
-      <div class="bg-gradient-to-br from-red-900 via-red-800 to-slate-900 border border-amber-300/60 rounded-2xl p-6 text-center shadow-inner">
-        <div class="text-xs font-bold text-amber-200 mb-1">이번에 뽑힌 나라 (<span id="modalCalledProgress">0</span> / 50)</div>
-        <div id="modalBigCountryName" class="text-4xl sm:text-5xl font-black text-white tracking-tight py-2 drop-shadow">
+      <div class="bg-gradient-to-br from-red-900 via-red-800 to-slate-900 border-2 border-amber-300/70 rounded-2xl p-6 sm:p-8 text-center shadow-inner">
+        <div class="text-xs sm:text-sm font-bold text-amber-200 mb-1.5">이번에 뽑힌 나라 (<span id="modalCalledProgress">0</span> / 50개국)</div>
+        <div id="modalBigCountryName" class="text-5xl sm:text-6xl font-black text-white tracking-tight py-3 drop-shadow-[0_4px_12px_rgba(0,0,0,0.65)] break-keep">
           준비 완료!
         </div>
-        <div id="modalLastCountriesHint" class="text-[11px] text-amber-200/80 mt-2 truncate">
+        <div id="modalLastCountriesHint" class="text-xs text-amber-200/90 mt-2 truncate">
           아래 버튼을 눌러 다음 나라를 추첨하세요
         </div>
       </div>
 
-      <!-- 빙고 당첨자 발생 시 축하 알림 & 1~5위 순위판 -->
-      <div id="modalWinnerCelebrationBox" class="bg-slate-800/90 border border-amber-400/40 rounded-2xl p-3.5 space-y-2">
-        <div id="modalCongratsBanner" class="hidden bg-amber-400 text-slate-950 rounded-xl p-2.5 text-center font-black text-sm animate-bounce">
-          🎊 축하! 빙고입니다! 🎊
-        </div>
-        <div class="flex items-center justify-between text-xs">
-          <span class="font-black text-amber-300">🏆 빙고 당첨자 현황 (선착순 5명)</span>
-          <span id="modalWinnerCounter" class="font-bold text-slate-300">0 / 5명</span>
-        </div>
-        <div id="modalWinnersList" class="space-y-1.5 text-xs"></div>
-      </div>
-
-      <!-- 전광판 하단 연속 랜덤 추첨 버튼 -->
+      <!-- 전광판 연속 랜덤 추첨 버튼 -->
       <div class="space-y-2">
         <button
           id="btnModalDrawNextCountry"
           type="button"
           onclick="drawRandomBingoCountry()"
-          class="w-full bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 font-black text-base py-4 rounded-2xl shadow-lg transition"
+          class="w-full bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 font-black text-base sm:text-lg py-4 rounded-2xl shadow-lg transition"
         >
           🎲 다음 나라 (랜덤 뽑기)
         </button>
-        <div class="flex justify-between items-center text-[11px] text-slate-400 px-1">
-          <button type="button" onclick="undoLastCalledCountry()" class="hover:text-white underline">↩ 직전 호명 취소</button>
-          <span id="modalRemainingCount">남은 나라: 50개국</span>
+        <div class="flex justify-between items-center text-xs text-slate-400 px-1">
+          <button type="button" onclick="undoLastCalledCountry()" class="hover:text-white underline font-bold">↩ 직전 호명 취소</button>
+          <span id="modalRemainingCount" class="font-bold text-amber-300">남은 나라: 50개국</span>
         </div>
+      </div>
+
+      <!-- 하단 1: 현재 빙고게임 진행상황 (진행률 바 + 호명 완료 나라 누적 목록) -->
+      <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h4 class="text-sm font-black text-amber-300">📊 현재 빙고게임 진행상황</h4>
+          <span id="modalProgressPercentText" class="text-xs font-black text-emerald-300">0 / 50개국 (0%)</span>
+        </div>
+
+        <!-- 진행률 바 -->
+        <div class="w-full h-3 bg-slate-900 rounded-full overflow-hidden border border-slate-700">
+          <div id="modalProgressBarFill" class="h-full bg-gradient-to-r from-amber-400 via-amber-300 to-emerald-400 rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+
+        <!-- 호명 완료된 나라 전체 목록 -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-[11px] text-slate-300 font-bold">
+            <span>📌 호명 완료된 나라 목록 (순서대로 누적)</span>
+            <span class="text-amber-300">최근 호명 강조</span>
+          </div>
+          <div id="modalCalledHistoryBox" class="bg-slate-950/75 border border-slate-700 rounded-xl p-3 min-h-[56px] max-h-36 overflow-y-auto flex flex-wrap gap-1.5">
+            <span class="text-xs text-slate-400">아직 호명된 나라가 없습니다.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 하단 2: 빙고 완성한 사람 명단 (선착순 5명) -->
+      <div id="modalWinnerCelebrationBox" class="bg-slate-800/90 border-2 border-amber-400/50 rounded-2xl p-4 space-y-3">
+        <div id="modalCongratsBanner" class="hidden bg-amber-400 text-slate-950 rounded-xl p-3 text-center font-black text-base animate-bounce shadow-md">
+          🎊 축하! 빙고입니다! 🎊
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-black text-amber-300">🏆 빙고 완성한 사람 명단 (선착순 5명)</span>
+          <span id="modalWinnerCounter" class="text-xs font-black bg-red-700 text-white px-2.5 py-0.5 rounded-full">0 / 5명 달성</span>
+        </div>
+        <div id="modalWinnersList" class="space-y-2 text-sm"></div>
       </div>
     </div>
   </div>
@@ -1054,7 +1081,8 @@
       { id: 7, time: '21:00', title: '2027 내가 가고 싶은 여행지 토크', subtitle: '새해 버킷리스트 보딩패스 발권 및 공유' },
       { id: 8, time: '21:20', title: '베스트드레서 결과 발표 & 럭키드로우', subtitle: '남녀 베스트드레서 시상 및 경품 추첨' },
       { id: 9, time: '21:45', title: '단체 기념촬영 & 폐회사', subtitle: '2026 송년회 단체 사진 촬영' },
-      { id: 10, time: '22:00', title: '행사 종료 및 귀가 안내', subtitle: '2027년에도 함께 떠나는 지구별여행자' }
+      { id: 10, time: '22:00', title: '선물 추첨 및 공식행사 종료', subtitle: '경품 추첨과 함께하는 2026 공식 행사 마무리' },
+      { id: 11, time: '22:00~24:00', title: '자유시간', subtitle: '아쉬움을 달래는 자유 네트워킹 및 뒤풀이 타임 (먼저 귀가하실 분은 이후 귀가하셔도 됩니다)' }
     ];
 
     const WORLD_COUNTRIES = [
@@ -1887,29 +1915,85 @@
       const modal = document.getElementById('bingoCalloutModal');
       if (modal.classList.contains('hidden')) return;
 
-      const { currentCountry, calledCountries, winners, ended } = appState.bingo;
-      document.getElementById('modalCalledProgress').textContent = calledCountries.length;
+      const { started, currentCountry, calledCountries, winners, ended } = appState.bingo;
+      const calledCount = calledCountries.length;
+      const remainingCount = 50 - calledCount;
+      const progressPct = Math.round((calledCount / 50) * 100);
+
+      // 상단 상태 배지 업데이트
+      const statusBadge = document.getElementById('modalBingoStatusBadge');
+      if (statusBadge) {
+        if (ended || winners.length >= 5) {
+          statusBadge.textContent = '🏁 5명 당첨 종료';
+          statusBadge.className = 'text-xs font-black bg-rose-600 text-white px-2.5 py-1 rounded-full';
+        } else if (started) {
+          statusBadge.textContent = '🟢 진행 중';
+          statusBadge.className = 'text-xs font-black bg-emerald-600 text-white px-2.5 py-1 rounded-full';
+        } else {
+          statusBadge.textContent = '⏳ 대기 중';
+          statusBadge.className = 'text-xs font-black bg-slate-800 border border-slate-600 text-slate-200 px-2.5 py-1 rounded-full';
+        }
+      }
+
+      document.getElementById('modalCalledProgress').textContent = calledCount;
       document.getElementById('modalBigCountryName').textContent = currentCountry || '버튼을 눌러 추첨!';
-      document.getElementById('modalRemainingCount').textContent = `남은 나라: ${50 - calledCountries.length}개국`;
+      document.getElementById('modalRemainingCount').textContent = `남은 나라: ${remainingCount}개국`;
 
       const recent = calledCountries.slice(-5).reverse().join(' → ');
       document.getElementById('modalLastCountriesHint').textContent = recent ? `최근 호명: ${recent}` : '아래 버튼을 눌러 다음 나라를 추첨하세요';
 
+      // 진행률 텍스트 & 바 업데이트
+      const pctText = document.getElementById('modalProgressPercentText');
+      if (pctText) pctText.textContent = `${calledCount} / 50개국 (${progressPct}%)`;
+      const barFill = document.getElementById('modalProgressBarFill');
+      if (barFill) barFill.style.width = `${progressPct}%`;
+
+      // 호명 완료된 나라 누적 목록 업데이트
+      const modalHistoryBox = document.getElementById('modalCalledHistoryBox');
+      if (modalHistoryBox) {
+        if (calledCount === 0) {
+          modalHistoryBox.innerHTML = `<span class="text-xs text-slate-400">아직 호명된 나라가 없습니다.</span>`;
+        } else {
+          modalHistoryBox.innerHTML = calledCountries.map((country, idx) => {
+            const isLatest = idx === calledCount - 1;
+            return `
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs sm:text-sm font-black border ${
+                isLatest
+                  ? 'bg-amber-400 text-slate-950 border-amber-300 shadow-sm ring-2 ring-amber-300/60'
+                  : 'bg-slate-800 text-slate-100 border-slate-600'
+              }">
+                <span class="text-[11px] opacity-75">${idx + 1}.</span>${escapeHTML(country)}
+              </span>
+            `;
+          }).join('');
+          modalHistoryBox.scrollTop = modalHistoryBox.scrollHeight;
+        }
+      }
+
+      // 빙고 완성한 사람 명단 업데이트
       const congratsBanner = document.getElementById('modalCongratsBanner');
       congratsBanner.classList.toggle('hidden', winners.length === 0);
 
-      document.getElementById('modalWinnerCounter').textContent = `${winners.length} / 5명`;
+      document.getElementById('modalWinnerCounter').textContent = `${winners.length} / 5명 달성`;
       const listEl = document.getElementById('modalWinnersList');
       if (winners.length === 0) {
-        listEl.innerHTML = `<p class="text-slate-400 text-center py-2">아직 빙고 달성자가 없습니다.</p>`;
+        listEl.innerHTML = `<p class="text-slate-400 text-center py-3 text-xs sm:text-sm">아직 빙고 완성자가 없습니다. 3줄 빙고 달성 시 실시간으로 표시됩니다!</p>`;
       } else {
+        const rankBadges = ['🥇 1위', '🥈 2위', '🥉 3위', '4위', '5위'];
         listEl.innerHTML = winners.map((w, idx) => `
-          <div class="flex items-center justify-between bg-slate-900 border border-amber-400/50 rounded-xl px-3 py-2">
-            <div class="flex items-center gap-2">
-              <span class="w-5 h-5 rounded-full bg-amber-400 text-slate-950 font-black flex items-center justify-center">${idx + 1}</span>
-              <span class="font-black text-white">${escapeHTML(w.name)}</span>
+          <div class="flex items-center justify-between bg-slate-900 border ${
+            idx === 0 ? 'border-amber-400 bg-amber-400/10' : 'border-amber-400/40'
+          } rounded-xl px-4 py-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="px-2.5 py-1 rounded-lg ${
+                idx === 0 ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-amber-300 border border-amber-400/40'
+              } font-black text-xs sm:text-sm flex-shrink-0">${rankBadges[idx] || `${idx + 1}위`}</span>
+              <span class="font-black text-white text-sm sm:text-base truncate">${escapeHTML(w.name)}</span>
             </div>
-            <span class="text-amber-300 font-bold">${w.lines}줄 빙고 · ${w.time || ''}</span>
+            <div class="text-right flex-shrink-0 ml-2">
+              <span class="text-amber-300 font-black text-xs sm:text-sm">${w.lines}줄 빙고</span>
+              ${w.time ? `<span class="text-slate-400 text-xs font-bold ml-1.5">(${escapeHTML(w.time)})</span>` : ''}
+            </div>
           </div>
         `).join('');
       }
@@ -1918,11 +2002,11 @@
       if (ended || winners.length >= 5) {
         drawBtn.textContent = '🏁 선착순 5명 당첨 완료 · 게임 종료';
         drawBtn.disabled = true;
-        drawBtn.className = 'w-full bg-slate-700 text-slate-400 font-black text-sm py-4 rounded-2xl cursor-not-allowed';
+        drawBtn.className = 'w-full bg-slate-700 text-slate-400 font-black text-base py-4 rounded-2xl cursor-not-allowed';
       } else {
-        drawBtn.textContent = `🎲 다음 나라 (랜덤 뽑기 · 남은 ${50 - calledCountries.length}개국)`;
+        drawBtn.textContent = `🎲 다음 나라 (랜덤 뽑기 · 남은 ${remainingCount}개국)`;
         drawBtn.disabled = false;
-        drawBtn.className = 'w-full bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 font-black text-base py-4 rounded-2xl shadow-lg transition';
+        drawBtn.className = 'w-full bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 font-black text-base sm:text-lg py-4 rounded-2xl shadow-lg transition';
       }
     }
 
