@@ -776,6 +776,21 @@
               🔄 선물 추첨 초기화
             </button>
           </div>
+
+          <!-- 전체 36개 상품 사진 등록/수정 아코디언 -->
+          <div class="pt-1">
+            <button
+              type="button"
+              onclick="toggleAdminRafflePrizeList()"
+              class="w-full flex items-center justify-between bg-slate-100 hover:bg-slate-200/80 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs font-black text-slate-800 transition"
+            >
+              <span>📸 전체 36개 상품 사진 관리 (<span id="adminRafflePhotoCountBadge" class="text-red-700">0</span>/36 등록)</span>
+              <span id="adminRafflePrizeToggleIcon" class="text-slate-500">▼</span>
+            </button>
+            <div id="adminRafflePrizeListWrapper" class="hidden mt-2 bg-slate-50 border border-slate-200 rounded-2xl p-2.5 max-h-72 overflow-y-auto space-y-2">
+              <div id="adminRafflePrizeList" class="space-y-2"></div>
+            </div>
+          </div>
         </div>
 
         <!-- 6. 2027 희망 여행지 보딩패스 확인 -->
@@ -1020,13 +1035,21 @@
             </h3>
           </div>
 
-          <!-- 중앙: 초대형 추첨 번호 슬롯 -->
-          <div id="raffleNumberBox" class="my-6 sm:my-8 w-full max-w-xl rounded-3xl bg-black/60 border-2 border-amber-400/50 py-8 sm:py-12 px-6 flex flex-col items-center justify-center shadow-inner">
-            <span id="raffleNumberLabel" class="text-xs sm:text-base font-black text-amber-200/90 tracking-widest uppercase mb-2">
-              LUCKY WINNER NUMBER
-            </span>
-            <div id="raffleNumberDisplay" class="text-8xl sm:text-9xl lg:text-[10.5rem] font-black leading-none tabular-nums text-amber-300 drop-shadow-[0_6px_18px_rgba(251,191,36,0.45)]">
-              ?
+          <!-- 중앙: 상품 사진(등록 시) + 초대형 추첨 번호 슬롯 -->
+          <div class="my-5 sm:my-7 w-full max-w-3xl flex flex-col md:flex-row items-center justify-center gap-5">
+            <!-- 등록된 상품 사진 표시 영역 -->
+            <div id="rafflePrizePhotoWrap" class="hidden w-48 h-48 sm:w-56 sm:h-56 lg:w-64 lg:h-64 rounded-3xl overflow-hidden bg-black/50 border-2 border-amber-300/60 shadow-2xl flex-shrink-0 flex items-center justify-center p-1.5">
+              <img id="rafflePrizePhotoImg" src="" alt="추첨 상품 사진" class="w-full h-full object-contain rounded-2xl bg-slate-950/60" />
+            </div>
+
+            <!-- 초대형 추첨 번호 슬롯 -->
+            <div id="raffleNumberBox" class="flex-1 w-full max-w-xl rounded-3xl bg-black/60 border-2 border-amber-400/50 py-8 sm:py-12 px-6 flex flex-col items-center justify-center shadow-inner">
+              <span id="raffleNumberLabel" class="text-xs sm:text-base font-black text-amber-200/90 tracking-widest uppercase mb-2">
+                LUCKY WINNER NUMBER
+              </span>
+              <div id="raffleNumberDisplay" class="text-8xl sm:text-9xl lg:text-[10.5rem] font-black leading-none tabular-nums text-amber-300 drop-shadow-[0_6px_18px_rgba(251,191,36,0.45)]">
+                ?
+              </div>
             </div>
           </div>
 
@@ -1333,6 +1356,24 @@
     const STORAGE_KEY_DEVICE = 'jgb_2026_device_id';
     const STORAGE_KEY_BINGO_BOARD = 'jgb_2026_bingo_board_countries_v1';
     const STORAGE_KEY_BINGO_MARKS = 'jgb_2026_bingo_marks_countries_v1';
+    const STORAGE_KEY_RAFFLE_PHOTOS = 'jgb_2026_raffle_prize_photos_v1';
+
+    function loadLocalRafflePhotos() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY_RAFFLE_PHOTOS) || '{}');
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveLocalRafflePhotos(photosMap) {
+      try {
+        localStorage.setItem(STORAGE_KEY_RAFFLE_PHOTOS, JSON.stringify(photosMap || {}));
+      } catch (e) {
+        console.warn('LocalStorage raffle photo save skipped:', e);
+      }
+    }
 
     function getDeviceId() {
       let id = localStorage.getItem(STORAGE_KEY_DEVICE);
@@ -1374,6 +1415,7 @@
         drawnNumbers: [],
         results: [] // { rank, label, prizeName, number, isVip }
       },
+      rafflePrizePhotos: loadLocalRafflePhotos(),
       wishPasses: []
     };
 
@@ -1493,6 +1535,11 @@
                 drawnNumbers: Array.isArray(rawRaffle.drawnNumbers) ? rawRaffle.drawnNumbers : [],
                 results: Array.isArray(rawRaffle.results) ? rawRaffle.results : []
               };
+
+              if (data.rafflePrizePhotos && typeof data.rafflePrizePhotos === 'object') {
+                appState.rafflePrizePhotos = { ...data.rafflePrizePhotos };
+                saveLocalRafflePhotos(appState.rafflePrizePhotos);
+              }
 
               if (appState.tapGame.roundId !== uiState.myTapRoundId) {
                 uiState.myTapRoundId = appState.tapGame.roundId;
@@ -2975,7 +3022,107 @@
 
       renderTapGameTab();
       renderRaffleAdminStatus();
+      renderAdminRafflePrizeList();
     }
+
+    window.toggleAdminRafflePrizeList = function () {
+      const wrapper = document.getElementById('adminRafflePrizeListWrapper');
+      const icon = document.getElementById('adminRafflePrizeToggleIcon');
+      if (!wrapper) return;
+      const isHidden = wrapper.classList.toggle('hidden');
+      if (icon) icon.textContent = isHidden ? '▼' : '▲';
+      if (!isHidden) {
+        renderAdminRafflePrizeList();
+      }
+    };
+
+    function renderAdminRafflePrizeList() {
+      const photos = appState.rafflePrizePhotos || {};
+      const registeredCount = Object.keys(photos).filter((k) => Boolean(photos[k])).length;
+      const badge = document.getElementById('adminRafflePhotoCountBadge');
+      if (badge) badge.textContent = String(registeredCount);
+
+      const listEl = document.getElementById('adminRafflePrizeList');
+      if (!listEl) return;
+
+      listEl.innerHTML = RAFFLE_PRIZES.map((prize) => {
+        const photoUrl = photos[String(prize.rank)] || '';
+        const hasPhoto = Boolean(photoUrl);
+        return `
+          <div class="flex items-center justify-between gap-2 bg-white border ${prize.isVip ? 'border-amber-300 bg-amber-50/40' : 'border-slate-200'} rounded-xl p-2">
+            <div class="flex items-center gap-2.5 min-w-0 flex-1">
+              <div class="w-11 h-11 rounded-lg overflow-hidden border ${hasPhoto ? 'border-amber-400' : 'border-slate-200 bg-slate-100'} flex items-center justify-center flex-shrink-0">
+                ${
+                  hasPhoto
+                    ? `<img src="${photoUrl}" alt="${escapeHTML(prize.name)}" class="w-full h-full object-cover" />`
+                    : `<span class="text-lg">🎁</span>`
+                }
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-black px-1.5 py-0.5 rounded ${prize.isVip ? 'bg-amber-400 text-slate-950' : 'bg-slate-200 text-slate-700'} flex-shrink-0">${escapeHTML(prize.label)}</span>
+                  <span class="text-xs font-black text-slate-900 truncate">${escapeHTML(prize.name)}</span>
+                </div>
+                <div class="text-[10px] font-bold mt-0.5 ${hasPhoto ? 'text-emerald-600' : 'text-slate-400'}">
+                  ${hasPhoto ? '✅ 사진 등록됨' : '사진 미등록'}
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 flex-shrink-0">
+              <label class="cursor-pointer bg-slate-800 hover:bg-slate-700 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg transition">
+                ${hasPhoto ? '✏️ 수정' : '📷 등록'}
+                <input
+                  type="file"
+                  accept="image/*"
+                  class="hidden"
+                  onchange="uploadRafflePrizePhoto(${prize.rank}, this)"
+                />
+              </label>
+              ${
+                hasPhoto
+                  ? `<button type="button" onclick="deleteRafflePrizePhoto(${prize.rank})" class="bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-[11px] font-bold px-2 py-1.5 rounded-lg transition">삭제</button>`
+                  : ''
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.uploadRafflePrizePhoto = async function (rank, inputEl) {
+      if (!uiState.isAdmin) return;
+      if (!inputEl || !inputEl.files || !inputEl.files[0]) return;
+      try {
+        showToast('상품 사진을 압축하여 저장 중입니다...');
+        const compressed = await compressImageToDataURL(inputEl.files[0], 340, 0.62);
+        if (!appState.rafflePrizePhotos || typeof appState.rafflePrizePhotos !== 'object') {
+          appState.rafflePrizePhotos = {};
+        }
+        appState.rafflePrizePhotos[String(rank)] = compressed;
+        saveLocalRafflePhotos(appState.rafflePrizePhotos);
+        inputEl.value = '';
+        renderAdminRafflePrizeList();
+        renderRaffleUI();
+        await persistAppState();
+        const prizeObj = RAFFLE_PRIZES.find((p) => p.rank === rank);
+        showToast(`${prizeObj ? prizeObj.label : rank} 상품 사진이 등록되었습니다!`);
+      } catch (err) {
+        console.error('Prize photo upload error:', err);
+        showToast('상품 사진 처리 중 오류가 발생했습니다.');
+      }
+    };
+
+    window.deleteRafflePrizePhoto = async function (rank) {
+      if (!uiState.isAdmin) return;
+      if (appState.rafflePrizePhotos && appState.rafflePrizePhotos[String(rank)]) {
+        delete appState.rafflePrizePhotos[String(rank)];
+        saveLocalRafflePhotos(appState.rafflePrizePhotos);
+        renderAdminRafflePrizeList();
+        renderRaffleUI();
+        await persistAppState();
+        showToast('상품 사진이 삭제되었습니다.');
+      }
+    };
 
     // ==================== 12-2. 운영자 전용 PC 풀화면 선물 추첨 엔진 ====================
     let raffleSoundEnabled = true;
@@ -3288,13 +3435,19 @@
         startRaffleDrumroll();
       }
 
-      // 로또/슬롯머신처럼 빠르게 섞이다가 점점 감속
+      // 로또/슬롯머신처럼 빠르게 섞이다가 점점 감속 (남은 선물이 적어도 전체 추첨자 수 범위에서 역동적으로 회전)
       const totalSteps = isVip ? 34 : 22;
       let step = 0;
+      let lastShown = null;
 
       function spinStep() {
         step++;
-        const randomPreview = available[Math.floor(Math.random() * available.length)];
+        let randomPreview = Math.floor(Math.random() * r.totalParticipants) + 1;
+        if (r.totalParticipants > 1 && randomPreview === lastShown) {
+          randomPreview = (randomPreview % r.totalParticipants) + 1;
+        }
+        lastShown = randomPreview;
+
         if (numEl) numEl.textContent = `${randomPreview}`;
         if (!isVip) {
           playRaffleTickSound(false);
@@ -3388,6 +3541,8 @@
       const vipBanner = document.getElementById('raffleVipBanner');
       const rankBadge = document.getElementById('raffleRankBadge');
       const prizeNameEl = document.getElementById('rafflePrizeName');
+      const photoWrap = document.getElementById('rafflePrizePhotoWrap');
+      const photoImg = document.getElementById('rafflePrizePhotoImg');
       const numBox = document.getElementById('raffleNumberBox');
       const numEl = document.getElementById('raffleNumberDisplay');
       const drawBtn = document.getElementById('btnRaffleDraw');
@@ -3428,31 +3583,45 @@
         return;
       }
 
-      // 추첨 진행 화면
       setupView.classList.add('hidden');
       stageView.classList.remove('hidden');
       completeView.classList.add('hidden');
 
       const prizeObj = RAFFLE_PRIZES.find((p) => p.rank === r.currentRank) || RAFFLE_PRIZES[0];
       const isVip = Boolean(prizeObj.isVip);
-
       if (progressBadge) {
-        progressBadge.textContent = `진행: ${r.results.length} / ${r.prizeCount}개 (총 ${r.totalParticipants}명)`;
+        const doneCount = r.results.length;
+        progressBadge.textContent = `진행 ${doneCount} / ${r.prizeCount} (남은 번호 ${r.totalParticipants - r.drawnNumbers.length})`;
       }
 
-      // TOP 5 VIP 테마 vs 일반 크리스마스 테마
+      // TOP 5 스페셜 선물 테마 vs 일반 크리스마스 테마
       if (isVip) {
         modal.className = 'fixed inset-0 z-50 flex flex-col overflow-hidden text-white transition-colors duration-500 bg-[radial-gradient(ellipse_at_top,_rgba(251,191,36,0.32),_#0a0a0f_58%,_#000000_100%)]';
         mainCard.className = 'lg:col-span-8 rounded-3xl p-6 sm:p-10 flex flex-col justify-between items-center text-center border-2 border-amber-400 bg-gradient-to-b from-slate-950/90 via-black/85 to-amber-950/40 shadow-2xl backdrop-blur-md relative overflow-hidden raffle-vip-card';
         vipBanner.classList.remove('hidden');
         rankBadge.className = 'inline-block px-6 py-2 rounded-full text-xl sm:text-3xl font-black bg-gradient-to-r from-amber-400 via-yellow-200 to-amber-400 text-slate-950 shadow-lg';
-        numBox.className = 'my-6 sm:my-8 w-full max-w-xl rounded-3xl bg-black/80 border-2 border-amber-400 py-8 sm:py-12 px-6 flex flex-col items-center justify-center shadow-[0_0_40px_rgba(251,191,36,0.25)]';
+        numBox.className = 'flex-1 w-full max-w-xl rounded-3xl bg-black/80 border-2 border-amber-400 py-8 sm:py-12 px-6 flex flex-col items-center justify-center shadow-[0_0_40px_rgba(251,191,36,0.25)]';
       } else {
         modal.className = 'fixed inset-0 z-50 flex flex-col overflow-hidden text-white transition-colors duration-500 bg-gradient-to-br from-[#2b070c] via-[#5c0d18] to-[#1a0509]';
         mainCard.className = 'lg:col-span-8 rounded-3xl p-6 sm:p-10 flex flex-col justify-between items-center text-center border-2 border-amber-300/50 bg-slate-950/65 shadow-2xl backdrop-blur-md relative overflow-hidden';
         vipBanner.classList.add('hidden');
         rankBadge.className = 'inline-block px-5 py-1.5 rounded-full text-lg sm:text-2xl font-black bg-red-700 text-white border border-amber-300/60 shadow';
-        numBox.className = 'my-6 sm:my-8 w-full max-w-xl rounded-3xl bg-black/60 border-2 border-amber-400/50 py-8 sm:py-12 px-6 flex flex-col items-center justify-center shadow-inner';
+        numBox.className = 'flex-1 w-full max-w-xl rounded-3xl bg-black/60 border-2 border-amber-400/50 py-8 sm:py-12 px-6 flex flex-col items-center justify-center shadow-inner';
+      }
+
+      // 현재 추첨 상품 사진 표시 (등록되어 있을 때만 노출)
+      const currentPrizePhoto = appState.rafflePrizePhotos?.[String(prizeObj.rank)] || '';
+      if (photoWrap && photoImg) {
+        if (currentPrizePhoto) {
+          photoImg.src = currentPrizePhoto;
+          photoWrap.classList.remove('hidden');
+          photoWrap.className = isVip
+            ? 'w-48 h-48 sm:w-56 sm:h-56 lg:w-64 lg:h-64 rounded-3xl overflow-hidden bg-black/70 border-2 border-amber-400 shadow-[0_0_35px_rgba(251,191,36,0.45)] flex-shrink-0 flex items-center justify-center p-1.5'
+            : 'w-48 h-48 sm:w-56 sm:h-56 lg:w-64 lg:h-64 rounded-3xl overflow-hidden bg-black/50 border-2 border-amber-300/60 shadow-2xl flex-shrink-0 flex items-center justify-center p-1.5';
+        } else {
+          photoWrap.classList.add('hidden');
+          photoImg.src = '';
+        }
       }
 
       rankBadge.textContent = isVip ? `👑 ${prizeObj.label} 스페셜 선물` : `${prizeObj.label} 선물`;
